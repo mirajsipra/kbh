@@ -1,0 +1,31 @@
+.title-with-bg {
+  padding: 90px 0;
+  min-height: 655px;
+  position: relative;
+
+  @include media-breakpoint-down(md) {
+    min-height: 50vh;
+  }
+
+  .title-block {
+    margin-bottom: 67px;
+    @include media-breakpoint-down(md) {
+      margin-bottom: 35px;
+    }
+
+    h2 {
+      font-size: 77px;
+      @extend .font-demi;
+      line-height: 1.1;
+      letter-spacing: -3px;
+
+      @include media-breakpoint-down(lg) {
+        font-size: 55px;
+      }
+
+      @include media-breakpoint-down(md) {
+        font-size: 40px;
+      }
+    }
+  }
+}

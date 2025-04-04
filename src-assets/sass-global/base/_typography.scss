@@ -1,0 +1,225 @@
+.font-light {
+  font-weight: 300;
+}
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-demi {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-extra-bold {
+  font-weight: 800;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+.font-primary {
+  font-family: $body_font;
+}
+
+.font-secondary {
+  font-family: $secondary_font;
+}
+
+.font-arial {
+  font-family: $arial_font;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-overflow {
+  @extend .text-overflow;
+}
+
+
+a,
+.nav-link {
+  transition: 0.2s all ease;
+  color: inherit;
+
+  &:hover,
+  &:focus {
+    color: inherit;
+  }
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  margin: 0;
+  @extend .font-demi;
+  line-height: 1.1;
+}
+
+h1,
+.h1 {
+  font-size: 95px;
+  line-height: 1;
+  letter-spacing: -4px;
+  @extend .font-bold;
+
+  @include media-breakpoint-down(xl) {
+    font-size: 75px;
+  }
+
+  @include media-breakpoint-down(md) {
+    font-size: 45px;
+    letter-spacing: -1px;
+  }
+}
+
+h2,
+.h2 {
+  font-size: 77px;
+  letter-spacing: -3px;
+
+  @include media-breakpoint-down(xl) {
+    font-size: 57px;
+  }
+
+  @include media-breakpoint-down(md) {
+    font-size: 44px;
+  }
+}
+
+h3,
+.h3 {
+  font-size: 45px;
+  letter-spacing: -1px;
+
+  @include media-breakpoint-down(xl) {
+    font-size: 36px;
+  }
+
+  @include media-breakpoint-down(md) {
+    font-size: 26px;
+
+  }
+
+  &.h3-lg {}
+}
+
+h4,
+.h4 {
+  font-size: 35px;
+
+  @include media-breakpoint-down(xl) {
+    font-size: 30px;
+
+  }
+
+  @include media-breakpoint-down(md) {
+    font-size: 27px;
+
+  }
+}
+
+h5,
+.h5 {
+  font-size: 30px;
+}
+
+h6,
+.h6 {
+  font-size: 22px;
+
+  @include media-breakpoint-down(md) {
+    font-size: 16px;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+.copy-sm {
+  font-size: 12px;
+}
+
+.copy-lg {
+  font-size: 18px;
+
+  @include media-breakpoint-down(md) {
+    font-size: 17px;
+  }
+}
+
+.copy-xl {
+  font-size: 21px;
+
+  @include media-breakpoint-down(md) {
+    font-size: 17px;
+  }
+}
+
+.heading-label {
+  color: $dusty_blue;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-bottom: 22px;
+  display: block;
+
+  @include media-breakpoint-down(md) {
+    margin-bottom: 14px;
+  }
+}
+
+
+.btn {
+  transition: 0.2s all ease;
+  font-size: 12px;
+  letter-spacing: 1.25px;
+  box-shadow: none !important;
+  border-radius: 100px;
+  @extend .font-extra-bold;
+  @extend .transition;
+
+  @include media-breakpoint-down(md) {}
+
+  &-reset {
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
+
+  &:hover,
+  &:focus {
+    background-color: $zinc;
+    color: $white;
+  }
+}

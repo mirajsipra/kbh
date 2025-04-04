@@ -1,0 +1,134 @@
+.our-newsletter {
+  padding: 100px 0 85px;
+  background-color: $zinc;
+  color: $white;
+
+  @include media-breakpoint-down(md) {
+    padding: 90px 0;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+
+    .title-block {
+      margin-bottom: 150px;
+      max-width: 810px;
+
+      @include media-breakpoint-down(md) {
+        margin-bottom: 60px;
+      }
+
+      .icon-wrapper {
+        width: 58px;
+        height: 58px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 27px;
+      }
+    }
+
+    .newsletter {
+      width: 100%;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+
+      p {
+        font-size: 20px;
+        margin-bottom: 24px;
+      }
+
+      .input-wrapper {
+        position: relative;
+        border: 0.6px solid $white;
+        border-radius: 100px;
+        display: flex;
+        padding: 5px;
+
+        .form-control {
+          width: 100%;
+          border-radius: 100px;
+          border: none;
+          padding: 10px 15px 10px 15px;
+          background-color: $transparent;
+          color: $white;
+          font-size: 13px;
+          line-height: 1.35;
+
+          &::placeholder {
+            color: $light_gray;
+          }
+
+          &:hover,
+          &:focus,
+          &:focus-visible {
+            outline: none;
+            box-shadow: none;
+          }
+        }
+
+        .btn {
+          letter-spacing: 1.35px;
+        }
+      }
+    }
+  }
+
+  &__alt {
+    padding-top: 336px;
+    padding-bottom: 62px;
+
+    .our-newsletter__inner {
+      display: flex;
+
+      @include media-breakpoint-down(lg) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .newsletter {
+        max-width: 50%;
+        margin-right: 0;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 17px;
+
+        @include media-breakpoint-down(lg) {
+          max-width: 100%;
+          align-items: flex-start;
+          margin-top: 40px;
+          flex-direction: column;
+        }
+
+        .newsletter-form {
+          @include media-breakpoint-down(lg) {
+            width: 100%;
+            max-width: 440px;
+          }
+        }
+
+        p {
+          margin-bottom: 0;
+
+          @include media-breakpoint-down(xl) {
+            font-size: 17px;
+          }
+        }
+
+      }
+
+      .social-block {
+        margin-bottom: 0;
+
+        ul {
+          @include media-breakpoint-down(xl) {
+            gap: 10px;
+          }
+        }
+      }
+    }
+  }
+}

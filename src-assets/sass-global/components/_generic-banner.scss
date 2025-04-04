@@ -1,0 +1,15 @@
+.generic-banner {
+  .media-wrapper {
+    .image-ratio {
+      padding-top: 46.3%;
+
+      @include media-breakpoint-down(xl) {
+        padding-top: 65%;
+      }
+
+      @include media-breakpoint-down(md) {
+        padding-top: 110%;
+      }
+    }
+  }
+}

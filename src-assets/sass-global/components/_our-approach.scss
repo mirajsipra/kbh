@@ -1,0 +1,66 @@
+.our-approach {
+  padding: 200px 0 325px;
+
+  @include media-breakpoint-down(xl) {
+    padding: 120px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 50px 0;
+  }
+
+  .title-block {
+    width: 100%;
+    max-width: 654px;
+    margin-bottom: 62px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include media-breakpoint-down(md) {
+      margin-bottom: 30px;
+    }
+
+    span {
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-weight: 700;
+    }
+  }
+
+  .events-card {
+    .card__image {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .card-content {
+      padding: 27px 17px;
+
+      @include media-breakpoint-down(md) {
+        padding: 20px 17px;
+      }
+
+      h6 {
+        color: $charcoal_blue;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.38;
+        letter-spacing: -0.5px;
+        text-align: center;
+        margin-bottom: 7px;
+      }
+
+      p {
+        color: #6C6C6C;
+        text-align: center;
+        font-family: Manrope;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.44;
+        letter-spacing: -0.5px;
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+.our-mission {
+  padding: 137px 0 652px;
+  background-color: $zinc;
+  position: relative;
+
+  @include media-breakpoint-down(lg) {
+    padding: 120px 0 300px;
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: 886px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    color: $white;
+
+    span {
+      &.heading-label {
+        margin-bottom: 20px;
+      }
+    }
+
+    h3 {
+      margin-bottom: 23px;
+      font-size: 35.2px;
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.8px;
+
+      @include media-breakpoint-down(md) {
+        font-size: 24px;
+      }
+    }
+
+    p {
+      font-size: 16.8px;
+      font-weight: 300;
+      line-height: 1.66;
+      width: 100%;
+      max-width: 864px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+
+    .video-block {
+      margin-top: 68px;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: $white;
+        padding: 11px 20px;
+
+      }
+    }
+
+  }
+}

@@ -1,0 +1,203 @@
+.hero {
+  position: relative;
+  height: calc(100vh - var(--header-height));
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    display: block;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 15%, rgba(0, 0, 0, 0.35) 43.93%, rgba(0, 0, 0, 0.77) 100%);
+    height: 65%;
+    pointer-events: none;
+
+
+    .page-about-purpose &,
+    .page-about-people &,
+    .page-about-councils &,
+    .page-about-hutchison & {
+      display: none;
+    }
+
+    .page-students-minor & {
+      height: 100%;
+    }
+  }
+
+  .hero-media {
+    height: 100%;
+
+    img,
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .hero-caption {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    padding-top: calc(var(--header-height) + 30px);
+    padding-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 2;
+
+    &.has-navigation {
+      padding-top: 30px;
+
+      .container {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    .hero-navigation {
+      border-radius: 110px;
+      padding: 22px 50px;
+      background-color: $dusty_blue;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+
+      @include media-breakpoint-down(xl) {
+        padding: 18px 32px;
+      }
+
+      @include media-breakpoint-down(lg) {
+        padding-top: 26px;
+        width: 100%;
+      }
+
+      @include media-breakpoint-down(md) {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      ul {
+        display: flex;
+        gap: 44px;
+
+        @include media-breakpoint-down(xl) {
+          gap: 24px;
+        }
+
+        @include media-breakpoint-down(lg) {
+          width: 100%;
+          overflow-x: auto;
+          white-space: nowrap;
+          padding-bottom: 8px;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .nav-link {
+          color: $white;
+          @extend .font-arial;
+          font-size: 13.2px;
+          font-weight: 900;
+          line-height: 1;
+          letter-spacing: 1.1px;
+          text-transform: uppercase;
+          padding: 0;
+          position: relative;
+          @extend .transition;
+          white-space: nowrap;
+
+          @include media-breakpoint-down(xl) {
+            font-size: 11px;
+            letter-spacing: 1px;
+          }
+
+          @include media-breakpoint-down(md) {
+            font-size: 10px;
+          }
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            height: 2px;
+            width: 0;
+            background-color: $yellow;
+            @extend .transition;
+          }
+
+          &:hover,
+          &.active {
+            color: $yellow;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+
+            &::before {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+
+    .content-block {
+      width: 100%;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+
+      p {
+        width: 100%;
+        max-width: 594px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 22px;
+
+        .page-students-minor & {
+          font-size: 18px;
+        }
+
+        @include media-breakpoint-down(md) {
+          font-size: 17px;
+        }
+      }
+
+      .cta-wrapper {
+        display: flex;
+        justify-content: center;
+
+        a {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+
+          .icon-wrap {
+            display: block;
+            @extend .transition;
+          }
+
+          &:hover {
+            opacity: .7;
+
+            .icon-wrap {
+              transform: translateY(5px);
+            }
+          }
+        }
+
+      }
+    }
+  }
+
+  .page-home & {
+    height: 100vh;
+  }
+}

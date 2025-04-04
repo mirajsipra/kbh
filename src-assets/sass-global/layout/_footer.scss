@@ -1,0 +1,133 @@
+.site-footer {
+  background-color: $zinc;
+  padding-bottom: 47px;
+
+  &.bg-gradient {
+    background-image: none !important;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: block;
+      background: linear-gradient(180deg, rgba(15, 31, 43, 0.00) 5.66%, rgba(51, 105, 145, 0.45) 100%);
+      min-height: 826px;
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  hr {
+    &.border-top {
+      border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+      margin: 0;
+      margin-bottom: 47px;
+      background-color: transparent;
+      opacity: 1;
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 30px;
+      }
+    }
+  }
+
+
+  .footer-logo {
+    width: 100%;
+    max-width: 368px;
+
+    @include media-breakpoint-down(lg) {
+      margin-bottom: 35px;
+    }
+
+    a {
+      color: $white;
+
+      @include media-breakpoint-down(md) {
+        width: 100%;
+
+        svg {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .footer-links {
+    ul {
+      justify-content: end;
+      gap: 34px;
+
+      @include media-breakpoint-down(lg) {
+        justify-content: start;
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+
+    .footer-link {
+      color: $off_white;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.15;
+      @extend .transition;
+
+      &:hover {
+        color: $yellow;
+      }
+    }
+  }
+
+  .copyrights-with-links {
+    margin-top: 90px;
+
+    @include media-breakpoint-down(lg) {
+      margin-top: 45px;
+    }
+
+    .copyrights-text {
+      color: $light_gray;
+      font-size: 10px;
+      line-height: 1.45;
+
+      p {
+        @include media-breakpoint-down(lg) {
+          font-size: 14px;
+        }
+      }
+    }
+
+    ul {
+      gap: 33px;
+
+      @include media-breakpoint-down(lg) {
+        margin-top: 25px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-link {
+        color: $light_gray;
+        font-size: 10px;
+        line-height: 1.45;
+        @extend .transition;
+
+        @include media-breakpoint-down(lg) {
+          font-size: 14px;
+        }
+
+        &:hover {
+          color: $yellow;
+        }
+      }
+    }
+  }
+}

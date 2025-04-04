@@ -1,0 +1,62 @@
+.impact {
+  padding: 150px 0;
+  background-color: $zinc;
+
+  @include media-breakpoint-down(lg) {
+    padding: 120px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 50px 0;
+  }
+
+  .title-block {
+    color: $white;
+    width: 100%;
+    max-width: 548px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 58px;
+  }
+
+  .card {
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background-color: transparent;
+
+    .image-wrapper {
+      .image-ratio--square {
+        padding-top: 130.3%;
+
+        @include media-breakpoint-down(lg) {
+          padding-top: 100%;
+        }
+      }
+    }
+
+    .card-caption {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, #000 100%);
+      position: absolute;
+      z-index: 1;
+      bottom: 0;
+      min-height: 217px;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 10px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+
+      h6 {
+        text-align: center;
+        color: $white;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+    }
+  }
+}

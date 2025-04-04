@@ -1,0 +1,184 @@
+/**
+ * Generic
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: none;
+  font-family: $body_font;
+  @include font-size(15px);
+}
+
+img {
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+:root {
+  // --scrollbar-width: 0px;
+}
+
+.overflow-stopped {
+  overflow: hidden;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.pos-rel {
+  position: relative;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container-lg {
+  width: 100%;
+  max-width: 1670px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.container-xl {
+  width: 100%;
+  max-width: 2217px;
+  margin: 0 auto;
+}
+
+.container-fluid {
+  padding: 0 40px;
+
+  @include media-breakpoint-down(lg) {
+    padding: 0 20px;
+  }
+}
+
+.list-reset {
+  list-style: none !important;
+  padding-left: 0 !important;
+
+  li {
+    list-style: none !important;
+  }
+}
+
+.has-float-element {
+  &::after {
+    clear: both;
+    content: '';
+    display: table;
+  }
+}
+
+.image-ratio {
+  position: relative;
+  width: 100%;
+
+  >img,
+  >video,
+  >iframe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    @include object-fit(cover, center);
+  }
+
+  &--16-9 {
+    padding-top: 56.25%;
+  }
+
+  &--square {
+    padding-top: 100%;
+  }
+
+  &--contain {
+
+    >img,
+    >video,
+    >iframe {
+      @include object-fit(contain, center);
+    }
+  }
+}
+
+.box-square {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.adjust-icon {
+  font-size: 0;
+  line-height: 0;
+}
+
+.title-block {
+  width: 100%;
+  max-width: 748px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  margin-bottom: 52px;
+
+  @include media-breakpoint-down(lg) {
+    max-width: 575px;
+  }
+}
+
+
+
+/*--Generic style for Pagination---*/
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 70px;
+
+  .page-item {
+    .page-link {
+      padding: 0;
+      border: 0;
+      color: $slate_blue;
+      text-align: center;
+      font-size: 17.5px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      padding: 3px 6px;
+      border-radius: 0;
+
+      &:hover {
+        border-bottom: 1px solid $black;
+      }
+    }
+
+    &.active {
+      .page-link {
+        color: $black;
+        background-color: transparent;
+        border-bottom: 1px solid $black;
+      }
+    }
+  }
+}

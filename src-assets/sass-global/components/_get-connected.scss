@@ -1,0 +1,119 @@
+.get-connected {
+  padding: 152px 0 271px;
+  background-color: $zinc;
+  overflow: hidden;
+
+  @include media-breakpoint-down(md) {
+    padding: 90px 0 90px;
+  }
+
+  .title-block {
+    margin-bottom: 22px;
+
+    span {
+      font-size: 12px;
+      @extend .font-medium;
+    }
+  }
+
+  .swiper {
+    @include media-breakpoint-down(lg) {
+      padding-bottom: 50px;
+      overflow: visible;
+    }
+  }
+
+  .swiper-wrapper {
+    @include media-breakpoint-up(lg) {
+      gap: 21px;
+    }
+  }
+
+  .swiper-slide {
+    width: 100%;
+
+    @include media-breakpoint-up(lg) {
+      max-width: 384px;
+    }
+
+    .social-card {
+      overflow: hidden;
+
+      &__inner {
+        border-radius: 10px;
+        overflow: hidden;
+
+        .image-wrapper {
+          position: relative;
+
+          .social-caption {
+            position: absolute;
+            z-index: 2;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+
+            .social-icon {
+              a {
+                color: $white;
+
+                &:hover,
+                &:focus {
+                  color: $yellow;
+                }
+              }
+            }
+          }
+        }
+
+      }
+    }
+  }
+
+  .swiper-pagination-bullet {
+    background-color: rgba(255, 255, 255, 0.25);
+    width: 9px;
+    height: 9px;
+
+    &-active {
+      background-color: $yellow;
+      width: 9px;
+      height: 9px;
+    }
+  }
+}
+
+.social-block {
+  margin-bottom: 46px;
+
+  ul {
+    justify-content: center;
+    gap: 19px;
+
+    @include media-breakpoint-down(md) {
+      gap: 10px;
+    }
+
+    li {
+      a {
+        display: block;
+        width: 56px;
+        height: 56px;
+
+        @include media-breakpoint-down(md) {
+          width: 40px;
+          height: 40px;
+
+          svg {
+            width: 100%;
+            height: 100%;
+          }
+        }
+
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+}

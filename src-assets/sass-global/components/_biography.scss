@@ -1,0 +1,40 @@
+.biography {
+  padding: 100px 0;
+
+  @include media-breakpoint-down(xl) {
+    padding: 90px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 50px 0;
+  }
+
+  .container {
+    max-width: 1015px;
+  }
+
+  .title-block {
+    margin-left: 0;
+    text-align: left;
+
+    span {
+      &.heading-label {
+        margin-bottom: 13px;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    h6 {
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.44;
+    }
+  }
+}
