@@ -5,8 +5,8 @@ module.exports = {
   mode: 'jit',
   purge: [
     './src-static/**/*.html',
-    './wordpress/themes/starter_theme/**/*.php', 
-    './wordpress/themes/starter_theme/**/*.html', 
+    './wordpress/themes/kbh/**/*.php', 
+    './wordpress/themes/kbh/**/*.html', 
     'src-assets/js/**/*.js',
     'safelist.txt'
   ],
