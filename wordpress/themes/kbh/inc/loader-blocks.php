@@ -1,0 +1,123 @@
+<?php
+
+// Add Custom Blocks Panel in Gutenberg
+
+function register_acf_block_types() {
+
+    $blocks = [
+      [
+        'name'               => 'about-content',
+        'title'              => 'About Content',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'banner',
+        'title'              => 'Banner',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'events',
+        'title'              => 'Events',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'get-connected',
+        'title'              => 'Get Connected',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'hero',
+        'title'              => 'Hero',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'image-slider',
+        'title'              => 'Image Slider',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'media',
+        'title'              => 'Media',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'testimonials',
+        'title'              => 'Testimonials',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+    ];
+
+    foreach ($blocks as $block ) {
+      acf_register_block_type(array(
+        'name'              => $block['name'],
+        'title'             => sprintf(__('kbh %s', 'kbh '), $block['title']),
+        'description'       => sprintf(__('kbh  %s block', 'kbh '), $block['title']),
+        'render_template'   => "template-parts/blocks/{$block['name']}/block-{$block['name']}.php",
+        'category'          => 'project',
+        'icon'              => '',
+        'align'             => 'full',
+        'mode'              => 'preview',
+        'supports'          => array(
+            'align' => array('full'),
+            'mode'  => false,
+            'anchor' => true,
+            'jsx' => true
+        ),
+        'enqueue_assets' 	=> function(){
+          wp_enqueue_style('admin-acf-blocks', get_template_directory_uri() . '/assets/css/admin-acf-blocks.css', array(), filemtime(get_template_directory() . '/assets/css/admin-acf-blocks.css'));
+        }
+      ));
+    }
+  }
+  
+
+// Check if function exists and hook into setup.
+if( function_exists('acf_register_block_type') ) {
+    add_action('acf/init', 'register_acf_block_types');
+}
+
+add_action('acf/validate_save_post', 'ct_validate_save_post', 5);
+function ct_validate_save_post() {
+  // bail early if no $_POST
+  foreach ($_POST as $key => $value) {
+    if (strpos($key, 'acf') === 0) {
+      if (!empty($_POST[$key])) {
+        acf_validate_values($_POST[$key], $key);
+      }
+    }
+  }
+}
+
+add_filter( 'acf/load_field/name=nav_menu', 'wd_nav_menus_load' );
+function wd_nav_menus_load( $field ) {
+
+     $menus = wp_get_nav_menus();
+
+     if ( ! empty( $menus ) ) {
+
+          foreach ( $menus as $menu ) {
+               $field['choices'][ $menu->slug ] = $menu->name;
+          }
+
+     }
+
+     return $field;
+
+}
+add_filter( 'acf/load_field/name=quick_links', 'wd_quick_links_load' );
+function wd_quick_links_load( $field ) {
+
+     $menus = wp_get_nav_menus();
+
+     if ( ! empty( $menus ) ) {
+
+          foreach ( $menus as $menu ) {
+               $field['choices'][ $menu->slug ] = $menu->name;
+          }
+
+     }
+
+     return $field;
+
+}
+
