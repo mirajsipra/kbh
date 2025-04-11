@@ -9,9 +9,15 @@
  * @package kbh
  */
 
+ $layout = get_field('select_layout');
+
+ if ($layout) {
+  get_template_part('template-parts/partials/prefooter/prefooter', $layout);
+}
 ?>
 
 </main>
+
 <footer class="site-footer bg-gradient">
   <div class="container">
     <hr class="border-top">

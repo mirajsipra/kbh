@@ -48,3 +48,4 @@ function add_custom_a_class($atts, $item, $args, $depth) {
     }
     return $atts;
 }
+add_filter('wpcf7_autop_or_not', '__return_false');

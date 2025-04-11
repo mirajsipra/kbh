@@ -39,12 +39,7 @@ function register_acf_block_types() {
         'name'               => 'media',
         'title'              => 'Media',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
-      ],  
-      [
-        'name'               => 'newsletter',
-        'title'              => 'Newsletter',
-        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
-      ],  
+      ],   
       [
         'name'               => 'testimonials',
         'title'              => 'Testimonials',
