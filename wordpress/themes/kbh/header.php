@@ -34,7 +34,7 @@
     <nav class="navbar navbar-expand-lg py-0">
       <div class="row align-items-center flex-grow-1">
         <div class="col-9 col-lg-3">
-          <a href="index.html" class="site-logo d-block">
+          <a href="<?php echo get_site_url(); ?>" class="site-logo d-block">
           <?php get_template_part('template-parts/svgs/svg-icon', 'header-logo'); ?>
           </a>
         </div>

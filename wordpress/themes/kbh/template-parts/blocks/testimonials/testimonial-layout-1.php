@@ -1,66 +1,48 @@
-<section class="testimonials testimonials-secondary bg-dark-skin">
-  <!-- Add Class bg-white for About Page-->
+<?php
+$testimonials = get_field('testimonials');
+$has_multiple = is_array($testimonials) && count($testimonials) > 1;
+?>
+<section class="testimonials bg-dark-skin">
   <div class="container-fluid">
     <div class="testimonials__swiper-block bg-dark">
-      <!-- Add Class bg-dusty-blue for About Page-->
       <div class="swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <div class="swiper-slide__inner">
-              <div class="testimonials-avatar">
-                <div class="avatar-wrapper image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/testimonials-avatar-1.png" alt="">
+          <?php if (have_rows('testimonials')): ?>
+            <?php while (have_rows('testimonials')): the_row(); ?>
+              <?php
+              $image_id = get_sub_field('image');
+              $description = get_sub_field('description');
+              $bio = get_sub_field('bio');
+              ?>
+              <div class="swiper-slide">
+                <div class="swiper-slide__inner">
+                  <?php if ($image_id): ?>
+                    <div class="testimonials-avatar">
+                      <div class="avatar-wrapper image-ratio image-ratio--square">
+                        <?php echo wp_get_attachment_image($image_id, 'full'); ?>
+                      </div>
+                    </div>
+                  <?php endif; ?>
+
+                  <?php if ($description): ?>
+                    <h4 class="text-dark-skin">
+                      <?php echo $description; ?>
+                    </h4>
+                  <?php endif; ?>
+
+                  <?php if ($bio): ?>
+                    <p class="text-dusty-blue">
+                      <?php echo esc_html($bio); ?>
+                    </p>
+                  <?php endif; ?>
                 </div>
               </div>
-              <h4 class="text-dark-skin">
-                <!-- Add text-charcoal-blue Class for About Page-->
-                Together with our colleagues across the Forty Acres, we will break down
-                boundaries between law,
-                policy, business and engineering to shape the future of energy -- from oil and gas, to wind and solar,
-                to energy storage and nuclear power.</h4>
-              <p class="text-dusty-blue">
-                <!-- Add text-white Class for About Page -->
-                Roger Bonnecaze, Dean, Cockrell School of Engineering at UT Austin</p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="swiper-slide__inner">
-              <div class="testimonials-avatar">
-                <div class="avatar-wrapper image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/testimonials-avatar-1.png" alt="">
-                </div>
-              </div>
-              <h4 class="text-dark-skin">
-                <!-- Add text-charcoal-blue Class for About Page-->
-                Together with our colleagues across the Forty Acres, we will break down
-                boundaries between law,
-                policy, business and engineering to shape the future of energy -- from oil and gas, to wind and solar,
-                to energy storage and nuclear power.</h4>
-              <p class="text-dusty-blue">
-                <!-- Add text-white Class for About Page -->
-                Roger Bonnecaze, Dean, Cockrell School of Engineering at UT Austin</p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="swiper-slide__inner">
-              <div class="testimonials-avatar">
-                <div class="avatar-wrapper image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/testimonials-avatar-1.png" alt="">
-                </div>
-              </div>
-              <h4 class="text-dark-skin">
-                <!-- Add text-charcoal-blue Class for About Page-->
-                Together with our colleagues across the Forty Acres, we will break down
-                boundaries between law,
-                policy, business and engineering to shape the future of energy -- from oil and gas, to wind and solar,
-                to energy storage and nuclear power.</h4>
-              <p class="text-dusty-blue">
-                <!-- Add text-white Class for About Page -->
-                Roger Bonnecaze, Dean, Cockrell School of Engineering at UT Austin</p>
-            </div>
-          </div>
+            <?php endwhile; ?>
+          <?php endif; ?>
         </div>
-        <div class="swiper-pagination"></div>
+        <?php if ($has_multiple): ?>
+          <div class="swiper-pagination"></div>
+        <?php endif; ?>
       </div>
     </div>
   </div>

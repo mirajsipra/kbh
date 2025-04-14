@@ -78,4 +78,31 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+  const popupTrigger = document.querySelector('.video-popup-trigger');
+  const popupOverlay = document.getElementById('video-popup');
+  const closeBtn = document.querySelector('.video-popup-close');
+
+  if (popupTrigger && popupOverlay && closeBtn) {
+      popupTrigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          popupOverlay.style.display = 'flex';
+      });
+
+      closeBtn.addEventListener('click', function () {
+          popupOverlay.style.display = 'none';
+          const iframe = popupOverlay.querySelector('iframe');
+          iframe.src = iframe.src; // Reset video
+      });
+
+      popupOverlay.addEventListener('click', function (e) {
+          if (e.target === popupOverlay) {
+              popupOverlay.style.display = 'none';
+              const iframe = popupOverlay.querySelector('iframe');
+              iframe.src = iframe.src;
+          }
+      });
+  }
+});
+
 

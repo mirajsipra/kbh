@@ -11,9 +11,11 @@
     position: relative;
     border-radius: 15px;
 
-    .page-about-purpose &,
     .page-home & {
       margin-top: -177px;
+    }
+    .page-about-purpose & {
+      margin-top: -472px;
     }
 
     &::before {

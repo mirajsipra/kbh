@@ -16,6 +16,16 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'content-over-image',
+        'title'              => 'Content Over Image',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'grid-items',
+        'title'              => 'Grid Items',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'events',
         'title'              => 'Events',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -23,6 +33,11 @@ function register_acf_block_types() {
       [
         'name'               => 'get-connected',
         'title'              => 'Get Connected',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'generic-content',
+        'title'              => 'Generic Content',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
@@ -36,8 +51,28 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'impact',
+        'title'              => 'Impact',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'media',
         'title'              => 'Media',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'our-mission',
+        'title'              => 'Our Mission',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'our-stats',
+        'title'              => 'Our Stats',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'our-people',
+        'title'              => 'Our People',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
       [
