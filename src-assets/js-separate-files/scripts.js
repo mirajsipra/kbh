@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
       type: 'doughnut',
       data: {
         labels: [
-          'College of Liberal Arts', 
+          'College of Liberal Arts',
           'McCombs School of Business',
           'Cockrell School of Engineering',
           'College of Natural Sciences',
@@ -64,7 +64,9 @@ document.addEventListener("DOMContentLoaded", function () {
             position: 'bottom',
             labels: {
               padding: 20,
-              font: { size: 12 },
+              font: {
+                size: 12
+              },
               usePointStyle: true,
               pointStyle: 'circle'
             }
@@ -78,4 +80,65 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+  const navLinks = document.querySelectorAll("aside.side-bar a");
+  const sections = [...navLinks]
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean); // Remove nulls if any
 
+  navLinks.forEach(link => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetSection = document.querySelector(this.getAttribute("href"));
+      if (!targetSection) return;
+
+      window.scrollTo({
+        top: targetSection.offsetTop - 100,
+        behavior: "smooth"
+      });
+
+      // Immediately update the class
+      navLinks.forEach(link => link.classList.remove("current-item"));
+      this.classList.add("current-item");
+    });
+  });
+
+  function onScroll() {
+    let scrollPos = window.scrollY + 150;
+    sections.forEach((section, i) => {
+      if (
+        section.offsetTop <= scrollPos &&
+        section.offsetTop + section.offsetHeight > scrollPos
+      ) {
+        navLinks.forEach(link => link.classList.remove("current-item"));
+        navLinks[i].classList.add("current-item");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", onScroll);
+  window.addEventListener("load", onScroll);
+  onScroll();
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const backToTopLink = document.querySelector('.back-to-top');
+  const sectionTop = document.querySelector('.student-engagement');
+
+  if (backToTopLink && sectionTop) {
+    backToTopLink.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const sectionTopOffset = sectionTop.getBoundingClientRect().top + window.pageYOffset;
+
+      const offset = 150;
+
+      window.scrollTo({
+        top: sectionTopOffset - offset,
+        behavior: 'smooth'
+      });
+    });
+  }
+});
