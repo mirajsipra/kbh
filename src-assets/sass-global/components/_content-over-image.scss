@@ -1,10 +1,6 @@
 .content-over-image {
   padding: 100px 0;
 
-  &.section-bottom-margin {
-    margin-bottom: -342px;
-  }
-
   &__inner {
     width: 100%;
     max-width: 986px;
@@ -68,3 +64,7 @@
     }
   }
 }
+.section-bottom-margin {
+  margin-bottom: -342px;
+}
+

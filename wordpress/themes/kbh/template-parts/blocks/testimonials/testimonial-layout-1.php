@@ -1,9 +1,10 @@
 <?php
 $testimonials = get_field('testimonials');
+$container = (get_field('small_container') ? 'container' : 'container-fluid');
 $has_multiple = is_array($testimonials) && count($testimonials) > 1;
 ?>
 <section class="testimonials bg-dark-skin">
-  <div class="container-fluid">
+  <div class="<?php echo $container; ?>">
     <div class="testimonials__swiper-block bg-dark">
       <div class="swiper">
         <div class="swiper-wrapper">

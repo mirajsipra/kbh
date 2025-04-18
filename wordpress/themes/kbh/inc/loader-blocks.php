@@ -11,6 +11,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'about-students',
+        'title'              => 'About Students',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'banner',
         'title'              => 'Banner',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -21,6 +26,21 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'content-with-image',
+        'title'              => 'Content With Image',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'content-with-accordions',
+        'title'              => 'Content With Accordions',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'councils',
+        'title'              => 'Councils',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'grid-items',
         'title'              => 'Grid Items',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -28,6 +48,11 @@ function register_acf_block_types() {
       [
         'name'               => 'events',
         'title'              => 'Events',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'energy-components',
+        'title'              => 'Energy Components',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
@@ -73,6 +98,16 @@ function register_acf_block_types() {
       [
         'name'               => 'our-people',
         'title'              => 'Our People',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'programs',
+        'title'              => 'Programs',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'student-stats',
+        'title'              => 'Student Stats',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
       [

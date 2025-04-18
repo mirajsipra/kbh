@@ -1,9 +1,10 @@
 <?php
 $testimonials = get_field('testimonials');
+$container = (get_field('small_container') ? 'container' : 'container-fluid');
 $has_multiple = is_array($testimonials) && count($testimonials) > 1;
 ?>
 <section class="testimonials testimonials-secondary bg-white">
-  <div class="container-fluid">
+  <div class="<?php echo $container; ?>">
     <div class="testimonials__swiper-block bg-dusty-blue">
       <div class="swiper">
         <div class="swiper-wrapper">
@@ -45,5 +46,5 @@ $has_multiple = is_array($testimonials) && count($testimonials) > 1;
         <?php endif; ?>
       </div>
     </div>
-  </div>
+  </di>
 </section>

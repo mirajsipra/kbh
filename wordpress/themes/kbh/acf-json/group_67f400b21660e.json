@@ -353,6 +353,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_68027f4ac500d",
+            "label": "Show Navigation On Top",
+            "name": "show_navigation_on_top",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_67f4115cf53a3",
             "label": "Content Aligment",
             "name": "content_aligment",
@@ -425,5 +445,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744636192
+    "modified": 1744994141
 }

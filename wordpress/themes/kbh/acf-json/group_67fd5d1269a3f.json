@@ -142,6 +142,33 @@
             "placeholder": ""
         },
         {
+            "key": "field_6802740853b82",
+            "label": "Content Align",
+            "name": "content_align",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "text-start": "Left",
+                "text-center": "Center",
+                "text-end": "Right"
+            },
+            "default_value": "text-center",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_67fd5e3b96dd8",
             "label": "Sub Heading Color",
             "name": "sub_heading_color",
@@ -244,5 +271,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744658141
+    "modified": 1744991315
 }

@@ -6,41 +6,33 @@ if (!empty($block['align'])) {
 
 require get_template_directory() . '/inc/block-start.php';
 
-$heading = get_field('heading');
-$button = get_field('button'); 
-$image = get_field('background_image');   
+$layout = get_field('layout');
+if ($layout) {
+  $heading = get_field('heading');
+  $description = get_field('description'); // Assuming you meant to use 'description' here
+  $button = get_field('button');
+  $image = get_field('background_image');
+  $background_color = get_field('background_color');
+  $overlap_section   = get_field('overlap_section') ? 'section-bottom-margin' : '';
+
+  // Create an associative array
+  $block_data = array(
+    'heading' => $heading,
+    'description' => $description,
+    'button' => $button,
+    'image' => $image,
+    'background_color' => $background_color,
+    'overlap_section' => $overlap_section,
+  );
+  
+  // Set the array as a query variable
+  set_query_var('block_data', $block_data);
+
+  // Load the template part with the layout
+  get_template_part('template-parts/blocks/content-over-image/content-over-image', $layout);
+}
 ?>
 
-<section class="content-over-image section-bottom-margin">
-  <div class="container">
-    <div class="content-over-image__inner">
-      <div class="image-wrapper">
-        <div class="image-ratio image-ratio--square">
-          <?php if ($image): ?>
-            <?php echo wp_get_attachment_image($image, 'full', false); ?>
-          <?php endif; ?>
-        </div>
-        <div class="text-block">
-          <div class="text-wrapper">
-            <?php if ($heading): ?>
-              <h6 class="text-white"><?php echo esc_html($heading); ?></h6>
-            <?php endif; ?>
-            <?php if ($button): 
-              $btn_title = $button['title'];
-              $btn_url = $button['url'];
-              $target = ($button['target']) ? 'traget="_blank"' : '' ;
-            ?>
-              <div class="btn-wrapper">
-                <a href="<?php echo esc_url($btn_url); ?>" <?php echo esc_attr($target); ?> class="btn btn-primary text-uppercase">
-                  <?php echo esc_html($btn_title); ?>
-                </a>
-              </div>
-            <?php endif; ?>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <?php require get_template_directory() . '/inc/block-end.php'; ?>

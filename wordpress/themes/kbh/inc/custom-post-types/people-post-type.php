@@ -48,6 +48,7 @@ function person_post_type() {
 		"labels" => $labels,
 		"description" => "",
 		"public" => true,
+		'publicly_queryable' => false, 
 		"show_ui" => true,
 		"has_archive" => true,
 		"capability_type" => "post",
@@ -84,6 +85,32 @@ function person_post_type() {
 	];
 
 	register_taxonomy('group', ['person'], $taxonomy_args);
+	
+	$taxonomy_labels_secondary = [
+		'name' => esc_html__('Councils', 'kbh'),
+		'singular_name' => esc_html__('Council', 'kbh'),
+		'search_items' => esc_html__('Search Councils', 'kbh'),
+		'all_items' => esc_html__('All Councils', 'kbh'),
+		'parent_item' => esc_html__('Parent Council', 'kbh'),
+		'parent_item_colon' => esc_html__('Parent Council:', 'kbh'),
+		'edit_item' => esc_html__('Edit Council', 'kbh'),
+		'update_item' => esc_html__('Update Council', 'kbh'),
+		'add_new_item' => esc_html__('Add New Council', 'kbh'),
+		'new_item_name' => esc_html__('New Council Name', 'kbh'),
+		'menu_name' => esc_html__('Councils', 'kbh'),
+	];
+
+	$taxonomy_args_secondary = [
+		'hierarchical' => true,
+		'labels' => $taxonomy_labels_secondary,
+		'show_ui' => true,
+		'show_in_rest' => true,
+		'show_admin_column' => true,
+		'query_var' => true,
+		'rewrite' => ['slug' => 'council'],
+	];
+
+	register_taxonomy('council', ['person'], $taxonomy_args_secondary);
 	
 }
 

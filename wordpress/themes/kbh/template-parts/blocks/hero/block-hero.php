@@ -16,6 +16,7 @@ $video_url = get_field('url');
 $upload_video = get_field('upload_video');
 $content_color = get_field('content_color');
 $content_aligment = get_field('content_aligment');
+$navigation_possition = (get_field('show_navigation_on_top')) ? 'has-navigation' : '' ;
 
 ?>
 
@@ -30,7 +31,7 @@ $content_aligment = get_field('content_aligment');
     }
   ?>
   </div>
-  <div class="hero-caption">
+  <div class="hero-caption <?php echo $navigation_possition; ?>">
     <div class="container">
       <?php
       if (have_rows('navigation')) {
