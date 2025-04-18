@@ -80,6 +80,88 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+  const popupTrigger = document.querySelector('.video-popup-trigger');
+  const popupOverlay = document.getElementById('video-popup');
+  const closeBtn = document.querySelector('.video-popup-close');
+
+  if (popupTrigger && popupOverlay && closeBtn) {
+      popupTrigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          popupOverlay.style.display = 'flex';
+      });
+
+      closeBtn.addEventListener('click', function () {
+          popupOverlay.style.display = 'none';
+          const iframe = popupOverlay.querySelector('iframe');
+          iframe.src = iframe.src; // Reset video
+      });
+
+      popupOverlay.addEventListener('click', function (e) {
+          if (e.target === popupOverlay) {
+              popupOverlay.style.display = 'none';
+              const iframe = popupOverlay.querySelector('iframe');
+              iframe.src = iframe.src;
+          }
+      });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const nextAnchors = document.querySelectorAll('.btn-next');
+  if (!nextAnchors.length) return;
+
+  nextAnchors.forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const currentId = this.getAttribute('data-person-id');
+      const blockId = this.getAttribute('data-block-id');
+      const personIds = window['personIds_' + blockId];
+
+      // Make sure personIds exists and is an array
+      if (!Array.isArray(personIds)) return;
+
+      const currentIndex = personIds.indexOf(parseInt(currentId));
+      if (currentIndex === -1) return;
+
+      const nextIndex = (currentIndex + 1) % personIds.length;
+      const nextId = personIds[nextIndex];
+
+      const currentModalEl = document.getElementById(blockId + '_' + currentId);
+      const nextModalEl = document.getElementById(blockId + '_' + nextId);
+
+      if (!currentModalEl || !nextModalEl) return;
+
+      // Close current modal
+      const currentModal = bootstrap.Modal.getInstance(currentModalEl);
+      if (currentModal) currentModal.hide();
+
+      // Open next modal
+      const nextModal = new bootstrap.Modal(nextModalEl);
+      nextModal.show();
+
+      // Check if the next person is the last person
+      const isLastPerson = nextIndex === personIds.length - 1;
+
+      // Disable the anchor tag if it's the last person
+      if (isLastPerson) {
+        this.setAttribute('aria-disabled', 'true');
+        this.style.pointerEvents = 'none';  
+        this.classList.add('disabled');  
+        this.setAttribute('tabindex', '-1');
+      } else {
+        this.removeAttribute('aria-disabled');
+        this.style.pointerEvents = '';  
+        this.classList.remove('disabled'); 
+        this.removeAttribute('tabindex');  
+      }
+    });
+  });
+});
+
+
+
 document.addEventListener("DOMContentLoaded", function () {
   const navLinks = document.querySelectorAll("aside.side-bar a");
   const sections = [...navLinks]
@@ -121,7 +203,6 @@ document.addEventListener("DOMContentLoaded", function () {
   onScroll();
 
 });
-
 
 document.addEventListener("DOMContentLoaded", function () {
   const backToTopLink = document.querySelector('.back-to-top');

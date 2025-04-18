@@ -221,6 +221,32 @@
             },
             "placement": "top",
             "endpoint": 0
+        },
+        {
+            "key": "field_67f92fe50ee82",
+            "label": "Layout",
+            "name": "layout",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "layout-1": "Layout 1",
+                "layout-2": "Layout 2"
+            },
+            "default_value": "layout-1",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
         }
     ],
     "location": [
@@ -241,5 +267,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744054275
+    "modified": 1744384167
 }

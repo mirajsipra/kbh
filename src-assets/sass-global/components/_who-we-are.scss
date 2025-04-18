@@ -1,6 +1,5 @@
 .who-we-are {
   padding: 140px 0 70px;
-  background-color: $dark_skin;
   position: relative;
 
   .page-about-people & {
@@ -33,7 +32,6 @@
     }
 
     h4 {
-      color: $zinc;
       font-size: 35.2px;
       line-height: 1.33;
       letter-spacing: -0.8px;
@@ -42,6 +40,12 @@
       @include media-breakpoint-down(md) {
         font-size: 22px;
       }
+    }
+    .content {
+      margin-top: 30px;
+    }
+    .button-wrapper {
+      margin-top: 30px;
     }
   }
 }

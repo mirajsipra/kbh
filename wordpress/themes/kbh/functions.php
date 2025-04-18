@@ -34,18 +34,12 @@ require get_template_directory() . '/inc/extras.php';
 // WordPress improvements - SVG support, slug in body class,
 require get_template_directory() . '/inc/wordpress-improvements.php';
 
-// Additional image sizes
-require get_template_directory() . '/inc/image-sizes.php';
-
 // Helper functions - Generate phone number, remove protocol from link, excerpt,
 // content, create slug from string
 require get_template_directory() . '/inc/helper-functions.php';
 
 // Shortcodes - current year, copyright year,
 require get_template_directory() . '/inc/shortcodes.php';
-
-// Favicon
-require get_template_directory() . '/inc/favicon-inject.php';
 
 // ACF improvements and compatibility functions
 require get_template_directory() . '/inc/acf-improvements.php';

@@ -49,3 +49,27 @@ function add_custom_a_class($atts, $item, $args, $depth) {
     return $atts;
 }
 add_filter('wpcf7_autop_or_not', '__return_false');
+
+// Formated Event Date
+function get_formatted_event_date($start_date, $end_date = '') {
+    if (!$start_date) return '';
+
+    $start_timestamp = strtotime($start_date);
+    $end_timestamp = $end_date ? strtotime($end_date) : null;
+
+    if ($end_timestamp && $end_date !== $start_date) {
+        $start_month = date('F', $start_timestamp);
+        $start_day = date('j', $start_timestamp);
+        $end_month = date('F', $end_timestamp);
+        $end_day = date('j', $end_timestamp);
+        $end_year = date('Y', $end_timestamp);
+
+        if ($start_month === $end_month) {
+            return "$start_month $start_day-$end_day, $end_year";
+        } else {
+            return date('F j, Y', $start_timestamp) . " - $end_month $end_day, $end_year";
+        }
+    }
+
+    return date('F j, Y', $start_timestamp);
+}

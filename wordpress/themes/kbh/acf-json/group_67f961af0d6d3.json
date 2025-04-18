@@ -1,13 +1,13 @@
 {
-    "key": "group_67f41e86a4c36",
-    "title": "Block - Media",
+    "key": "group_67f961af0d6d3",
+    "title": "Featured Video For This Media",
     "fields": [
         {
-            "key": "field_67f41e87b0720",
-            "label": "",
-            "name": "",
+            "key": "field_67f961af95f52",
+            "label": "Upload Video",
+            "name": "upload_video",
             "aria-label": "",
-            "type": "text",
+            "type": "file",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -16,24 +16,24 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "return_format": "url",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": ""
         }
     ],
     "location": [
         [
             {
-                "param": "block",
+                "param": "post_type",
                 "operator": "==",
-                "value": "acf\/media"
+                "value": "media"
             }
         ]
     ],
     "menu_order": 0,
-    "position": "normal",
+    "position": "side",
     "style": "default",
     "label_placement": "top",
     "instruction_placement": "label",
@@ -41,5 +41,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744051948
+    "modified": 1744396958
 }
