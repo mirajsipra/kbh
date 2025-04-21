@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
       type: 'doughnut',
       data: {
         labels: [
-          'College of Liberal Arts', 
+          'College of Liberal Arts',
           'McCombs School of Business',
           'Cockrell School of Engineering',
           'College of Natural Sciences',
@@ -64,7 +64,9 @@ document.addEventListener("DOMContentLoaded", function () {
             position: 'bottom',
             labels: {
               padding: 20,
-              font: { size: 12 },
+              font: {
+                size: 12
+              },
               usePointStyle: true,
               pointStyle: 'circle'
             }
@@ -160,4 +162,147 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+document.addEventListener('DOMContentLoaded', function () {
+  const popupTrigger = document.querySelector('.video-popup-trigger');
+  const popupOverlay = document.getElementById('video-popup');
+  const closeBtn = document.querySelector('.video-popup-close');
 
+  if (popupTrigger && popupOverlay && closeBtn) {
+      popupTrigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          popupOverlay.style.display = 'flex';
+      });
+
+      closeBtn.addEventListener('click', function () {
+          popupOverlay.style.display = 'none';
+          const iframe = popupOverlay.querySelector('iframe');
+          iframe.src = iframe.src; // Reset video
+      });
+
+      popupOverlay.addEventListener('click', function (e) {
+          if (e.target === popupOverlay) {
+              popupOverlay.style.display = 'none';
+              const iframe = popupOverlay.querySelector('iframe');
+              iframe.src = iframe.src;
+          }
+      });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const nextAnchors = document.querySelectorAll('.btn-next');
+  if (!nextAnchors.length) return;
+
+  nextAnchors.forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const currentId = this.getAttribute('data-person-id');
+      const blockId = this.getAttribute('data-block-id');
+      const personIds = window['personIds_' + blockId];
+
+      // Make sure personIds exists and is an array
+      if (!Array.isArray(personIds)) return;
+
+      const currentIndex = personIds.indexOf(parseInt(currentId));
+      if (currentIndex === -1) return;
+
+      const nextIndex = (currentIndex + 1) % personIds.length;
+      const nextId = personIds[nextIndex];
+
+      const currentModalEl = document.getElementById(blockId + '_' + currentId);
+      const nextModalEl = document.getElementById(blockId + '_' + nextId);
+
+      if (!currentModalEl || !nextModalEl) return;
+
+      // Close current modal
+      const currentModal = bootstrap.Modal.getInstance(currentModalEl);
+      if (currentModal) currentModal.hide();
+
+      // Open next modal
+      const nextModal = new bootstrap.Modal(nextModalEl);
+      nextModal.show();
+
+      // Check if the next person is the last person
+      const isLastPerson = nextIndex === personIds.length - 1;
+
+      // Disable the anchor tag if it's the last person
+      if (isLastPerson) {
+        this.setAttribute('aria-disabled', 'true');
+        this.style.pointerEvents = 'none';  
+        this.classList.add('disabled');  
+        this.setAttribute('tabindex', '-1');
+      } else {
+        this.removeAttribute('aria-disabled');
+        this.style.pointerEvents = '';  
+        this.classList.remove('disabled'); 
+        this.removeAttribute('tabindex');  
+      }
+    });
+  });
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const navLinks = document.querySelectorAll("aside.side-bar a");
+  const sections = [...navLinks]
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean); // Remove nulls if any
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetSection = document.querySelector(this.getAttribute("href"));
+      if (!targetSection) return;
+
+      window.scrollTo({
+        top: targetSection.offsetTop - 100,
+        behavior: "smooth"
+      });
+
+      // Immediately update the class
+      navLinks.forEach(link => link.classList.remove("current-item"));
+      this.classList.add("current-item");
+    });
+  });
+
+  function onScroll() {
+    let scrollPos = window.scrollY + 150;
+    sections.forEach((section, i) => {
+      if (
+        section.offsetTop <= scrollPos &&
+        section.offsetTop + section.offsetHeight > scrollPos
+      ) {
+        navLinks.forEach(link => link.classList.remove("current-item"));
+        navLinks[i].classList.add("current-item");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", onScroll);
+  window.addEventListener("load", onScroll);
+  onScroll();
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const backToTopLink = document.querySelector('.back-to-top');
+  const sectionTop = document.querySelector('.student-engagement');
+
+  if (backToTopLink && sectionTop) {
+    backToTopLink.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const sectionTopOffset = sectionTop.getBoundingClientRect().top + window.pageYOffset;
+
+      const offset = 150;
+
+      window.scrollTo({
+        top: sectionTopOffset - offset,
+        behavior: 'smooth'
+      });
+    });
+  }
+});

@@ -39,6 +39,7 @@ $blue_mild: #CED3D8;
 $gray_standard: #E3EAEF;
 $light_brown: #929292;
 $light_beige: #d8d3c6;
+$bluish_gray: #E5EAEE;
 
 
 
@@ -69,6 +70,7 @@ $colors: map-merge(( //
     "gray-standard": $gray_standard,
     "light-brown": $light_brown,
     "light-beige": $light_beige,
+    "bluish-gray": $bluish_gray,
 
 
 
@@ -90,6 +92,7 @@ $theme-colors: map-merge(( //
     "gray-standard": $gray_standard,
     "light-brown": $light_brown,
     "light-beige": $light_beige,
+    "bluish-gray": $bluish_gray,
   ),
   $theme-colors);
 

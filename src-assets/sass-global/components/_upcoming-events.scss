@@ -58,8 +58,19 @@
       .card-content {
         padding: 17px 19px 21px;
         flex-grow: 1;
-        border-top: 5px solid transparent;
-        @extend .transition;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 5px;
+          width: 0;
+          display: block;
+          background-color: $yellow;
+          transition: .3s all ease;
+        }
 
         @include media-breakpoint-down(md) {
           padding: 15px;
@@ -91,7 +102,9 @@
 
       &:hover {
         .card-content {
-          border-color: $yellow;
+          &::before {
+            width: 100%;
+          }
 
           &__inner {
             p {
