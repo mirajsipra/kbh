@@ -31,6 +31,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'content-with-background',
+        'title'              => 'Content With Background',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'content-with-accordions',
         'title'              => 'Content With Accordions',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -108,6 +113,11 @@ function register_acf_block_types() {
       [
         'name'               => 'student-stats',
         'title'              => 'Student Stats',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
+        'name'               => 'spacer',
+        'title'              => 'Spacer',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
       [

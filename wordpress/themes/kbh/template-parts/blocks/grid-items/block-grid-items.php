@@ -8,9 +8,12 @@ if (!empty($block['align'])) {
 require get_template_directory() . '/inc/block-start.php';
 $sub_heading = get_field('sub_heading');
 $heading = get_field('heading');
+$description = get_field('description');
+$button = get_field('button');
+$space = (get_field('reduce_space')) ? 'admission' : '' ;
 ?>
 
-<section class="our-approach">
+<section class="our-approach <?php echo $space; ?>">
   <div class="container">
     <?php if ($sub_heading || $heading): ?>
       <div class="title-block">
@@ -19,6 +22,9 @@ $heading = get_field('heading');
         <?php endif; ?>
         <?php if ($heading): ?>
           <h3 class="text-dark"><?php echo $heading; ?></h3>
+        <?php endif; ?>
+        <?php if ($description) : ?>
+        <p class="text-dark copy-lg mt-4"><?php echo $description; ?></p>
         <?php endif; ?>
       </div>
     <?php endif; ?>
@@ -60,6 +66,11 @@ $heading = get_field('heading');
         <?php endwhile; ?>
       <?php endif; ?>
     </div>
+    <?php if ($button) : ?>
+    <div class="btn-wrapper text-center">
+      <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-outline-black" <?php echo $target = ($button['target']) ? 'target="_blank"' : '' ;?>><?php echo esc_html($button['title']); ?></a>
+    </div>
+    <?php endif; ?>
   </div>
 </section>
 

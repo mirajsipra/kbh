@@ -9,46 +9,44 @@ require get_template_directory() . '/inc/block-start.php';
 $sub_heading = get_field('sub_heading');
 $heading = get_field('heading');
 $description = get_field('description');
-$button = get_field('button'); 
-$background_color = get_field('background_color'); 
- 
+$images = get_field('images'); // ACF gallery field returning IDs
 ?>
 
 <section class="about-students">
   <div class="container">
     <div class="about-students__inner">
       <div class="title-block">
-        <span class="heading-label text-primary text-uppercase">
-          the ENERGY management MINOR
-        </span>
-        <h3 class="text-white">The best way to prepare for a career in Energy.</h3>
-        <p>The Energy Management Minor (EMM) is designed to equip future energy leaders with the technical expertise and
-          business acumen needed to address our future. The minor incorporates coursework in business, geoscience, law,
-          and petroleum engineering.</p>
+        <?php if ($sub_heading) : ?>
+          <span class="heading-label text-primary text-uppercase"><?php echo esc_html($sub_heading); ?></span>
+        <?php endif; ?>
+        <?php if ($heading) : ?>
+          <h3 class="text-white"><?php echo esc_html($heading); ?></h3>
+        <?php endif; ?>
+        <?php if ($description) : ?>
+          <p><?php echo esc_html($description); ?></p>
+        <?php endif; ?>
       </div>
 
-      <div class="about-students__carousel-block">
-        <div class="swiper students-swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div class="image-ratio image-ratio--square">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/students-swiper-image-1.png" alt="">
-              </div>
+      <?php if (!empty($images) && is_array($images)) : ?>
+        <div class="about-students__carousel-block">
+          <div class="swiper students-swiper">
+            <div class="swiper-wrapper">
+              <?php foreach ($images as $image_id) : ?>
+                <?php if ($image_id) : ?>
+                <div class="swiper-slide">
+                  <div class="image-ratio image-ratio--square">
+                    <?php echo wp_get_attachment_image($image_id, 'medium_large'); ?>
+                  </div>
+                </div>
+              <?php endif; ?>
+              <?php endforeach; ?>
             </div>
-            <div class="swiper-slide">
-              <div class="image-ratio image-ratio--square">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/students-swiper-image-1.png" alt="">
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="image-ratio image-ratio--square">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/students-swiper-image-1.png" alt="">
-              </div>
-            </div>
+            <?php if (count($images) > 1) : ?>
+              <div class="swiper-pagination"></div>
+            <?php endif; ?>
           </div>
-          <div class="swiper-pagination"></div>
         </div>
-      </div>
+      <?php endif; ?>
     </div>
   </div>
 </section>

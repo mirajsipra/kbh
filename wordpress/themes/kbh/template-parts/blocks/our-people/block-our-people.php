@@ -62,10 +62,10 @@ if ($source_type === 'custom') {
         $social_profiles  = get_field('social_profiles', $person_id);
         $show_bio_button  = get_field('show_bio_button');
         $modal_id         = $unique_id . '_' . $person_id;
+
+        // Add current person ID to array
+        $all_person_ids[] = $person_id;
         ?>
-      <?php
-      echo '<script>const personIds_' . esc_js($unique_id) . ' = ' . json_encode($person_id) . ';</script>';
-      ?>
         <div class="<?php echo esc_attr($grid_item); ?>">
           <div class="team-card">
             <a href="#" class="team-card__inner" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>">
