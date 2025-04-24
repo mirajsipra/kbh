@@ -11,7 +11,7 @@ $person_per_page   = get_field('person_per_page') ?: -1;
 $source_type       = get_field('source_type');
 $person_ids        = [];
 $unique_id         = uniqid('person_block_');
-$all_person_ids = []; 
+$all_person_ids = [];
 
 if ($source_type === 'custom') {
   while (have_rows('select_person')) {
@@ -42,6 +42,8 @@ if ($source_type === 'custom') {
   }
   wp_reset_postdata();
 }
+$total_persons = count($person_ids);
+$current_index = 0;
 ?>
 
 <section class="our-team <?php echo esc_attr($overlap_section); ?>">
@@ -62,12 +64,14 @@ if ($source_type === 'custom') {
         $social_profiles  = get_field('social_profiles', $person_id);
         $show_bio_button  = get_field('show_bio_button');
         $modal_id         = $unique_id . '_' . $person_id;
-
-        // Add current person ID to array
+        $current_index++;
+        $is_last_post = ($current_index === $total_persons);
         $all_person_ids[] = $person_id;
+        $image_ratio_alt = ($grid_item === 'col-md-6 col-lg-4') ? 'team-card__alt' : '' ;
         ?>
-        <div class="<?php echo esc_attr($grid_item); ?>">
-          <div class="team-card">
+
+        <div class="<?php echo esc_attr($grid_item); ?> py-4">
+          <div class="team-card <?php echo $image_ratio_alt; ?>">
             <a href="#" class="team-card__inner" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>">
               <div class="card__image pos-rel">
                 <div class="image-ratio image-ratio--square">
@@ -90,7 +94,7 @@ if ($source_type === 'custom') {
                 <?php endif; ?>
 
                 <?php if ($social_profiles): ?>
-                  <div class="social-block mt-2">
+                  <div class="social-block mt-2 mb-3">
                     <ul class="list-reset d-flex">
                       <?php foreach ($social_profiles as $social):
                         $icon   = $social['icon'];
@@ -109,7 +113,7 @@ if ($source_type === 'custom') {
                 <?php endif; ?>
 
                 <?php if ($show_bio_button): ?>
-                  <div class="btn-wrapper mt-3">
+                  <div class="btn-wrapper mt-auto">
                     <a href="#" class="btn btn-outline-slate-blue text-uppercase" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>">
                       <?php esc_html_e('View Bio', 'kbh'); ?>
                     </a>
@@ -130,6 +134,7 @@ if ($source_type === 'custom') {
           'name'            => $name,
           'full_bio'        => $full_bio,
           'unique_id'        => $unique_id,
+          'is_last_post' => $is_last_post,
         ]);
         get_template_part('template-parts/partials/person/person', 'popup');
         ?>
@@ -146,9 +151,9 @@ if ($source_type === 'custom') {
   </div>
 </section>
       <!-- Output person IDs as JS array after the loop -->
-      <?php if (!empty($all_person_ids)) : ?>
-        <script>
-          window.personIds_<?php echo esc_js($unique_id); ?> = <?php echo json_encode($all_person_ids); ?>;
-        </script>
-      <?php endif; ?>
+<?php if (!empty($all_person_ids)) : ?>
+  <script>
+    window.personIds_<?php echo esc_js($unique_id); ?> = <?php echo json_encode($all_person_ids); ?>;
+  </script>
+<?php endif; ?>
 <?php require get_template_directory() . '/inc/block-end.php'; ?>

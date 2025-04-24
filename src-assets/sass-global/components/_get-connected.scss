@@ -8,7 +8,7 @@
   }
 
   .title-block {
-    margin-bottom: 22px;
+    margin-bottom: 28px;
 
     span {
       font-size: 12px;
@@ -49,9 +49,9 @@
           .social-caption {
             position: absolute;
             z-index: 2;
-            bottom: 24px;
-            left: 24px;
-            right: 24px;
+            bottom: 20px;
+            left: 15px;
+            right: 15px;
 
             .social-icon {
               a {
@@ -84,7 +84,7 @@
 }
 
 .social-block {
-  margin-bottom: 46px;
+  margin-bottom: 49px;
 
   ul {
     justify-content: center;
@@ -99,14 +99,21 @@
         display: block;
         width: 56px;
         height: 56px;
+        color: $zinc;
 
         @include media-breakpoint-down(md) {
           width: 40px;
           height: 40px;
+        }
 
-          svg {
-            width: 100%;
-            height: 100%;
+        svg {
+          width: 100%;
+          height: 100%;
+
+          g {
+            path {
+              fill: $zinc;
+            }
           }
         }
 

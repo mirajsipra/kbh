@@ -64,7 +64,7 @@
   .footer-links {
     ul {
       justify-content: end;
-      gap: 34px;
+      gap: 30px;
 
       @include media-breakpoint-down(lg) {
         justify-content: start;
@@ -87,7 +87,7 @@
   }
 
   .copyrights-with-links {
-    margin-top: 90px;
+    margin-top: 81px;
 
     @include media-breakpoint-down(lg) {
       margin-top: 45px;

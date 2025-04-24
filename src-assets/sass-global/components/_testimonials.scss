@@ -1,6 +1,10 @@
 .testimonials {
   padding-bottom: 115px;
 
+  .container-fluid {
+    padding: 0 25px;
+  }
+
   .students-minor & {
     .container-fluid {
       max-width: 1240px;
@@ -12,7 +16,7 @@
     border-radius: 15px;
 
     .page-home & {
-      margin-top: -177px;
+      margin-top: -166px;
     }
     .page-about-purpose & {
       margin-top: -472px;
@@ -22,8 +26,8 @@
       content: '“';
       position: absolute;
       z-index: 2;
-      top: 48px;
-      left: 32px;
+      top: 18px;
+      left: 18px;
       font-size: 200px;
       line-height: 1;
       font-weight: 800;
@@ -46,8 +50,8 @@
       content: '”';
       position: absolute;
       z-index: 2;
-      bottom: 40px;
-      right: 40px;
+      bottom:-72px;
+      right: 20px;
       font-size: 200px;
       line-height: 1;
       font-weight: 800;
@@ -85,7 +89,7 @@
 
       .swiper-slide {
         position: relative;
-        padding: 73px 25px 116px;
+        padding: 73px 44px 113px;
         z-index: 1;
 
         @include media-breakpoint-down(md) {
@@ -98,7 +102,7 @@
           .testimonials-avatar {
             width: 100%;
             max-width: 112px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             margin-left: auto;
             margin-right: auto;
 
@@ -113,7 +117,7 @@
 
           h4 {
             font-size: 35px;
-            margin-bottom: 34px;
+            margin-bottom: 31px;
             letter-spacing: -0.5px;
             line-height: 1.4;
 
@@ -122,11 +126,16 @@
               line-height: 1.3;
             }
           }
+
+          p {
+            font-size: 16px;
+            letter-spacing: .1px;
+          }
         }
       }
 
       .swiper-pagination {
-        bottom: 30px;
+        bottom: 24px;
       }
 
       .swiper-pagination-bullet {

@@ -95,7 +95,7 @@ if ($source_type === 'custom') {
   <div class="container">
     <div class="title-block">
       <?php if ($sub_heading = get_field('sub_heading')): ?>
-        <span class="heading-label"><?php echo esc_html($sub_heading); ?></span>
+        <span class="heading-label mb-4 pb-1"><?php echo esc_html($sub_heading); ?></span>
       <?php endif; ?>
       
       <?php if ($heading = get_field('heading')): ?>
@@ -104,7 +104,7 @@ if ($source_type === 'custom') {
       
       <?php if ($button = get_field('button')): ?>
         <div class="btn-wrapper">
-          <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-outline-secondary" <?php echo $button['target'] ? 'target="_blank"' : ''; ?>>
+          <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-md btn-outline-secondary" <?php echo $button['target'] ? 'target="_blank"' : ''; ?>>
             <?php echo esc_html($button['title']); ?>
           </a>
         </div>
