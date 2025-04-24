@@ -11,7 +11,7 @@ if (is_array($popup_data)) {
               <div class="modal-header">
                 <a href="#" class="btn btn-outline-slate-blue text-uppercase" data-bs-dismiss="modal">BACK TO ALL PEOPLE</a>
                 <a href="#" 
-                class="btn btn-next" 
+                class="btn btn-next <?php echo $is_last_post ? 'disabled' : ''; ?>" 
                 data-person-id="<?php echo esc_attr($person_id); ?>" 
                 data-block-id="<?php echo esc_attr($unique_id); ?>">
                 NEXT

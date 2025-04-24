@@ -1,7 +1,7 @@
 .our-team {
   padding: 75px 0;
   position: relative;
-  z-index: 2;
+  // z-index: 2;
 
   @include media-breakpoint-down(lg) {
     padding: 40px 0;
@@ -9,7 +9,7 @@
 
   .container {
     width: 100%;
-    max-width: 1025px;
+    max-width: 1015px;
     margin-left: auto;
     margin-right: auto;
 
@@ -26,7 +26,7 @@
   }
 
   &.negative-top-margin {
-    margin-top: -282px;
+    margin-top: -279px;
   }
 }
 
@@ -34,6 +34,11 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+
+  &__alt {
+    width: 100%;
+    max-width: 270px;
+  }
 
   &__inner {
     .card__image {
@@ -89,10 +94,17 @@
               display: block;
               width: 22px;
               height: 22px;
+              color: $white;
 
               svg {
                 width: 100%;
                 height: 100%;
+
+                g {
+                  path {
+                    fill: $white;
+                  }
+                }
               }
             }
           }
@@ -243,6 +255,8 @@
                   height: 27px;
 
                   a {
+                    color: $white;
+
                     &:hover {
                       opacity: 0.5;
                     }
@@ -250,6 +264,18 @@
                     svg {
                       width: 100%;
                       height: 100%;
+                    }
+                  }
+                }
+
+                a {
+                  color: $white;
+
+                  svg {
+                    g {
+                      path {
+                        fill: $white;
+                      }
                     }
                   }
                 }

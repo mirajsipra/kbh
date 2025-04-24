@@ -59,11 +59,11 @@ if ($source_type === 'custom') {
     <div class="our-legacy__inner">
       <div class="title-block">
         <?php if ($sub_heading = get_field('sub_heading')): ?>
-          <span class="heading-label"><?php echo esc_html($sub_heading); ?></span>
+          <span class="heading-label mb-0"><?php echo esc_html($sub_heading); ?></span>
         <?php endif; ?>
 
         <?php if ($heading = get_field('heading')): ?>
-          <h3 class="text-dark "><?php echo esc_html($heading); ?></h3>
+          <h3 class="text-dark font-bold"><?php echo esc_html($heading); ?></h3>
         <?php endif; ?>
       </div>
 
@@ -133,8 +133,8 @@ if ($source_type === 'custom') {
           </div>
           
         <?php if ($button = get_field('button')): ?>
-        <div class="btn-wrapper  mt-5 text-center">
-          <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-outline-secondary text-uppercase" <?php echo $button['target'] ? 'target="_blank"' : ''; ?>>
+        <div class="btn-wrapper mt-5 pt-1 text-center">
+          <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-md btn-outline-secondary text-uppercase" <?php echo $button['target'] ? 'target="_blank"' : ''; ?>>
             <?php echo esc_html($button['title']); ?>
           </a>
         </div>

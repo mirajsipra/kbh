@@ -71,9 +71,11 @@ $unique_id = uniqid('person_block_');
                   ],
                 ];
                 $members = new WP_Query($args);
+                $total_posts = $members->post_count;
                 if ($members->have_posts()) :
                   while ($members->have_posts()) : $members->the_post();
-           
+                  $current_post = $members->current_post + 1; // Zero-based, so we add 1
+                   $is_last_post = ($current_post === $total_posts);
                     $person_id = get_the_ID();
                     $name = get_the_title($person_id);
                     $designation = get_field('designation', $person_id);
@@ -140,6 +142,7 @@ $unique_id = uniqid('person_block_');
                         'name' => $name,
                         'full_bio' => $full_bio,
                         'unique_id' => $unique_id,
+                        'is_last_post' => $is_last_post,
                         ];
 
                         set_query_var('popup_data', $popup_data);
