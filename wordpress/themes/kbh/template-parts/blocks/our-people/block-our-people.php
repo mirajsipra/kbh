@@ -90,7 +90,7 @@ $current_index = 0;
                 <span class="designation text-dark font-normal"><?php echo esc_html($designation); ?></span>
 
                 <?php if (get_field('show_excerpt')): ?>
-                  <div class="excerpt mt-2"><?php echo esc_html($bio_trimmed); ?></div>
+                  <div class="excerpt mt-2 mb-3"><?php echo esc_html($bio_trimmed); ?></div>
                 <?php endif; ?>
 
                 <?php if ($social_profiles): ?>
