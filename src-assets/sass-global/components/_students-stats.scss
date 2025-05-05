@@ -23,7 +23,54 @@
     margin: 0 auto;
     position: relative;
   }
+  #myChart {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .chart-center-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-weight: bold;
+    color: #0b3558;
+    pointer-events: none;
+  }
 
+  .custom-legend {
+    display: flex;
+    margin: 0 auto;
+    max-width: 700px;
+    padding-top: 42px;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    margin: 5px;
+    color: #647582;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 110%; 
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .legend-item.active {
+    color: #0B3558;
+    font-weight: bold;
+  }
+  
+  .legend-color {
+    display: inline-block;
+    width: 21px;
+    height: 21px;
+    margin-right: 8px;
+    border-radius: 50%;
+  }
+  
   .chart-title {
     color: $slate_blue;
     text-align: center;

@@ -33,52 +33,75 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
-document.addEventListener("DOMContentLoaded", function () {
-  const chartEl = document.getElementById('myChart');
-  if (chartEl) {
-    const ctx = chartEl.getContext('2d');
 
-    new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: [
-          'College of Liberal Arts',
-          'McCombs School of Business',
-          'Cockrell School of Engineering',
-          'College of Natural Sciences',
-          'Jackson School of Geosciences'
-        ],
-        datasets: [{
-          data: [28, 17, 20, 25, 15],
-          backgroundColor: ['#BE3D19', '#1AB584', '#976AD9', '#336991', '#F28915'],
-          borderWidth: 0,
-          hoverOffset: 10
-        }]
+document.addEventListener('DOMContentLoaded', function () {
+  const canvas = document.getElementById('myChart');
+  if (!canvas || typeof chartLabels === 'undefined' || typeof chartData === 'undefined' || typeof chartColors === 'undefined') {
+    return;
+  }
+
+  const ctx = canvas.getContext('2d');
+  const centerLabel = document.getElementById('chartCenterLabel');
+  const defaultMutedColor = '#E3EAEF';
+  const activeIndex = 1;
+  let defaultLabel = chartData[activeIndex] + '%';
+
+  let backgroundColors = chartData.map((_, i) => i === activeIndex ? chartColors[i] : defaultMutedColor);
+
+  const myChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: chartLabels,
+      datasets: [{
+        data: chartData,
+        backgroundColor: backgroundColors,
+        hoverOffset: 10,
+        borderWidth: 4
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '55%',
-        plugins: {
-          legend: {
-            position: 'bottom',
-            labels: {
-              padding: 20,
-              font: {
-                size: 12
-              },
-              usePointStyle: true,
-              pointStyle: 'circle'
-            }
-          },
-          tooltip: {
-            enabled: false
-          }
+      onHover: (event, chartElements) => {
+        const dataset = myChart.data.datasets[0];
+        if (chartElements.length) {
+          const index = chartElements[0].index;
+          centerLabel.textContent = `${dataset.data[index]}%`;
+          dataset.backgroundColor = chartData.map((_, i) => i === index ? chartColors[i] : defaultMutedColor);
+          myChart.update();
+
+          document.querySelectorAll('.legend-item').forEach((el, i) => {
+            el.classList.toggle('active', i === index);
+          });
+        } else {
+          dataset.backgroundColor = chartData.map((_, i) => i === activeIndex ? chartColors[i] : defaultMutedColor);
+          centerLabel.textContent = defaultLabel;
+          document.querySelectorAll('.legend-item').forEach(el => el.classList.remove('active'));
+          document.querySelectorAll('.legend-item')[activeIndex]?.classList.add('active');
+          myChart.update();
         }
       }
-    });
-  }
+    }
+  });
+
+  document.querySelectorAll('.legend-item').forEach((el, i) => {
+    el.classList.toggle('active', i === activeIndex);
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    const dataset = myChart.data.datasets[0];
+    dataset.backgroundColor = chartData.map((_, i) => i === activeIndex ? chartColors[i] : defaultMutedColor);
+    centerLabel.textContent = defaultLabel;
+    document.querySelectorAll('.legend-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.legend-item')[activeIndex]?.classList.add('active');
+    myChart.update();
+  });
 });
+
+
 
 document.addEventListener('DOMContentLoaded', function () {
   const popupTrigger = document.querySelector('.video-popup-trigger');

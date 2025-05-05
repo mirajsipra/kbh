@@ -46,6 +46,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'contact-us',
+        'title'              => 'Contact Us',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'grid-items',
         'title'              => 'Grid Items',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -66,6 +71,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'get-involved',
+        'title'              => 'Get Involved',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'generic-content',
         'title'              => 'Generic Content',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -83,6 +93,11 @@ function register_acf_block_types() {
       [
         'name'               => 'impact',
         'title'              => 'Impact',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'job-board',
+        'title'              => 'Job Board',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
@@ -121,8 +136,18 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
       [
+        'name'               => 'student-engagment',
+        'title'              => 'Student Engagment',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],   
+      [
         'name'               => 'testimonials',
         'title'              => 'Testimonials',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'title-with-description',
+        'title'              => 'Title With Description',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
     ];
