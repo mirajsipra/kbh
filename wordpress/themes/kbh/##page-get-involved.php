@@ -14,15 +14,6 @@
 
 get_header(); ?>
 
-<section class="title-with-description">
-  <div class="container">
-    <div class="title-with-description__block small-container">
-      <h4 class="mb-4 pb-2 text-dark font-normal">Get Involved</h4>
-      <p>The KBH Energy Center aspires to be the nation’s preeminent energy center focused on the key issues of the energy industry.</p>
-    </div>
-  </div>
-</section>
-
 
 <section class="get-involved">
   <div class="container">

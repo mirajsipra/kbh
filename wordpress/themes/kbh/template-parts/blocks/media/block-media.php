@@ -98,7 +98,7 @@ if ($source_type === 'custom') {
           <div class="row gy-4">
             <?php foreach ($media as $post_id): ?>
               <?php
-              $thumbnail = get_the_post_thumbnail_url($post_id, 'medium');
+              $thumbnail = get_the_post_thumbnail_url($post_id, 'full');
               $title = get_the_title($post_id);
               $excerpt = get_the_excerpt($post_id);
               $terms = get_the_terms($post_id, 'media_types');

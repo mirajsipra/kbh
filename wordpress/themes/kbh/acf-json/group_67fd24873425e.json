@@ -20,6 +20,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_680a7bf2bd9fc",
+            "label": "Sub Heading",
+            "name": "sub_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_67fd248745fe9",
             "label": "Heading",
             "name": "heading",
@@ -142,5 +162,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744643406
+    "modified": 1745517563
 }

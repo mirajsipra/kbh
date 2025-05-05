@@ -44,7 +44,7 @@ function media_post_type() {
 		"show_ui" => true,
 		"has_archive" => true,
 		"capability_type" => "post",
-		"rewrite" => [ "slug" => "media", "with_front" => true ],
+		"rewrite" => [ "slug" => "media", "with_front" => false ],
 		"query_var" => true,
 		"menu_icon" => "dashicons-megaphone",
 		"supports" => [ "title", "editor", "thumbnail", "revisions", "author", "excerpt" ],

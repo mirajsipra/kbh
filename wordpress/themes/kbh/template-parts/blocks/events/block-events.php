@@ -49,14 +49,14 @@ if ($source_type === 'custom') {
       'relation' => 'OR',
       [
         'key' => 'start_date',
-        'value' => $current_date,
+        'value' => date('Ymd'),
         'compare' => '>=',
-        'type' => 'DATE',
+        'type' => 'NUMERIC',
       ],
       [
-        'key' => 'start_date',
+        'key' => 'end_date',
         'value' => date('Ymd'),
-        'compare' => '<',
+        'compare' => '>=',
         'type' => 'NUMERIC',
       ],
     ],
@@ -74,8 +74,15 @@ if ($source_type === 'custom') {
     'order' => 'DESC',
     'meta_key' => 'start_date',
     'meta_query' => [
+      'relation' => 'AND',
       [
         'key' => 'start_date',
+        'value' => date('Ymd'),
+        'compare' => '<',
+        'type' => 'NUMERIC',
+      ],
+      [
+        'key' => 'end_date',
         'value' => date('Ymd'),
         'compare' => '<',
         'type' => 'NUMERIC',
@@ -97,11 +104,11 @@ if ($source_type === 'custom') {
       <?php if ($sub_heading = get_field('sub_heading')): ?>
         <span class="heading-label mb-4 pb-1"><?php echo esc_html($sub_heading); ?></span>
       <?php endif; ?>
-      
+
       <?php if ($heading = get_field('heading')): ?>
         <h3 class="text-dark mb-4 pb-1"><?php echo esc_html($heading); ?></h3>
       <?php endif; ?>
-      
+
       <?php if ($button = get_field('button')): ?>
         <div class="btn-wrapper">
           <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-md btn-outline-secondary" <?php echo $button['target'] ? 'target="_blank"' : ''; ?>>
@@ -113,51 +120,51 @@ if ($source_type === 'custom') {
 
     <?php if (!empty($event)): ?>
       <div class="row gy-4">
-        <?php foreach ($event as $event_id): 
+        <?php foreach ($event as $event_id):
           $permalink = get_permalink($event_id);
           $title = get_the_title($event_id);
           $start_date = get_field('start_date', $event_id);
           $end_date = get_field('end_date', $event_id);
-        ?>
-        <div class="<?php echo esc_attr($grid_item); ?>">
-          <a href="<?php echo esc_url($permalink); ?>" class="events-card__inner">
-            <?php if (has_post_thumbnail($event_id)): ?>
-              <div class="card__image pos-rel">
-                <div class="image-ratio image-ratio--square">
-                  <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['class' => 'full']); ?>
-                  <?php
-                  $terms = get_the_terms($event_id, 'event_types');
-                  if (!empty($terms) && !is_wp_error($terms)) {
-                    $term_names = wp_list_pluck($terms, 'name'); // Extract names only
-                    echo '<div class="card-label"><p>' . esc_html(implode(', ', $term_names)) . '</p></div>';
-                  }
-                  ?>
-                </div>
-              </div>
-            <?php endif; ?>
-
-            <div class="card-content">
-              <div class="card-content__inner">
-                <h6 class="text-charcoal-blue font-normal"><?php echo esc_html($title); ?></h6>
-
-                <?php if ($start_date): 
-                $date = get_formatted_event_date($start_date, $end_date);
-                ?>
-                <div class="event-date">
-                  <div class="icon-wrap">
-                    <?php get_template_part('template-parts/svgs/svg-icon', 'event-calender'); ?>
+          ?>
+          <div class="<?php echo esc_attr($grid_item); ?>">
+            <a href="<?php echo esc_url($permalink); ?>" class="events-card__inner">
+              <?php if (has_post_thumbnail($event_id)): ?>
+                <div class="card__image pos-rel">
+                  <div class="image-ratio image-ratio--square">
+                    <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['class' => 'full']); ?>
+                    <?php
+                    $terms = get_the_terms($event_id, 'event_types');
+                    if (!empty($terms) && !is_wp_error($terms)) {
+                      $term_names = wp_list_pluck($terms, 'name'); // Extract names only
+                      echo '<div class="card-label"><p>' . esc_html(implode(', ', $term_names)) . '</p></div>';
+                    }
+                    ?>
                   </div>
-                  <span class="date-text"><?php echo esc_html($date); ?></span>
                 </div>
-                <?php endif; ?>
+              <?php endif; ?>
 
-                <div class="event-content">
-                  <?php echo apply_filters('the_content', get_post_field('post_content', $event_id)); ?>
+              <div class="card-content">
+                <div class="card-content__inner">
+                  <h6 class="text-charcoal-blue font-normal"><?php echo esc_html($title); ?></h6>
+
+                  <?php if ($start_date):
+                    $date = get_formatted_event_date($start_date, $end_date);
+                    ?>
+                    <div class="event-date">
+                      <div class="icon-wrap">
+                        <?php get_template_part('template-parts/svgs/svg-icon', 'event-calender'); ?>
+                      </div>
+                      <span class="date-text"><?php echo esc_html($date); ?></span>
+                    </div>
+                  <?php endif; ?>
+
+                  <div class="event-content">
+                    <?php echo apply_filters('the_content', get_post_field('post_content', $event_id)); ?>
+                  </div>
                 </div>
               </div>
-            </div>
-          </a>
-        </div>
+            </a>
+          </div>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>

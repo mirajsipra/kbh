@@ -1,7 +1,11 @@
+
 .who-we-are {
   padding: 140px 0 70px;
   position: relative;
 
+  .page-about-senator-hutchison & {
+    padding: 0 0 138px;
+  }
   .page-about-people & {
     padding-bottom: 348px;
   }
@@ -48,4 +52,12 @@
       margin-top: 30px;
     }
   }
+
+  
+  .page-about-senator-hutchison & {
+    .title-block {
+      max-width: 100%;
+    }
+  }
 }
+

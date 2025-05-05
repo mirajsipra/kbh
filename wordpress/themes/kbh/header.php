@@ -59,11 +59,15 @@
                         ]
                       );
                     }
+
+                    if ($button = get_field('header_button', 'option')) {
+                      $target = ($button['target']) ? 'target="_blank"' : '' ;
+                      echo '<div class="site-header__cta">';
+                      echo '<a href="' . $button['url'] . '" class="btn btn-primary" ' . $target . '>' . $button['title'] . '</a>';
+                      echo '</di>';
+                    }
                     ?>
        
-                  <div class="site-header__cta">
-                    <a href="#" class="btn btn-primary">GET INVOLVED</a>
-                  </div>
                 </div>
               </div>
             </div>

@@ -1,6 +1,5 @@
 .title-with-description {
   padding: 116px 0 108px;
-  text-align: center;
 
   @include media-breakpoint-down(lg) {
     padding: 50px 0 50px;
@@ -26,7 +25,6 @@
 
       h4 {
         color: $charcoal_blue;
-        text-align: center;
         font-size: 77px;
         font-style: normal;
         font-weight: 600;
@@ -45,7 +43,6 @@
 
       p {
         color: $zinc;
-        text-align: center;
         font-size: 25px;
         font-weight: 400;
         line-height: 1.33;

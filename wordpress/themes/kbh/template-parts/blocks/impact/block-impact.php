@@ -7,14 +7,21 @@ if (!empty($block['align'])) {
 
 require get_template_directory() . '/inc/block-start.php';
 
+$sub_heading = get_field('sub_heading');
 $heading = get_field('heading');
 ?>
 
 <section class="impact">
   <div class="container">
-    <?php if ($heading): ?>
+   
+    <?php if ($sub_heading || $heading): ?>
       <div class="title-block">
+      <?php if ($sub_heading): ?>
+        <span class="heading-label text-dusty-blue fw-bold"><?php echo esc_html($sub_heading); ?></span>
+      <?php endif; ?>
+      <?php if ($heading): ?>
         <h3><?php echo esc_html($heading); ?></h3>
+        <?php endif; ?>
       </div>
     <?php endif; ?>
 
