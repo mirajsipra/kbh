@@ -17,9 +17,9 @@ if (is_array($block_data)) {
           </div>
         </div>
         <div class="col-lg-6">
-          <div class="content-wrapper">
+          <div class="content-wrapper <?php echo $text_color; ?>">
               <?php if (!empty($sub_heading)): ?>
-                <p class="heading-label text-uppercase text-slate-blue mb-3"><?php echo esc_html($sub_heading); ?></p>
+                <p class="heading-label text-uppercase <?php echo $sub_heading_color; ?> mb-3"><?php echo esc_html($sub_heading); ?></p>
               <?php endif; ?>
 
             <?php if (!empty($heading)): ?>

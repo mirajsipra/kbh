@@ -68,7 +68,7 @@ $space = (get_field('reduce_space')) ? 'admission' : '' ;
     </div>
     <?php if ($button) : ?>
     <div class="btn-wrapper text-center">
-      <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-outline-black" <?php echo $target = ($button['target']) ? 'target="_blank"' : '' ;?>><?php echo esc_html($button['title']); ?></a>
+      <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-outline-primary" <?php echo $target = ($button['target']) ? 'target="_blank"' : '' ;?>><?php echo esc_html($button['title']); ?></a>
     </div>
     <?php endif; ?>
   </div>

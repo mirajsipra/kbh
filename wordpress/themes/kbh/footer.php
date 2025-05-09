@@ -20,7 +20,7 @@
  }
 
 
-$bg_gradiant = 'footer-gradiant'; // Default class
+$bg_gradiant = 'bg-gradient__alt'; // Default class
 
 if (is_post_type_archive() || is_singular()) {
     $post_type = get_post_type();
@@ -34,7 +34,7 @@ if (is_post_type_archive() || is_singular()) {
 }
 ?>
 
-<footer class="site-footer <?php echo esc_attr($bg_gradiant); ?>">
+<footer class="site-footer bg-gradient <?php echo esc_attr($bg_gradiant); ?>">
   <div class="container">
     <hr class="border-top">
     <div class="row align-items-center">

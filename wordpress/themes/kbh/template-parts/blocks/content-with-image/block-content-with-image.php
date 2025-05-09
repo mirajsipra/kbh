@@ -13,6 +13,8 @@ $list             = get_field('list');
 $button           = get_field('button');
 $image            = get_field('image');
 $background_color = get_field('background_color');
+$sub_heading_color = get_field('sub_heading_color');
+$text_color = get_field('text_color');
 $overlap_section  = get_field('overlap_section') ? 'negative-bottom-margin' : '';
 $reverse_column   = get_field('reverse_column') ? 'flex-lg-row-reverse' : '';
 
@@ -24,6 +26,8 @@ $block_data = array(
   'list' => $list,
   'image' => $image,
   'background_color' => $background_color,
+  'text_color' => $text_color,
+  'sub_heading_color' => $sub_heading_color,
   'overlap_section' => $overlap_section,
   'reverse_column' => $reverse_column,
 );

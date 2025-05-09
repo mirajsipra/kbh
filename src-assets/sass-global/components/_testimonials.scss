@@ -11,13 +11,22 @@
     }
   }
 
+
+  .page-about-senator-hutchison &,
+  .page-energy-minor & {
+    .container {
+      max-width: 1025px;
+    }
+  }
+
   &__swiper-block {
     position: relative;
     border-radius: 15px;
 
-    .page-home & {
+    .negative-top-margin & {
       margin-top: -166px;
     }
+
     .page-about-purpose & {
       margin-top: -472px;
     }
@@ -50,7 +59,7 @@
       content: '”';
       position: absolute;
       z-index: 2;
-      bottom:-72px;
+      bottom: -72px;
       right: 20px;
       font-size: 200px;
       line-height: 1;
@@ -99,6 +108,18 @@
         &__inner {
           text-align: center;
 
+          .page-about-senator-hutchison & {
+            width: 100%;
+            max-width: 845px;
+            margin: 0 auto;
+          }
+
+          .page-energy-minor & {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+          }
+
           .testimonials-avatar {
             width: 100%;
             max-width: 112px;
@@ -121,6 +142,11 @@
             letter-spacing: -0.5px;
             line-height: 1.4;
 
+            .page-energy-minor & {
+              font-size: 30px;
+              color: $dark_skin !important;
+            }
+
             @include media-breakpoint-down(md) {
               font-size: 18px;
               line-height: 1.3;
@@ -128,8 +154,24 @@
           }
 
           p {
-            font-size: 16px;
             letter-spacing: .1px;
+
+            .page-energy-minor & {
+              color: $dusty_gray !important;
+              letter-spacing: 0;
+            }
+
+            &.copy-lg {
+              line-height: 1.38;
+            }
+          }
+
+          span {
+            font-size: 12px;
+            line-height: 2.16;
+            letter-spacing: 1.25px;
+            font-weight: 700;
+            display: block;
           }
         }
       }
@@ -142,9 +184,10 @@
         background-color: rgba(255, 255, 255, 0.25);
         width: 9px;
         height: 9px;
+        opacity: 1;
 
         &-active {
-          background-color: $yellow;
+          background-color: $orange;
           width: 9px;
           height: 9px;
         }

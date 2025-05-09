@@ -244,9 +244,63 @@
                 "bg-secondary": "Secondary",
                 "bg-dark": "Dark",
                 "bg-dark-skin": "Dark Skin",
+                "bg-dusty-blue": "Dusty Blue",
                 "bg-white": "White"
             },
             "default_value": "bg-dark-skin",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_681cccaa2c176",
+            "label": "Sub Heading Color",
+            "name": "sub_heading_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "text-dark": "Dark",
+                "text-white": "White",
+                "text-dusty-blue": "Dusty Blue"
+            },
+            "default_value": "text-dusty-blue",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_681ccb465a0c0",
+            "label": "Text Color",
+            "name": "text_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "text-dark": "Dark",
+                "text-white": "White"
+            },
+            "default_value": "text-dark",
             "return_format": "value",
             "multiple": 0,
             "allow_null": 0,
@@ -313,5 +367,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1745257789
+    "modified": 1746717895
 }

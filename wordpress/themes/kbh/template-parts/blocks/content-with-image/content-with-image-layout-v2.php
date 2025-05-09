@@ -7,7 +7,7 @@ if (is_array($block_data)) {
 
 <section class="generic-image-with-content <?php echo esc_attr($background_color); ?>">
     <div class="container">
-        <div class="row <?php echo esc_attr($reverse_column); ?> gy-5">
+        <div class="row <?php echo esc_attr($reverse_column); ?>">
             <div class="col-lg-6">
                 <div class="image-wrapper">
                     <div class="image-ratio image-ratio--square">
@@ -19,9 +19,9 @@ if (is_array($block_data)) {
             </div>
             <div class="col-lg-6">
                 
-                <div class="content-block text-dark"> 
+                <div class="content-block <?php echo $text_color; ?>"> 
                   <?php if (!empty($sub_heading)): ?>
-                    <span class="d-block copy-sm text-slate-blue mb-4 pb-2"><?php echo $sub_heading; ?></span>
+                    <span class="d-block copy-sm <?php echo $sub_heading_color; ?> mb-4 pb-2"><?php echo $sub_heading; ?></span>
                   <?php endif; ?>
                   <?php if (!empty($heading)): ?>
                      <h6 class="mb-2 font-demi"><?php echo esc_html($heading); ?></h6>

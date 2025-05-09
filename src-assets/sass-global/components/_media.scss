@@ -40,7 +40,7 @@
       }
 
       &::-webkit-scrollbar-thumb {
-        background-color: rgba($yellow, 0.3);
+        background-color: rgba($orange, 0.3);
         border-radius: 5px;
       }
 
@@ -204,7 +204,7 @@
                 height: 5px;
                 width: 0;
                 display: block;
-                background-color: $yellow;
+                background-color: $orange;
                 transition: .3s all ease;
               }
 

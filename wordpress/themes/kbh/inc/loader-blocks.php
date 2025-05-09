@@ -106,6 +106,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
       [
+        'name'               => 'notes',
+        'title'              => 'Notes',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],
+      [
         'name'               => 'our-mission',
         'title'              => 'Our Mission',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],

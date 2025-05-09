@@ -1,4 +1,8 @@
-<section class="our-newsletter our-newsletter__alt">
+<?php
+$padding = (get_field('padding_top')) ? 'increase-padding' : '' ;
+
+?>
+<section class="our-newsletter our-newsletter__alt <?php echo $padding; ?>">
   <div class="container">
     <div class="our-newsletter__inner">
       <?php get_template_part('template-parts/partials/social-profiles'); ?>

@@ -1,11 +1,12 @@
 <?php
 $testimonials = get_field('testimonials');
+$overlap_section   = get_field('overlap_section') ? 'negative-top-margin' : '';
 $container = (get_field('small_container') ? 'container' : 'container-fluid');
 $has_multiple = is_array($testimonials) && count($testimonials) > 1;
 ?>
-<section class="testimonials bg-dark-skin">
+<section class="testimonials <?php the_field('background_color') ?> <?php echo $overlap_section; ?>">
   <div class="<?php echo $container; ?>">
-    <div class="testimonials__swiper-block bg-dark">
+    <div class="testimonials__swiper-block bg-success">
       <div class="swiper">
         <div class="swiper-wrapper">
           <?php if (have_rows('testimonials')): ?>
@@ -26,7 +27,7 @@ $has_multiple = is_array($testimonials) && count($testimonials) > 1;
                   <?php endif; ?>
 
                   <?php if ($description): ?>
-                    <h4 class="text-dark-skin">
+                    <h4 class="text-white">
                       <?php echo $description; ?>
                     </h4>
                   <?php endif; ?>

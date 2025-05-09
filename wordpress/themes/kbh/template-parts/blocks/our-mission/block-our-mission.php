@@ -19,7 +19,7 @@ $video_url = get_field('video');
     <div class="container">
         <div class="our-mission__inner">
             <?php if ($sub_heading): ?>
-                <span class="heading-label"><?php echo esc_html($sub_heading); ?></span>
+                <span class="heading-label text-white"><?php echo esc_html($sub_heading); ?></span>
             <?php endif; ?>
 
             <?php if ($heading): ?>

@@ -1,5 +1,6 @@
 .curriculum {
   padding: 125px 0 380px;
+  position: relative;
 
   @include media-breakpoint-down(xl) {
     padding: 120px 0 300px;
@@ -7,6 +8,10 @@
 
   @include media-breakpoint-down(md) {
     padding: 50px 0 250px;
+  }
+
+  .container {
+    max-width: 1025px;
   }
 
   .title-block {
@@ -65,14 +70,17 @@
 
       &::before {
         left: 0;
+        display: none;
       }
 
       &::after {
-        right: 0;
+        // right: 0;
+        left: 50%;
+        transform: translateX(-50%);
       }
 
       p {
-        color: $slate_blue;
+        color: $dusty_blue;
         letter-spacing: .5px;
         @extend .font-extra-bold;
       }
@@ -82,16 +90,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 15px;
+      flex-direction: column;
 
       .accordion-item {
-        width: 49%;
-        background-color: $slate_blue;
+        width: 100%;
+        background-color: #B0C0CC;
         border-radius: 10px;
         border: none;
         height: fit-content;
 
         @include media-breakpoint-down(xl) {
-          width: 48%;
+          width: 100%;
         }
 
         @include media-breakpoint-down(lg) {
@@ -171,6 +180,10 @@
               padding-top: 33.5%;
             }
           }
+        }
+
+        &.active {
+          background-color: $orange;
         }
       }
 

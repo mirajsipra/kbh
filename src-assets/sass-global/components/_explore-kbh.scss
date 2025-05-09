@@ -6,11 +6,15 @@
     padding: 90px 0 90px;
   }
 
+  .container {
+    max-width: 1095px;
+  }
+
   .content-block {
-    width: 37.5vw;
-    margin-right: auto;
-    display: flex;
-    align-items: center;
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    margin-bottom: 57px;
 
     @include media-breakpoint-down(lg) {
       width: 100%;
@@ -18,11 +22,12 @@
     }
 
     &__inner {
-      width: 100%;
-      max-width: 400px;
-      margin-left: auto;
-      // margin-right: auto;
-      padding-right: 65px;
+      // width: 100%;
+      // max-width: 400px;
+      // margin-left: auto;
+      // // margin-right: auto;
+      // padding-right: 65px;
+      text-align: center;
 
       @include media-breakpoint-down(lg) {
         max-width: 100%;
@@ -34,12 +39,15 @@
 
       p {
         letter-spacing: -.5px;
+        max-width: 550px;
+        margin: 0 auto;
       }
 
       .swiper-pagination {
         margin-top: 60px;
         position: relative;
         text-align: left;
+        display: none;
 
         @include media-breakpoint-down(md) {
           margin-top: 36px;
@@ -65,7 +73,7 @@
   }
 
   &__swiper-block {
-    width: 62.5vw;
+    width: 100%;
     overflow: hidden;
 
     @include media-breakpoint-down(lg) {
@@ -86,7 +94,7 @@
     }
 
     .swiper-slide {
-      width: 48%;
+      width: 33.5%;
       will-change: transform;
       display: flex;
       justify-content: center;
@@ -128,7 +136,7 @@
         .image-wrapper {
           .image-ratio {
             transition: .3s all ease;
-            padding-top: 95.5%;
+            padding-top: 112.5%;
           }
         }
 
@@ -137,7 +145,7 @@
           left: 0;
           right: 0;
           bottom: 0;
-          padding: 35px;
+          padding: 34px;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -153,12 +161,20 @@
             gap: 12px;
           }
 
+          .caption-title {
+            width: 60%;
+          }
+
           .caption-text-wrapper {
+            opacity: 0;
+            visibility: hidden;
+            @extend .transition;
+
             .caption-btn {
               .btn {
-                @include media-breakpoint-down(md) {
-                  font-size: 10px;
-                }
+                font-size: 8px;
+                @extend .font-extra-bold;
+                letter-spacing: .9px;
               }
             }
           }
@@ -171,13 +187,20 @@
         transform: scale(1);
         margin-left: auto;
         margin-right: 1%;
+
+        .image-caption {
+          .caption-text-wrapper {
+            opacity: 1;
+            visibility: visible;
+          }
+        }
       }
     }
   }
 
   &__alt {
     .container {
-      max-width: 1200px;
+      max-width: 1205px;
     }
 
     .row {
@@ -195,6 +218,7 @@
 
         p {
           letter-spacing: 0;
+          max-width: 620px;
         }
 
         .swiper-pagination {
@@ -216,12 +240,22 @@
         }
 
         &__inner {
+          .image-wrapper {
+            .image-ratio {
+              padding-top: 86%;
+            }
+          }
+
           .caption-title {
             padding-bottom: 35px;
             @extend .transition;
 
             @include media-breakpoint-down(md) {
               padding-bottom: 20px;
+            }
+
+            h6 {
+              font-size: 25px;
             }
           }
 
@@ -231,21 +265,32 @@
             justify-content: flex-start;
             transform: translateY(calc(100% - 100px));
             @extend .transition;
-          }
+            padding-bottom: 26px;
 
-          .caption-text-wrapper {
-            .caption-btn {
-              padding-top: 21px;
+            .caption-text-wrapper {
+              .caption-btn {
+                padding-top: 28px;
 
-              @include media-breakpoint-down(md) {
-                padding-top: 12px;
+
+                @include media-breakpoint-down(md) {
+                  padding-top: 12px;
+                }
+
+                .btn {
+                  font-size: 11px;
+                  letter-spacing: 1.25px;
+                }
               }
-            }
 
-            p {
-              @include media-breakpoint-down(md) {
-                font-size: 13px;
-                line-height: 1.1;
+              p {
+                font-size: 17px;
+                line-height: 1.33;
+                font-weight: 500;
+
+                @include media-breakpoint-down(md) {
+                  font-size: 13px;
+                  line-height: 1.1;
+                }
               }
             }
           }

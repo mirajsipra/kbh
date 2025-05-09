@@ -158,11 +158,11 @@
             },
             "choices": {
                 "text-primary": "Primary",
-                "text-dark-skin": "White",
+                "text-white": "White",
                 "text-dusty-blue": "Dusty Blue",
                 "text-dark": "Dark"
             },
-            "default_value": "text-dark-skin",
+            "default_value": "text-white",
             "return_format": "value",
             "multiple": 0,
             "allow_null": 0,
@@ -186,7 +186,7 @@
             },
             "choices": {
                 "text-primary": "Primary",
-                "text-dark-skin": "White",
+                "text-white": "White",
                 "text-dusty-blue": "Dusty Blue",
                 "text-dark": "Dark"
             },
@@ -217,5 +217,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1745346320
+    "modified": 1746718346
 }

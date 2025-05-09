@@ -1,5 +1,5 @@
 .impact {
-  padding: 150px 0;
+  padding: 95px 0 113px;
   background-color: $zinc;
 
   @include media-breakpoint-down(lg) {
@@ -8,6 +8,10 @@
 
   @include media-breakpoint-down(md) {
     padding: 50px 0;
+  }
+
+  .container {
+    max-width: 1205px;
   }
 
   .title-block {
@@ -19,16 +23,12 @@
     margin-bottom: 58px;
 
     h3 {
+      color: $white;
+      text-align: center;
       font-size: 30px;
-      color: #FFF;
-
-text-align: center;
-font-family: Manrope;
-font-size: 30px;
-font-style: normal;
-font-weight: 500;
-line-height: 125%; /* 37.5px */
-letter-spacing: -1px;
+      line-height: 1.25;
+      letter-spacing: -1px;
+      @extend .font-medium;
     }
   }
 
@@ -41,7 +41,7 @@ letter-spacing: -1px;
 
     .image-wrapper {
       .image-ratio--square {
-        padding-top: 130.3%;
+        padding-top: 134.3%;
 
         @include media-breakpoint-down(lg) {
           padding-top: 100%;

@@ -219,7 +219,8 @@
             "choices": {
                 "bg-primary": "Primary",
                 "bg-secondary": "Secondary",
-                "bg-dark": "Dark"
+                "bg-dark": "Dark",
+                "bg-dusty-blue": "Dusty Blue"
             },
             "default_value": "bg-dark",
             "return_format": "value",
@@ -248,5 +249,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744641184
+    "modified": 1746470530
 }

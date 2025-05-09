@@ -19,7 +19,7 @@ $content_align = get_field('content_align');
 
 <section class="who-we-are <?php echo esc_attr($background_color); ?>">
   <div class="container">
-    <div class="title-block <?php echo esc_attr($content_align); ?>">
+    <div class="title-block mb-0 <?php echo esc_attr($content_align); ?>">
       
       <?php if ($sub_heading): ?>
         <span class="heading-label <?php echo esc_attr($sub_heading_color); ?>">

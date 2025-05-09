@@ -73,7 +73,7 @@
     .hero-navigation {
       border-radius: 110px;
       padding: 22px 40px;
-      background-color: $dusty_blue;
+      background-color: $white;
       width: fit-content;
       margin-left: auto;
       margin-right: auto;
@@ -111,7 +111,7 @@
         }
 
         .nav-link {
-          color: $white;
+          color: $dusty_blue;
           @extend .font-arial;
           font-size: 13.2px;
           font-weight: 900;
@@ -139,13 +139,13 @@
             bottom: -6px;
             height: 2px;
             width: 0;
-            background-color: $yellow;
+            background-color: $orange;
             @extend .transition;
           }
 
           &:hover,
           &.active {
-            color: $yellow;
+            color: $orange;
             text-decoration: underline;
             text-underline-offset: 2px;
 

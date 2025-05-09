@@ -42,7 +42,7 @@ $color_classes = trim("$background_color $heading_color");
                     $button_target = !empty($button['target']) ? 'target="' . esc_attr($button['target']) . '"' : '';
                 ?>
                     <div class="btn-wrapper">
-                        <a href="<?php echo $button_url; ?>" <?php echo $button_target; ?> class="btn btn-white">
+                        <a href="<?php echo $button_url; ?>" <?php echo $button_target; ?> class="btn btn-primary">
                             <?php echo $button_title; ?>
                         </a>
                     </div>

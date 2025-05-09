@@ -62,7 +62,7 @@ $navigation_possition = (get_field('show_navigation_on_top')) ? 'has-navigation'
 
       <?php if (!$hide_button) : ?>
         <div class="cta-wrapper">
-          <a href="#" class="text-primary">Explore
+          <a href="#" class="text-yellow">Explore
             <span class="icon-wrap">
              <?php get_template_part('template-parts/svgs/svg-icon','arrow-down'); ?>
             </span>

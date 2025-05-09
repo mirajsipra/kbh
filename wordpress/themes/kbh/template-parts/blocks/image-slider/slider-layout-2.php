@@ -8,11 +8,11 @@
           <?php endif; ?>
 
           <?php if ($heading = get_field('heading')): ?>
-            <h3 class="text-dark"><?php echo esc_html($heading); ?></h3>
+            <h3 class="text-dark font-bold mb-4 pb-2"><?php echo esc_html($heading); ?></h3>
           <?php endif; ?>
 
           <?php if ($description = get_field('description')): ?>
-            <p class="copy-lg text-dark"><?php echo esc_html($description); ?></p>
+            <p class="copy-lg text-dark font-light"><?php echo esc_html($description); ?></p>
           <?php endif; ?>
 
           <?php if (have_rows('slider') && count(get_field('slider')) > 1): ?>
@@ -40,7 +40,7 @@
                     <div class="image-caption">
                       <div class="caption-title">
                         <?php if ($title): ?>
-                          <h6 class="text-white"><?php echo esc_html($title); ?></h6>
+                          <h6 class="text-white font-bold"><?php echo esc_html($title); ?></h6>
                         <?php endif; ?>
                       </div>
                       <div class="caption-text-wrapper">

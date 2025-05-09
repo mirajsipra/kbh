@@ -246,3 +246,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+  const accordionItems = document.querySelectorAll('.accordion-item');
+
+  accordionItems.forEach((item) => {
+    const collapseElement = item.querySelector('.accordion-collapse');
+
+    // Add 'active' when shown
+    collapseElement.addEventListener('shown.bs.collapse', function () {
+      item.classList.add('active');
+    });
+
+    // Remove 'active' when hidden
+    collapseElement.addEventListener('hidden.bs.collapse', function () {
+      item.classList.remove('active');
+    });
+  });
+});

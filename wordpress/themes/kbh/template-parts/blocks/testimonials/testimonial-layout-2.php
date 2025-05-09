@@ -1,11 +1,12 @@
 <?php
 $testimonials = get_field('testimonials');
+$overlap_section   = get_field('overlap_section') ? 'negative-top-margin' : '';
 $container = (get_field('small_container') ? 'container' : 'container-fluid');
 $has_multiple = is_array($testimonials) && count($testimonials) > 1;
 ?>
-<section class="testimonials testimonials-secondary bg-white">
+<section class="testimonials testimonials-secondary <?php the_field('background_color'); ?> <?php echo $overlap_section; ?>">
   <div class="<?php echo $container; ?>">
-    <div class="testimonials__swiper-block bg-dusty-blue">
+    <div class="testimonials__swiper-block bg-dark">
       <div class="swiper">
         <div class="swiper-wrapper">
           <?php if (have_rows('testimonials')): ?>
@@ -26,15 +27,20 @@ $has_multiple = is_array($testimonials) && count($testimonials) > 1;
                   <?php endif; ?>
 
                   <?php if ($description): ?>
-                    <h4 class="text-charcoal-blue">
+                    <h4 class="text-white">
                       <?php echo $description; ?>
                     </h4>
                   <?php endif; ?>
 
                   <?php if ($bio): ?>
-                    <p class="text-white">
+                    <p class="text-primary copy-lg">
                       <?php echo esc_html($bio); ?>
                     </p>
+                  <?php endif; ?>
+                        <?php if ($bio): ?>
+                    <span class="text-primary text-uppercase">
+                      FOUNDING MEMBER
+                    </span>
                   <?php endif; ?>
                 </div>
               </div>

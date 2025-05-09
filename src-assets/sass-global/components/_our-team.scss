@@ -17,7 +17,7 @@
       margin-bottom: 32px;
 
       .heading-label {
-        color: $zinc;
+        // color: $zinc;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         font-weight: 800;
@@ -75,6 +75,10 @@
         margin-bottom: 8px;
       }
 
+      .excerpt {
+        color: $slate_blue;
+      }
+
       p {
         color: $slate_blue;
         margin-bottom: 20px;
@@ -94,7 +98,8 @@
               display: block;
               width: 22px;
               height: 22px;
-              color: $white;
+              // color: $white;
+              color: $slate_blue;
 
               svg {
                 width: 100%;
@@ -105,6 +110,17 @@
                     fill: $white;
                   }
                 }
+
+                path,
+                circle,
+                rect {
+                  fill: currentColor;
+                }
+              }
+
+              &:hover {
+                color: $orange;
+                opacity: 1;
               }
             }
           }
@@ -269,7 +285,7 @@
                 }
 
                 a {
-                  color: $white;
+                  color: $slate_blue;
 
                   svg {
                     g {
@@ -277,6 +293,15 @@
                         fill: $white;
                       }
                     }
+
+                    path,
+                    circle {
+                      fill: currentColor;
+                    }
+                  }
+
+                  &:hover {
+                    color: $orange;
                   }
                 }
               }

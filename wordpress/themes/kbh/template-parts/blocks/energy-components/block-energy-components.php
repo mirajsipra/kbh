@@ -43,21 +43,21 @@ $modalIndex = 1;
             $desc = $course['description'];
             $image_id = $course['image'];
             $image = wp_get_attachment_image($image_id, 'full');
-
+            $parent_id = ($type === 'summer') ? '#requiredCourses' : '#remainingCourses';
             ob_start(); // Start buffering output
             ?>
             <div class="accordion-item">
               <div class="accordion-header d-flex align-items-center justify-content-between">
                 <button class="accordion-button bg-transparent text-dark collapsed" type="button"
                   data-bs-toggle="collapse" data-bs-target="#course<?php echo $index; ?>" aria-expanded="false"
-                  aria-controls="course<?php echo $index; ?>">
+                  aria-controls="course<?php echo $index; ?>" data-bs-parent="<?php echo $parent_id; ?>">
                   <?php echo esc_html($title); ?>
                 </button>
                 <a class="btn btn-reset btn--modal" data-bs-toggle="modal" data-bs-target="#modal<?php echo $modalIndex; ?>">
                  <?php get_template_part('template-parts/svgs/svg-icon', 'plus'); ?>
                 </a>
               </div>
-              <div id="course<?php echo $index; ?>" class="accordion-collapse collapse">
+              <div id="course<?php echo $index; ?>" data-bs-parent="<?php echo $parent_id; ?>" class="accordion-collapse collapse">
                 <?php if ($image) : ?>
                 <div class="accordion-body">
                   <div class="image-ratio image-ratio--square">
@@ -101,7 +101,7 @@ $modalIndex = 1;
         ?>
 
         <!-- Summer Courses Column -->
-        <div class="col-lg-8">
+        <div class="col-lg-6">
           <div class="courses-summary">
             <p class="copy-sm"><?php echo __('Required Summer Courses:', 'kbh'); ?></p>
           </div>
@@ -111,7 +111,7 @@ $modalIndex = 1;
         </div>
 
         <!-- Remaining Courses Column -->
-        <div class="col-lg-4">
+        <div class="col-lg-6">
           <div class="courses-summary remaining-courses-summary">
             <p class="copy-sm"><?php echo __('Remaining Courses (Pick 2):', 'kbh'); ?></p>
           </div>

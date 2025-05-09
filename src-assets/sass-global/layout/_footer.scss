@@ -1,6 +1,7 @@
 .site-footer {
   background-color: $zinc;
   padding-bottom: 47px;
+  border-bottom: 5px solid $orange;
 
   &.bg-gradient {
     background-image: none !important;
@@ -18,6 +19,16 @@
       z-index: 1;
       pointer-events: none;
     }
+
+    &__alt {
+      background-image: none !important;
+      position: relative;
+
+      &::before {
+        min-height: 390px;
+      }
+    }
+
   }
 
   .container {
@@ -81,7 +92,7 @@
       @extend .transition;
 
       &:hover {
-        color: $yellow;
+        color: $orange;
       }
     }
   }
@@ -125,7 +136,7 @@
         }
 
         &:hover {
-          color: $yellow;
+          color: $orange;
         }
       }
     }

@@ -1,13 +1,15 @@
 .get-connected {
+  padding: 152px 0 110px;
+  background-color: $zinc;
+  overflow: hidden;
+
   .page-student-council & {
     padding: 152px 0 0px;
   }
+
   .page-job-board & {
     padding: 152px 0 0px;
   }
-  padding: 152px 0 271px;
-  background-color: $zinc;
-  overflow: hidden;
 
   @include media-breakpoint-down(md) {
     padding: 90px 0 90px;
@@ -15,6 +17,11 @@
 
   .title-block {
     margin-bottom: 28px;
+
+    .page-energy-minor &,
+    .page-student-council & {
+      margin-bottom: 70px;
+    }
 
     span {
       font-size: 12px;
@@ -65,7 +72,7 @@
 
                 &:hover,
                 &:focus {
-                  color: $yellow;
+                  color: $orange;
                 }
               }
             }
@@ -82,7 +89,7 @@
     height: 9px;
 
     &-active {
-      background-color: $yellow;
+      background-color: $orange;
       width: 9px;
       height: 9px;
     }

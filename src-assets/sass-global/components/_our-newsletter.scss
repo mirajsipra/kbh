@@ -1,7 +1,11 @@
 .our-newsletter {
-  padding: 100px 0 85px;
+  padding: 110px 0 85px;
   background-color: $zinc;
   color: $white;
+
+  &.increase-padding {
+    padding-top: 366px;
+  }
 
   @include media-breakpoint-down(md) {
     padding: 90px 0;
@@ -20,11 +24,11 @@
       }
 
       .icon-wrapper {
-        width: 58px;
-        height: 58px;
+        width: 116px;
+        height: 116px;
         margin-left: auto;
         margin-right: auto;
-        margin-bottom: 27px;
+        margin-bottom: 30px;
       }
     }
 
@@ -34,9 +38,10 @@
       margin-left: auto;
       margin-right: auto;
       text-align: center;
+
       .newsletter-form {
         max-width: 361px;
-    }
+      }
 
       p {
         font-size: 20px;
@@ -80,7 +85,12 @@
   }
 
   &__alt {
-    padding-top: 336px;
+
+    &.increase-padding {
+      padding-top: 366px;
+    }
+
+    padding-top: 70px;
     padding-bottom: 62px;
 
     &.top-padding {
@@ -140,6 +150,13 @@
         ul {
           @include media-breakpoint-down(xl) {
             gap: 10px;
+          }
+
+          li {
+            a {
+              width: 44px;
+              height: 44px;
+            }
           }
         }
       }

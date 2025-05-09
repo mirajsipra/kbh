@@ -31,8 +31,5 @@ if ($layout) {
   // Load the template part with the layout
   get_template_part('template-parts/blocks/content-over-image/content-over-image', $layout);
 }
-?>
 
-
-
-<?php require get_template_directory() . '/inc/block-end.php'; ?>
+require get_template_directory() . '/inc/block-end.php'; ?>

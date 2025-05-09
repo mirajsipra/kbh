@@ -1,0 +1,39 @@
+.notes {
+  padding: 50px 0px 115px; 
+
+  .container {
+    max-width: 786px;
+  }
+
+  &__title {
+    text-align: center;
+    margin-bottom: 44px;
+
+    .heading-label {
+      font-size: 13px;
+      line-height: 1.83;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0.55;
+      @extend .font-extra-bold;
+    }
+  }
+
+  .notes-block {
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(125, 149, 168, 0.50);
+
+    h6 {
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #FDFEFF;
+      line-height: 1.44;
+    }
+  }
+}

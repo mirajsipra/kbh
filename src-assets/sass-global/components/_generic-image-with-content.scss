@@ -1,12 +1,8 @@
 .generic-image-with-content {
-  margin-bottom: 130px;
-
-  @include media-breakpoint-down(lg) {
-    margin-bottom: 100px;
-  }
+  padding: 110px 0;
 
   @include media-breakpoint-down(md) {
-    margin-bottom: 60px;
+    padding: 60px 0;
   }
 
   .container {
