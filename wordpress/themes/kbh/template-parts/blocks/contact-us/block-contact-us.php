@@ -13,7 +13,7 @@ $contact_info = get_field('contact_info'); // Repeater field
   <div class="container">
     <div class="row gy-5">
       <?php foreach ($contact_info as $info): ?>
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-12 col-lg-12">
           <div class="form-block">
             <?php if (!empty($info['heading'])): ?>
               <h6 class="text-dark font-demi mb-3"><?php echo esc_html($info['heading']); ?></h6>

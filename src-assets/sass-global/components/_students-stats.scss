@@ -22,11 +22,18 @@
     height: 353px;
     margin: 0 auto;
     position: relative;
+
+    @include media-breakpoint-down(md) {
+      width: 300px;
+      height: 300px;
+    }
   }
+
   #myChart {
     width: 100% !important;
     height: auto !important;
   }
+
   .chart-center-label {
     position: absolute;
     top: 50%;
@@ -43,8 +50,12 @@
     margin: 0 auto;
     max-width: 700px;
     padding-top: 42px;
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+    }
   }
-  
+
   .legend-item {
     display: flex;
     align-items: center;
@@ -53,16 +64,16 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 110%; 
+    line-height: 110%;
     cursor: pointer;
     transition: all 0.2s ease;
   }
-  
+
   .legend-item.active {
     color: #336991;
     font-weight: bold;
   }
-  
+
   .legend-color {
     display: inline-block;
     width: 21px;
@@ -70,7 +81,7 @@
     margin-right: 8px;
     border-radius: 50%;
   }
-  
+
   .chart-title {
     color: $slate_blue;
     text-align: center;

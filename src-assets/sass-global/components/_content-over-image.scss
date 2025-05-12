@@ -1,6 +1,20 @@
 .content-over-image {
   padding: 100px 0;
 
+  @include media-breakpoint-down(md) {
+    padding: 60px 0;
+  }
+
+  .page-resources & {
+    &.section-bottom-margin {
+      margin-bottom: -234px;
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 0;
+      }
+    }
+  }
+
   &__inner {
     width: 100%;
     max-width: 986px;
@@ -37,7 +51,7 @@
 
       .text-block {
         position: absolute;
-        z-index: 1;
+        z-index: 2;
         padding: 88px 5px 60px;
         bottom: 0;
         left: 0;
@@ -63,8 +77,47 @@
       }
     }
   }
+
+  &__alt {
+    .content-over-image__inner {
+      .image-wrapper {
+        &::before {
+          background: linear-gradient(180deg, rgba(0, 95, 134, 0.00) 56.12%, rgba(0, 95, 134, 0.68) 80.35%, rgba(0, 95, 134, 0.88) 98.84%);
+          min-height: 100%;
+        }
+
+        &::after {
+          content: '';
+          position: absolute;
+          z-index: 1;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          min-height: 100%;
+          background: linear-gradient(180deg, rgba(0, 95, 134, 0.00) 56.12%, rgba(0, 95, 134, 0.68) 80.35%, rgba(0, 95, 134, 0.88) 98.84%);
+        }
+
+        .text-block {
+          padding: 40px 5px;
+
+          .text-wrapper {
+            max-width: 440px;
+          }
+
+          h6 {
+            color: $dark_skin;
+            font-size: 28px;
+            line-height: 1.25;
+            @extend .font-demi;
+            letter-spacing: 0;
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
 }
+
 .section-bottom-margin {
   margin-bottom: -342px;
 }
-

@@ -1,0 +1,35 @@
+.terks-image-with-content {
+  margin-bottom: 40px;
+
+  @include media-breakpoint-down(lg) {
+    padding-top: 60px;
+  }
+
+  &.has-negative-margin {
+    margin-top: -176px;
+
+    @include media-breakpoint-down(lg) {
+      margin-top: 0;
+    }
+  }
+
+  .image-wrapper {
+    border-radius: 10px;
+    overflow: hidden;
+
+    .image-ratio {
+      padding-top: 49%;
+
+      @include media-breakpoint-down(md) {
+        padding-top: 65%;
+      }
+    }
+  }
+
+  .description-block {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+    margin-bottom: 48px;
+  }
+}

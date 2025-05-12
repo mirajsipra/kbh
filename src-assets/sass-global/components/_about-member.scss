@@ -211,10 +211,18 @@
   }
 
   &__alt {
+    background-color: transparent !important;
+
     .member-image-over-content {
+      margin-bottom: -107px;
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 0;
+      }
+
       .image-block {
         &::before {
-          left: 155px;
+          left: 170px;
           z-index: 2;
         }
 
@@ -228,6 +236,10 @@
           max-width: 187px;
           background: #000;
           z-index: 1;
+
+          @include media-breakpoint-down(lg) {
+            display: none;
+          }
         }
       }
 
@@ -240,6 +252,14 @@
 
           p {
             font-size: 21px;
+
+            @include media-breakpoint-down(lg) {
+              font-size: 18px;
+            }
+
+            @include media-breakpoint-down(md) {
+              font-size: 16px;
+            }
           }
         }
       }

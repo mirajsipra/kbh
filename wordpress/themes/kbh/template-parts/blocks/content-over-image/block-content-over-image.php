@@ -13,6 +13,7 @@ if ($layout) {
   $button = get_field('button');
   $image = get_field('background_image');
   $background_color = get_field('background_color');
+  $is_gradient = get_field('is_gradient');
   $overlap_section   = get_field('overlap_section') ? 'section-bottom-margin' : '';
 
   // Create an associative array
@@ -23,6 +24,7 @@ if ($layout) {
     'image' => $image,
     'background_color' => $background_color,
     'overlap_section' => $overlap_section,
+    'is_gradient' => $is_gradient,
   );
   
   // Set the array as a query variable

@@ -8,7 +8,7 @@
   }
 
   @include media-breakpoint-down(md) {
-    padding: 90px 0;
+    padding: 60px 0;
   }
 
   &__inner {
@@ -54,6 +54,7 @@
         border-radius: 100px;
         display: flex;
         padding: 5px;
+        justify-content: space-between;
 
         .form-control {
           width: 100%;
@@ -85,13 +86,21 @@
   }
 
   &__alt {
+    padding-top: 70px;
+    padding-bottom: 62px;
+
+    @include media-breakpoint-down(md) {
+      padding: 60px 0;
+    }
 
     &.increase-padding {
       padding-top: 366px;
+
+      @include media-breakpoint-down(md) {
+        padding-top: 120px;
+      }
     }
 
-    padding-top: 70px;
-    padding-bottom: 62px;
 
     &.top-padding {
       padding-top: 100px;

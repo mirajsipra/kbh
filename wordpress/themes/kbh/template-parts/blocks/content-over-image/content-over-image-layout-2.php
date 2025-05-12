@@ -3,9 +3,21 @@ $block_data = get_query_var('block_data');
 if (is_array($block_data)) {
     extract($block_data);
 }
+
+$gradient = ($is_gradient) ? 'about-member__alt' : '';
 ?>
 
-<section class="about-member about-member__alt <?php echo $background_color . ' ' . $overlap_section; ?>">
+<section class="navigation-menu">
+  <div class="container">
+    <ul class="list-reset d-flex justify-content-center">
+      <li><a href="#" class="navigation-link">ENERGY INDUSTRY NIGHTS</a></li>
+      <li><a href="#" class="navigation-link">ENERGY-FINANCE CASE COMPETITION</a></li>
+      <li><a href="#" class="navigation-link">STUDENT TREKS</a></li>
+    </ul> 
+  </div>
+</section>
+
+<section class="about-member <?php echo $background_color . ' ' . $overlap_section . ' ' . $gradient; ?>">
   <div class="container">
     <div class="member-image-over-content">
       <div class="image-block">

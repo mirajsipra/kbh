@@ -13,6 +13,48 @@
     max-width: 1015px;
   }
 
+  &__form {
+    .wpcf7-form {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -8px;
+
+      @include media-breakpoint-down(md) {
+        flex-direction: column;
+      }
+
+      .form-field {
+        width: 33.3%;
+        padding: 8px;
+
+        @include media-breakpoint-down(md) {
+          width: 100%;
+        }
+      }
+
+      .textarea-field {
+        width: 100%;
+      }
+
+      .submit-button-wrapper {
+        width: 100%;
+
+        .btn {
+          padding: 6px 18px;
+          font-size: 11.88px;
+          font-weight: 800;
+          line-height: 2;
+          letter-spacing: 1.35px;
+          transition: .3s all ease;
+
+          &:hover {
+            color: $white !important;
+          }
+        }
+      }
+    }
+  }
+
   .form-block {
     h6 {
       font-size: 21px;
@@ -33,7 +75,7 @@
         &.form-control {
           padding: 12px 19px;
           border-radius: 10px;
-          border: 0.6px solid $black;
+          border: 1px solid $black;
           box-shadow: none;
 
           &::placeholder {
@@ -48,21 +90,6 @@
       textarea {
         min-height: 177px;
       }
-    }
-  }
-
-  .btn-dark {
-    padding: 7px 23px;
-    background-color: $zinc;
-    color: $slate_blue;
-    font-size: 11.88px;
-    font-weight: 800;
-    line-height: 2;
-    letter-spacing: 1.35px;
-    transition: .3s all ease;
-
-    &:hover {
-      color: $white !important;
     }
   }
 }

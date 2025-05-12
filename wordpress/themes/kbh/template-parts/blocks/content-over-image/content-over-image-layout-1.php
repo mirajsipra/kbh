@@ -5,7 +5,7 @@ if (is_array($block_data)) {
 }
 ?>
 
-<section class="content-over-image <?php echo $background_color . ' ' . $overlap_section; ?> ">
+<section class="content-over-image  <?php echo $background_color . ' ' . $overlap_section; ?> ">
   <div class="container">
     <div class="content-over-image__inner">
       <div class="image-wrapper">

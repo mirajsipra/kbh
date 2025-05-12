@@ -20,7 +20,7 @@ $heading = get_field('heading');
         <span class="heading-label text-dusty-blue fw-bold"><?php echo esc_html($sub_heading); ?></span>
       <?php endif; ?>
       <?php if ($heading): ?>
-        <h3><?php echo esc_html($heading); ?></h3>
+        <h3><?php echo $heading; ?></h3>
         <?php endif; ?>
       </div>
     <?php endif; ?>

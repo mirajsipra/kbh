@@ -144,7 +144,12 @@ function register_acf_block_types() {
         'name'               => 'student-engagment',
         'title'              => 'Student Engagment',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
-      ],   
+      ], 
+      [
+        'name'               => 'student-groups',
+        'title'              => 'Student Groups',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
       [
         'name'               => 'testimonials',
         'title'              => 'Testimonials',

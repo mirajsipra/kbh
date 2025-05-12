@@ -81,28 +81,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-  const accordionButtons = document.querySelectorAll(".achievements__accordions-block .accordion-button");
-
-  accordionButtons.forEach(button => {
-    button.addEventListener("click", function () {
-      // Remove "active" class from all accordion items
-      document.querySelectorAll(".accordion-item").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      // Add "active" class to the clicked item's parent if it's expanded
-      const accordionItem = this.closest(".accordion-item");
-      if (this.getAttribute("aria-expanded") === "true") {
-        accordionItem.classList.add("active");
-      }
-    });
-  });
-});
-
-
-
-
 // document.addEventListener("DOMContentLoaded", function () {
 //   const testimonialsSwiper = new Swiper(".get-connected .swiper", {
 //     // modules: [Navigation, Pagination],

@@ -17,25 +17,31 @@ $job_types = get_terms([
 <section class="job-board">
   <div class="container">
     <div class="job-board__tabs">
-      <!-- Tabs -->
-      <ul class="nav nav-pills justify-content-center mb-4" id="jobBoardTabs" role="tablist">
+      <div class="job-board__tabs__nav">
         <!-- All Tab -->
-        <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="tab-all" data-bs-toggle="pill" data-bs-target="#tab-content-all"
-            type="button" role="tab" aria-controls="tab-content-all" aria-selected="true">All</button>
-        </li>
-
-        <!-- Dynamic Job Types -->
-        <?php foreach ($job_types as $index => $term): ?>
+        <ul class="nav nav-pills justify-content-start" id="jobBoardTabs" role="tablist">
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-<?php echo $term->slug; ?>" data-bs-toggle="pill"
-              data-bs-target="#tab-content-<?php echo $term->slug; ?>" type="button" role="tab"
-              aria-controls="tab-content-<?php echo $term->slug; ?>" aria-selected="false">
-              <?php echo esc_html($term->name); ?>
-            </button>
+            <button class="nav-link active" id="tab-all" data-bs-toggle="pill" data-bs-target="#tab-content-all"
+              type="button" role="tab" aria-controls="tab-content-all" aria-selected="true">All</button>
           </li>
-        <?php endforeach; ?>
-      </ul>
+  
+          <!-- Dynamic Job Types -->
+          <?php foreach ($job_types as $index => $term): ?>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-<?php echo $term->slug; ?>" data-bs-toggle="pill"
+                data-bs-target="#tab-content-<?php echo $term->slug; ?>" type="button" role="tab"
+                aria-controls="tab-content-<?php echo $term->slug; ?>" aria-selected="false">
+                <?php echo esc_html($term->name); ?>
+              </button>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+  
+        <div class="right-text">
+          <p>WANT TO LIST YOUR JOB? <a href="#" class="text-primary"> SUBMIT IT HERE</a></p>
+        </div>
+      </div>
+      <!-- Tabs -->
 
       <!-- Tab Content -->
       <div class="tab-content" id="jobBoardTabsContent">

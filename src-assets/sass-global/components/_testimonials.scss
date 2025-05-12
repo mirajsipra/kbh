@@ -1,6 +1,10 @@
 .testimonials {
   padding-bottom: 115px;
 
+  @include media-breakpoint-down(md) {
+    padding-bottom: 60px;
+  }
+
   .container-fluid {
     padding: 0 25px;
   }
@@ -145,6 +149,10 @@
             .page-energy-minor & {
               font-size: 30px;
               color: $dark_skin !important;
+
+              @include media-breakpoint-down(md) {
+                font-size: 18px;
+              }
             }
 
             @include media-breakpoint-down(md) {
