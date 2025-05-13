@@ -9,16 +9,32 @@
  * @package kbh
  */
 
- $layout = get_field('select_layout');
+ $show_on_archive_pages = get_field('show_on_archive_pages', 'option');
 
+
+ $layout = get_field('select_layout'); 
  if ($layout) {
-  get_template_part('template-parts/partials/prefooter/prefooter', $layout);
+     get_template_part('template-parts/partials/prefooter/prefooter', $layout);
+ } else {
+  get_template_part('template-parts/partials/prefooter/prefooter', 'layout-2');
+ }
+
+
+$bg_gradiant = 'bg-gradient__alt'; // Default class
+
+if (is_post_type_archive() || is_singular()) {
+    $post_type = get_post_type();
+    $field = is_singular() 
+        ? "{$post_type}_archive_single_hide_footer_gradiant" 
+        : "{$post_type}_archive_hide_footer_gradiant";
+
+    if (get_field($field, 'option')) {
+        $bg_gradiant = '';
+    }
 }
 ?>
 
-</main>
-
-<footer class="site-footer bg-gradient">
+<footer class="site-footer bg-gradient <?php echo esc_attr($bg_gradiant); ?>">
   <div class="container">
     <hr class="border-top">
     <div class="row align-items-center">

@@ -128,7 +128,7 @@
             },
             "choices": {
                 "custom": "Custom",
-                "by-cat": "By Category",
+                "by-types": "By Type",
                 "past": "Past",
                 "upcomming": "Upcomming"
             },
@@ -244,6 +244,37 @@
                     "parent_repeater": "field_67f5205d19d49"
                 }
             ]
+        },
+        {
+            "key": "field_67f949a02f70b",
+            "label": "Event Types",
+            "name": "event_types",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67f51f37587d5",
+                        "operator": "==",
+                        "value": "by-types"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "event_types",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "select",
+            "allow_null": 0,
+            "multiple": 0
         }
     ],
     "location": [
@@ -264,5 +295,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744118101
+    "modified": 1744390671
 }

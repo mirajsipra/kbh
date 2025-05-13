@@ -1,9 +1,25 @@
 .testimonials {
   padding-bottom: 115px;
 
+  @include media-breakpoint-down(md) {
+    padding-bottom: 60px;
+  }
+
+  .container-fluid {
+    padding: 0 25px;
+  }
+
   .students-minor & {
     .container-fluid {
       max-width: 1240px;
+    }
+  }
+
+
+  .page-about-senator-hutchison &,
+  .page-energy-minor & {
+    .container {
+      max-width: 1025px;
     }
   }
 
@@ -11,17 +27,20 @@
     position: relative;
     border-radius: 15px;
 
-    .page-about-purpose &,
-    .page-home & {
-      margin-top: -177px;
+    .negative-top-margin & {
+      margin-top: -166px;
+    }
+
+    .page-about-purpose & {
+      margin-top: -472px;
     }
 
     &::before {
       content: '“';
       position: absolute;
       z-index: 2;
-      top: 48px;
-      left: 32px;
+      top: 18px;
+      left: 18px;
       font-size: 200px;
       line-height: 1;
       font-weight: 800;
@@ -44,8 +63,8 @@
       content: '”';
       position: absolute;
       z-index: 2;
-      bottom: 40px;
-      right: 40px;
+      bottom: -72px;
+      right: 20px;
       font-size: 200px;
       line-height: 1;
       font-weight: 800;
@@ -83,7 +102,7 @@
 
       .swiper-slide {
         position: relative;
-        padding: 73px 25px 116px;
+        padding: 73px 44px 113px;
         z-index: 1;
 
         @include media-breakpoint-down(md) {
@@ -93,10 +112,22 @@
         &__inner {
           text-align: center;
 
+          .page-about-senator-hutchison & {
+            width: 100%;
+            max-width: 845px;
+            margin: 0 auto;
+          }
+
+          .page-energy-minor & {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+          }
+
           .testimonials-avatar {
             width: 100%;
             max-width: 112px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             margin-left: auto;
             margin-right: auto;
 
@@ -111,29 +142,60 @@
 
           h4 {
             font-size: 35px;
-            margin-bottom: 34px;
+            margin-bottom: 31px;
             letter-spacing: -0.5px;
             line-height: 1.4;
+
+            .page-energy-minor & {
+              font-size: 30px;
+              color: $dark_skin !important;
+
+              @include media-breakpoint-down(md) {
+                font-size: 18px;
+              }
+            }
 
             @include media-breakpoint-down(md) {
               font-size: 18px;
               line-height: 1.3;
             }
           }
+
+          p {
+            letter-spacing: .1px;
+
+            .page-energy-minor & {
+              color: $dusty_gray !important;
+              letter-spacing: 0;
+            }
+
+            &.copy-lg {
+              line-height: 1.38;
+            }
+          }
+
+          span {
+            font-size: 12px;
+            line-height: 2.16;
+            letter-spacing: 1.25px;
+            font-weight: 700;
+            display: block;
+          }
         }
       }
 
       .swiper-pagination {
-        bottom: 30px;
+        bottom: 24px;
       }
 
       .swiper-pagination-bullet {
         background-color: rgba(255, 255, 255, 0.25);
         width: 9px;
         height: 9px;
+        opacity: 1;
 
         &-active {
-          background-color: $yellow;
+          background-color: $orange;
           width: 9px;
           height: 9px;
         }

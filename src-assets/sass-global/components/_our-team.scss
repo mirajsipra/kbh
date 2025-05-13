@@ -1,7 +1,7 @@
 .our-team {
   padding: 75px 0;
   position: relative;
-  z-index: 2;
+  // z-index: 2;
 
   @include media-breakpoint-down(lg) {
     padding: 40px 0;
@@ -9,7 +9,7 @@
 
   .container {
     width: 100%;
-    max-width: 1025px;
+    max-width: 1015px;
     margin-left: auto;
     margin-right: auto;
 
@@ -17,7 +17,7 @@
       margin-bottom: 32px;
 
       .heading-label {
-        color: $zinc;
+        // color: $zinc;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         font-weight: 800;
@@ -26,7 +26,7 @@
   }
 
   &.negative-top-margin {
-    margin-top: -282px;
+    margin-top: -279px;
   }
 }
 
@@ -34,6 +34,11 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+
+  &__alt {
+    width: 100%;
+    max-width: 270px;
+  }
 
   &__inner {
     .card__image {
@@ -70,6 +75,10 @@
         margin-bottom: 8px;
       }
 
+      .excerpt {
+        color: $dusty_blue;
+      }
+
       p {
         color: $slate_blue;
         margin-bottom: 20px;
@@ -89,10 +98,29 @@
               display: block;
               width: 22px;
               height: 22px;
+              // color: $white;
+              color: $slate_blue;
 
               svg {
                 width: 100%;
                 height: 100%;
+
+                g {
+                  path {
+                    fill: $white;
+                  }
+                }
+
+                path,
+                circle,
+                rect {
+                  fill: currentColor;
+                }
+              }
+
+              &:hover {
+                color: $orange;
+                opacity: 1;
               }
             }
           }
@@ -243,6 +271,8 @@
                   height: 27px;
 
                   a {
+                    color: $white;
+
                     &:hover {
                       opacity: 0.5;
                     }
@@ -251,6 +281,27 @@
                       width: 100%;
                       height: 100%;
                     }
+                  }
+                }
+
+                a {
+                  color: $slate_blue;
+
+                  svg {
+                    g {
+                      path {
+                        fill: $white;
+                      }
+                    }
+
+                    path,
+                    circle {
+                      fill: currentColor;
+                    }
+                  }
+
+                  &:hover {
+                    color: $orange;
                   }
                 }
               }

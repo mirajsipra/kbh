@@ -1,5 +1,6 @@
 .curriculum {
   padding: 125px 0 380px;
+  position: relative;
 
   @include media-breakpoint-down(xl) {
     padding: 120px 0 300px;
@@ -7,6 +8,10 @@
 
   @include media-breakpoint-down(md) {
     padding: 50px 0 250px;
+  }
+
+  .container {
+    max-width: 1025px;
   }
 
   .title-block {
@@ -65,14 +70,17 @@
 
       &::before {
         left: 0;
+        display: none;
       }
 
       &::after {
-        right: 0;
+        // right: 0;
+        left: 50%;
+        transform: translateX(-50%);
       }
 
       p {
-        color: $slate_blue;
+        color: $dusty_blue;
         letter-spacing: .5px;
         @extend .font-extra-bold;
       }
@@ -82,16 +90,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 15px;
+      flex-direction: column;
 
       .accordion-item {
-        width: 49%;
-        background-color: $slate_blue;
+        width: 100%;
+        background-color: #B0C0CC;
         border-radius: 10px;
         border: none;
         height: fit-content;
 
         @include media-breakpoint-down(xl) {
-          width: 48%;
+          width: 100%;
         }
 
         @include media-breakpoint-down(lg) {
@@ -99,17 +108,27 @@
           gap: 12px;
         }
 
+        .accordion-header {
+          padding: 0 31px;
+
+          @include media-breakpoint-down(md) {
+            padding: 0 25px;
+          }
+        }
+
         .accordion-button {
-          padding: 29px 31px;
+          padding: 29px 0px;
           font-size: 15px;
           line-height: 1.22;
           letter-spacing: -0.5px;
           @extend .font-bold;
           border-radius: 0;
           box-shadow: none;
+          padding-right: 15px;
 
           @include media-breakpoint-down(md) {
-            padding: 20px 25px;
+            padding: 20px 0;
+            padding-right: 15px;
           }
 
           &:focus {
@@ -123,13 +142,23 @@
             height: 14px;
             content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cline x1='6.65' y1='13.2998' x2='6.65' y2='-0.000195488' stroke='%23122A3C' stroke-width='0.7'/%3E%3Cline x1='3.0598e-08' y1='6.65' x2='14' y2='6.65' stroke='%23122A3C' stroke-width='0.7'/%3E%3C/svg%3E");
             @extend .transition;
+            display: none;
           }
 
           &[aria-expanded="true"] {
             &::after {
+              display: none;
               transform: none;
               content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cline x1='0' y1='6.65' x2='14' y2='6.65' stroke='%23122A3C' stroke-width='0.7'/%3E%3C/svg%3E");
             }
+          }
+        }
+
+        .btn--modal {
+
+          &:hover,
+          &:focus {
+            background-color: transparent;
           }
         }
 
@@ -152,11 +181,91 @@
             }
           }
         }
+
+        &.active {
+          background-color: $orange;
+        }
       }
 
       &.remaining-courses-accordion {
         .accordion-item {
           width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.page-energy-minor {
+  .modal-backdrop {
+    background-color: rgba(0, 0, 0, .44);
+  }
+
+  .modal {
+    .modal-dialog {
+      .modal-content {
+        max-width: 885px;
+
+        .modal-header {
+          @include media-breakpoint-down(md) {
+            padding-right: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 8px;
+          }
+
+          a {
+            @include media-breakpoint-down(md) {
+              display: flex;
+              width: fit-content;
+            }
+          }
+        }
+
+        @include media-breakpoint-down(lg) {
+          width: 90%;
+        }
+
+        .modal-body {
+          .content-block {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 110px 0 220px;
+
+            @include media-breakpoint-down(md) {
+              padding: 90px 0 140px;
+            }
+
+            h3 {
+              letter-spacing: -2px;
+              margin-bottom: 14px;
+
+              @include media-breakpoint-down(md) {
+                letter-spacing: -1px;
+              }
+            }
+
+            .heading-label {
+              color: $slate_blue;
+              font-size: 13px;
+              font-weight: 800;
+              letter-spacing: 0.5px;
+              text-transform: uppercase;
+              margin-bottom: 14px;
+              line-height: 1.8;
+            }
+
+            p {
+              font-size: 20px;
+              line-height: 1.33;
+
+              @include media-breakpoint-down(md) {
+                font-size: 18px;
+              }
+            }
+          }
         }
       }
     }

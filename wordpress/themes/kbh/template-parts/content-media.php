@@ -1,0 +1,78 @@
+<?php
+/**
+ * Template part for displaying single media posts.
+ *
+ * @package kbh
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?> role="article" itemscope itemtype="https://schema.org/Article">
+  <section class="generic-content">
+    <div class="container-fluid">
+      <nav class="btn-wrapper breadcrumb" aria-label="Breadcrumb">
+        <a href="/media" class="btn text-uppercase text-dark">
+          <?php get_template_part('template-parts/svgs/svg-icon-arrow', 'left'); ?>
+          <?php esc_html_e('Back to all reads', 'kbh'); ?>
+        </a>
+      </nav>
+      <?php if (has_post_thumbnail()) : ?>
+        <figure class="generic-image">
+            <?php 
+            the_post_thumbnail('full', [
+                'alt'   => get_the_title(),
+                'class' => 'img-fluid', // optional, e.g., from Bootstrap
+                'loading' => 'lazy',
+                'decoding' => 'async'
+            ]); 
+            ?>
+        </figure>
+        <?php endif; ?>
+    </div>
+
+    <div class="generic-content__inner">
+      <header class="title-block">
+        <h1 class="text-black font-demi" itemprop="headline"><?php the_title(); ?></h1>
+        <div class="text-with-link">
+          <p class="text-black"><?php echo esc_html(strip_tags(get_the_excerpt())); ?></p>
+          <div class="btn-wrapper">
+            <button class="btn btn-primary" aria-label="<?php esc_attr_e('Share this article', 'kbh'); ?>">
+              <?php esc_html_e('Share Article', 'kbh'); ?>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="media-content-detail" itemprop="articleBody">
+        <?php the_content(); ?>
+      </div>
+
+      <?php
+      $call_to_action = get_field('media_archive_call_to_action', 'option');
+      if (!empty($call_to_action)) :
+        $title = $call_to_action['title'];
+        $button = $call_to_action['button'];
+      ?>
+        <aside class="generic-CTA" aria-label="<?php esc_attr_e('Call to Action', 'kbh'); ?>">
+          <div class="generic-CTA__inner">
+            <?php if ($title) : ?>
+              <h3 class="text-black font-demi"><?php echo esc_html($title); ?></h3>
+            <?php endif; ?>
+            <?php if ($button) :
+              $target = $button['target'] === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : '';
+            ?>
+              <div class="cta-btn-wrapper text-center">
+                <a 
+                  href="<?php echo esc_url($button['url']); ?>" 
+                  class="text-uppercase btn btn-primary" 
+                  <?php echo $target; ?>
+                >
+                  <?php echo esc_html($button['title']); ?>
+                </a>
+              </div>
+            <?php endif; ?>
+          </div>
+        </aside>
+      <?php endif; ?>
+    </div>
+  </section>
+</article>

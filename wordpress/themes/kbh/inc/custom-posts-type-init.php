@@ -5,7 +5,7 @@
  * @since 1.0
  */
 
-$post_types = array('events', 'people');
+$post_types = array('events', 'people', 'media', 'jobs');
 
 foreach ( $post_types as $post_type ) {
     require get_parent_theme_file_path( '/inc/custom-post-types/' . $post_type . '-post-type.php' );

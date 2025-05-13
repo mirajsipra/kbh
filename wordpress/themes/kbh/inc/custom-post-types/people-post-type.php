@@ -2,7 +2,7 @@
 
 
 
-function person_porst_type() {
+function person_post_type() {
 
 	/**
 	 * Post Type: People.
@@ -48,16 +48,70 @@ function person_porst_type() {
 		"labels" => $labels,
 		"description" => "",
 		"public" => true,
+		'publicly_queryable' => false, 
 		"show_ui" => true,
 		"has_archive" => true,
 		"capability_type" => "post",
 		"rewrite" => [ "slug" => "person", "with_front" => true ],
 		"query_var" => true,
 		"menu_icon" => "dashicons-universal-access",
-		"supports" => [ "title", "editor", "thumbnail", "revisions", "author" ],
+		"supports" => [ "title", "editor", "thumbnail", "revisions", "author", "excerpt" ],
 	];
 
 	register_post_type( "person", $args );
+
+	$taxonomy_labels = [
+		'name' => esc_html__('Groups', 'kbh'),
+		'singular_name' => esc_html__('Group', 'kbh'),
+		'search_items' => esc_html__('Search Groups', 'kbh'),
+		'all_items' => esc_html__('All Groups', 'kbh'),
+		'parent_item' => esc_html__('Parent Group', 'kbh'),
+		'parent_item_colon' => esc_html__('Parent Group:', 'kbh'),
+		'edit_item' => esc_html__('Edit Group', 'kbh'),
+		'update_item' => esc_html__('Update Group', 'kbh'),
+		'add_new_item' => esc_html__('Add New Group', 'kbh'),
+		'new_item_name' => esc_html__('New Group Name', 'kbh'),
+		'menu_name' => esc_html__('Groups', 'kbh'),
+	];
+
+	$taxonomy_args = [
+		'hierarchical' => true,
+		'labels' => $taxonomy_labels,
+		'show_ui' => true,
+		'show_in_rest' => true,
+		'show_admin_column' => true,
+		'query_var' => true,
+		'rewrite' => ['slug' => 'group'],
+	];
+
+	register_taxonomy('group', ['person'], $taxonomy_args);
+	
+	$taxonomy_labels_secondary = [
+		'name' => esc_html__('Councils', 'kbh'),
+		'singular_name' => esc_html__('Council', 'kbh'),
+		'search_items' => esc_html__('Search Councils', 'kbh'),
+		'all_items' => esc_html__('All Councils', 'kbh'),
+		'parent_item' => esc_html__('Parent Council', 'kbh'),
+		'parent_item_colon' => esc_html__('Parent Council:', 'kbh'),
+		'edit_item' => esc_html__('Edit Council', 'kbh'),
+		'update_item' => esc_html__('Update Council', 'kbh'),
+		'add_new_item' => esc_html__('Add New Council', 'kbh'),
+		'new_item_name' => esc_html__('New Council Name', 'kbh'),
+		'menu_name' => esc_html__('Councils', 'kbh'),
+	];
+
+	$taxonomy_args_secondary = [
+		'hierarchical' => true,
+		'labels' => $taxonomy_labels_secondary,
+		'show_ui' => true,
+		'show_in_rest' => true,
+		'show_admin_column' => true,
+		'query_var' => true,
+		'rewrite' => ['slug' => 'council'],
+	];
+
+	register_taxonomy('council', ['person'], $taxonomy_args_secondary);
+	
 }
 
-add_action( 'init', 'person_porst_type' );
+add_action( 'init', 'person_post_type' );

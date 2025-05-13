@@ -1,0 +1,24 @@
+.our-sponsors {
+  padding: 72px 0;
+
+  .title-block {
+    margin-bottom: 26px;
+
+    h6 {
+      font-size: 14px;
+      line-height: 1.7;
+      @extend .font-medium;
+    }
+  }
+
+  &__block {
+    .image-wrapper {
+      border-radius: 8px;
+      overflow: hidden;
+
+      .image-ratio {
+        padding-top: 71%;
+      }
+    }
+  }
+}

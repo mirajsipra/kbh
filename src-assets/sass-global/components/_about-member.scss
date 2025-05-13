@@ -171,6 +171,98 @@
         font-size: 15px;
         line-height: 1.44;
       }
+
+      ul {
+        li {
+          line-height: 1.44;
+          position: relative;
+          padding-left: 30px;
+
+          @include not-last {
+            margin-bottom: 20px;
+          }
+
+          @include media-breakpoint-down(lg) {
+            @include not-last {
+              margin-bottom: 13px;
+            }
+          }
+
+          @include media-breakpoint-down(md) {
+            @include not-last {
+              margin-bottom: 10px;
+            }
+          }
+
+          &::before {
+            content: url("data:image/svg+xml,%3Csvg width='18' height='1' viewBox='0 0 18 1' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='4.37114e-08' y1='0.5' x2='18' y2='0.500002' stroke='%237D95A8'/%3E%3C/svg%3E");
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 18px;
+            height: 1px;
+            display: block;
+            font-size: 0;
+            line-height: 0;
+          }
+        }
+      }
+    }
+  }
+
+  &__alt {
+    background-color: transparent !important;
+
+    .member-image-over-content {
+      margin-bottom: -107px;
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 0;
+      }
+
+      .image-block {
+        &::before {
+          left: 170px;
+          z-index: 2;
+        }
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: -10px;
+          top: 0;
+          height: 100%;
+          width: 100%;
+          max-width: 187px;
+          background: #000;
+          z-index: 1;
+
+          @include media-breakpoint-down(lg) {
+            display: none;
+          }
+        }
+      }
+
+      .member-content__inner {
+        justify-content: center;
+        z-index: 3;
+
+        .text-wrapper {
+          max-width: 385px;
+
+          p {
+            font-size: 21px;
+
+            @include media-breakpoint-down(lg) {
+              font-size: 18px;
+            }
+
+            @include media-breakpoint-down(md) {
+              font-size: 16px;
+            }
+          }
+        }
+      }
     }
   }
 }

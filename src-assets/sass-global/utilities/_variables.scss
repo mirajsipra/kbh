@@ -26,10 +26,10 @@ $white: #fff;
 $off_white: #FFF7F7;
 $cream: #FDFBF5;
 $black: #000;
-$yellow: #ECFD06;
+$orange: #BF5700; 
 $zinc: #122A3C;
 $charcoal_blue: #0F1F2B;
-$dusty_blue: #647582;
+$dusty_blue: #005F86;
 $light_blue: #B0C3D2;
 $slate_blue: #7D95A8;
 $skin: #FCF1F1;
@@ -39,16 +39,18 @@ $blue_mild: #CED3D8;
 $gray_standard: #E3EAEF;
 $light_brown: #929292;
 $light_beige: #d8d3c6;
-
-
+$bluish_gray: #E5EAEE;
+$zinc_secondary: #0C2539;
+$dusty_gray: #647582;
+$yellow: #F8971F;
 
 $theme-colors: ( //
-  primary: $yellow,
+  primary: $orange, 
   secondary: $black,
   light: $light_gray,
   dark: $zinc,
-  // success: $green,
-  //   warning: $yellow,
+  success: $zinc_secondary,
+  //   warning: $orange,
   //   danger: $orange,
 ) !default;
 
@@ -69,8 +71,10 @@ $colors: map-merge(( //
     "gray-standard": $gray_standard,
     "light-brown": $light_brown,
     "light-beige": $light_beige,
-
-
+    "bluish-gray": $bluish_gray,
+    "zinc-secondary": $zinc_secondary,
+    "dusty-gray": $dusty_gray,
+    "yellow": $yellow,
 
   ),
   $colors);
@@ -90,6 +94,10 @@ $theme-colors: map-merge(( //
     "gray-standard": $gray_standard,
     "light-brown": $light_brown,
     "light-beige": $light_beige,
+    "bluish-gray": $bluish_gray,
+    "zinc-secondary": $zinc_secondary,
+    "dusty-gray": $dusty_gray,
+    "yellow": $yellow,
   ),
   $theme-colors);
 

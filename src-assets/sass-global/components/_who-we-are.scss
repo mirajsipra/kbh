@@ -1,10 +1,12 @@
 .who-we-are {
-  padding: 140px 0 70px;
-  background-color: $dark_skin;
+  padding: 129px 0 102px;
   position: relative;
 
+  .page-about-senator-hutchison & {
+    padding: 129px 0 40px;
+  }
   .page-about-people & {
-    padding-bottom: 405px;
+    padding-bottom: 348px;
   }
    .page-events-symposium & {
      background-color: $white;
@@ -20,7 +22,7 @@
 
   .title-block {
     width: 100%;
-    max-width: 900px;
+    max-width: 800px;
     margin-left: auto;
     margin-right: auto;
 
@@ -33,7 +35,6 @@
     }
 
     h4 {
-      color: $zinc;
       font-size: 35.2px;
       line-height: 1.33;
       letter-spacing: -0.8px;
@@ -43,5 +44,13 @@
         font-size: 22px;
       }
     }
+    .content {
+      margin-top: 30px;
+    }
+    .button-wrapper {
+      margin-top: 30px;
+    }
   }
+
 }
+

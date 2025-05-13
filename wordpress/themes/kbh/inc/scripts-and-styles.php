@@ -14,6 +14,7 @@ function kbh_scripts() {
 
   // jQuery Based
 
+  wp_enqueue_script( 'kbh-chart', 'https://cdn.jsdelivr.net/npm/chart.js', array('jquery') );
   wp_enqueue_script( 'kbh-script', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), filemtime(get_template_directory() . '/assets/js/main.js'), true );
 
   if(!get_field('default_wordpress_block_styles', 'option')) {
@@ -64,13 +65,3 @@ function admin_style() {
   wp_enqueue_style( 'admin-acf-blocks', get_template_directory_uri() . '/assets/css/admin-acf-blocks.css', false, filemtime(get_template_directory() . '/assets/css/admin-acf-blocks.css') );
 }
 add_action('admin_enqueue_scripts', 'admin_style');
-
-// Disable default WordPress Block Styles if it allowed in the settings
-
-// function action_disable_block_styles() {
-// 	wp_dequeue_style( 'wp-block-library' );
-// }
-
-// if(get_field('default_wordpress_block_styles') == false) {
-//   //add_action( 'wp_enqueue_scripts', 'action_disable_block_styles' );
-// }

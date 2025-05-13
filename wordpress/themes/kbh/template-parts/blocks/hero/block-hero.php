@@ -8,6 +8,7 @@ if (!empty($block['align'])) {
 require get_template_directory() . '/inc/block-start.php';
 $heading = get_field('heading');
 $description = get_field('description');
+$hide_button = get_field('hide_button');
 $source_type = get_field('type');
 $video_type = get_field('video_type');
 $image = get_field('image');
@@ -15,6 +16,7 @@ $video_url = get_field('url');
 $upload_video = get_field('upload_video');
 $content_color = get_field('content_color');
 $content_aligment = get_field('content_aligment');
+$navigation_possition = (get_field('show_navigation_on_top')) ? 'has-navigation' : '' ;
 
 ?>
 
@@ -29,7 +31,7 @@ $content_aligment = get_field('content_aligment');
     }
   ?>
   </div>
-  <div class="hero-caption">
+  <div class="hero-caption <?php echo $navigation_possition; ?>">
     <div class="container">
       <div class="content-block <?php echo $content_color . ' ' . $content_aligment; ?>">
         <?php
@@ -40,14 +42,33 @@ $content_aligment = get_field('content_aligment');
             echo '<p class="copy-lg mb-lg-5 mb-4">' . $description . '</hp>';
           }
         ?>
+              <?php
+      if (have_rows('navigation')) {
+        echo '<div class="hero-navigation"><ul class="list-reset">';
+        while (have_rows('navigation')) {
+          the_row();
 
+          $link = get_sub_field('link');
+          $active = (get_sub_field('active')) ? 'active' : '' ;
+
+          if ($link) {
+            $target = ($link['target']) ? 'target="_blank"' : '' ;
+            echo '<li><a href="' . $link['url'] . ' ' . $target . '" class="nav-link ' . $active . '">' . $link['title'] . '</a></li>';
+          }
+        }
+        echo '</ul></div>';
+      } 
+      ?>
+
+      <?php if (!$hide_button) : ?>
         <div class="cta-wrapper">
-          <a href="#" class="text-primary">Explore
+          <a href="#" class="text-yellow">Explore
             <span class="icon-wrap">
              <?php get_template_part('template-parts/svgs/svg-icon','arrow-down'); ?>
             </span>
           </a>
         </div>
+        <?php endif; ?>
       </div>
     </div>
   </div>

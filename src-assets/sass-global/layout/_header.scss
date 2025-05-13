@@ -16,6 +16,7 @@
   .page-home & {
     position: fixed;
     background-color: transparent;
+    border-top: 9px solid $orange;
 
     .nav-link {
       color: $white;
@@ -211,11 +212,13 @@
             bottom: -6px;
             height: 2px;
             width: 0;
-            background-color: #ECFD06;
+            background-color: $orange;
             transition: .3s all ease;
           }
-  
+
           &:hover {
+            color: $orange;
+
             &::before {
               width: 100%;
             }
@@ -223,6 +226,11 @@
 
           .page-home & {
             color: $white;
+
+            &:hover {
+              color: $orange;
+            }
+
           }
 
           @include media-breakpoint-down(lg) {
@@ -235,7 +243,7 @@
           // &:hover,
           // &:focus {
           //   // font-weight: 700;
-          //   color: $yellow;
+          //   color: $orange;
           // }
         }
 
