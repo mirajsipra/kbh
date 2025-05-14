@@ -6,9 +6,11 @@ if (!empty($block['align'])) {
 }
 
 require get_template_directory() . '/inc/block-start.php';
+$show_content = get_field('show_content');
 $heading = get_field('heading');
 $description = get_field('description');
-$hide_button = get_field('hide_button');
+$show_button = get_field('show_button');
+
 $source_type = get_field('type');
 $video_type = get_field('video_type');
 $image = get_field('image');
@@ -35,34 +37,44 @@ $navigation_possition = (get_field('show_navigation_on_top')) ? 'has-navigation'
     <div class="container">
       <div class="content-block <?php echo $content_color . ' ' . $content_aligment; ?>">
         <?php
+        if ($show_content) {
           if ($heading) {
             echo '<h1 class="mb-lg-5 mb-4">' . $heading . '</h1>';
           }
           if ($description) {
             echo '<p class="copy-lg mb-lg-5 mb-4">' . $description . '</hp>';
           }
-        ?>
-              <?php
-      if (have_rows('navigation')) {
-        echo '<div class="hero-navigation"><ul class="list-reset">';
-        while (have_rows('navigation')) {
-          the_row();
-
-          $link = get_sub_field('link');
-          $active = (get_sub_field('active')) ? 'active' : '' ;
-
-          if ($link) {
-            $target = ($link['target']) ? 'target="_blank"' : '' ;
-            echo '<li><a href="' . $link['url'] . ' ' . $target . '" class="nav-link ' . $active . '">' . $link['title'] . '</a></li>';
-          }
         }
-        echo '</ul></div>';
-      } 
+
+      $select_menu = get_field('select_menu');
+      if ($select_menu) {
+        $menu_items = wp_get_nav_menu_items($select_menu);
+        if ($menu_items) {
+          echo '<div class="hero-navigation"><ul class="list-reset">';
+          $current_url = home_url(add_query_arg([], $_SERVER['REQUEST_URI']));
+          foreach ($menu_items as $item) {
+            $target = ($item->target) ? 'target="' . $item->target . '"' : '' ;
+            $menu_class = 'nav-link ' . $item->class;
+
+            $item_url = trailingslashit($item->url);
+            $is_current = trailingslashit($current_url) === $item_url;
+            $is_ancestor = strpos(trailingslashit($current_url), $item_url) === 0;
+
+            if ($is_current || $is_ancestor) {
+              $menu_class .= ' active';
+            }
+
+            echo '<li><a href="' . esc_url($item->url) . '" class="' . esc_attr($menu_class) . '" ' . $target . '>' . esc_html($item->title) . '</a></li>';
+          }
+          echo '</ul></div>';
+        }
+      }
+
       ?>
 
-      <?php if (!$hide_button) : ?>
+      <?php if ($show_button) : ?>
         <div class="cta-wrapper">
-          <a href="#" class="text-yellow">Explore
+          <a href="#" class="text-yellow"><?php echo __('Explore', 'kbh'); ?>
             <span class="icon-wrap">
              <?php get_template_part('template-parts/svgs/svg-icon','arrow-down'); ?>
             </span>

@@ -125,6 +125,34 @@
             ]
         },
         {
+            "key": "field_6824e50cfdc30",
+            "label": "Button Type",
+            "name": "button_type",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "btn-primary": "Filled Primary",
+                "btn-white": "Filled White",
+                "btn-outline-primary": "Border Primary",
+                "btn-outline-white": "Border White"
+            },
+            "default_value": "btn-primary",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_680287a6b97f1",
             "label": "Button",
             "name": "button",
@@ -367,5 +395,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1746717895
+    "modified": 1747248741
 }

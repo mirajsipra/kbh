@@ -7,7 +7,6 @@
 
   &__content-wrapper {
     border-radius: 15px;
-    border: 1px solid $dusty_blue;
     padding-bottom: 40px;
 
     .student-orgs__logo {
@@ -20,6 +19,9 @@
         margin: 0 auto;
       }
     }
+  }
+  .border-container {
+    border: 1px solid $dusty_blue;
   }
 
   .content-with-image__row {

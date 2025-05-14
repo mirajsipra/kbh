@@ -20,6 +20,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_6823469f3f1b3",
+            "label": "Show Content",
+            "name": "show_content",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_67f40fd50501c",
             "label": "Heading",
             "name": "heading",
@@ -27,7 +47,15 @@
             "type": "text",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6823469f3f1b3",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -47,7 +75,15 @@
             "type": "textarea",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6823469f3f1b3",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -61,8 +97,8 @@
         },
         {
             "key": "field_67fd0869ced4b",
-            "label": "Hide Button",
-            "name": "hide_button",
+            "label": "Show Button",
+            "name": "show_button",
             "aria-label": "",
             "type": "true_false",
             "instructions": "",
@@ -100,11 +136,11 @@
             "ui": 1
         },
         {
-            "key": "field_67fd08a8ced4d",
-            "label": "Navigation",
-            "name": "navigation",
+            "key": "field_682349939b06a",
+            "label": "Select Menu",
+            "name": "select_menu",
             "aria-label": "",
-            "type": "repeater",
+            "type": "select",
             "instructions": "",
             "required": 0,
             "conditional_logic": [
@@ -121,53 +157,19 @@
                 "class": "",
                 "id": ""
             },
-            "layout": "block",
-            "pagination": 0,
-            "min": 0,
-            "max": 0,
-            "collapsed": "",
-            "button_label": "Add Row",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_67fd08baced4e",
-                    "label": "Link",
-                    "name": "link",
-                    "aria-label": "",
-                    "type": "link",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "parent_repeater": "field_67fd08a8ced4d"
-                },
-                {
-                    "key": "field_67fd0914d2136",
-                    "label": "Active",
-                    "name": "active",
-                    "aria-label": "",
-                    "type": "true_false",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "message": "",
-                    "default_value": 0,
-                    "ui_on_text": "",
-                    "ui_off_text": "",
-                    "ui": 1,
-                    "parent_repeater": "field_67fd08a8ced4d"
-                }
-            ]
+            "choices": {
+                "about": "About",
+                "footer-menu": "Footer Menu",
+                "main-menu": "Main Menu",
+                "quick-links": "Quick Links"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
         },
         {
             "key": "field_67f410260501f",
@@ -204,7 +206,7 @@
                 "video": "Video",
                 "image": "Image"
             },
-            "default_value": "video",
+            "default_value": "image",
             "return_format": "value",
             "multiple": 0,
             "allow_null": 0,
@@ -445,5 +447,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744994141
+    "modified": 1747144146
 }

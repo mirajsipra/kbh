@@ -2,15 +2,15 @@
   padding: 129px 0 102px;
   position: relative;
 
-  .page-about-senator-hutchison & {
+  .page-senator-hutchison & {
     padding: 129px 0 40px;
   }
-  .page-about-people & {
+  .page-people & {
     padding-bottom: 348px;
   }
-   .page-events-symposium & {
-     background-color: $white;
-   }
+  .page-events-symposium & {
+    background-color: $white;
+  }
 
   @include media-breakpoint-down(lg) {
     padding: 90px 0;
