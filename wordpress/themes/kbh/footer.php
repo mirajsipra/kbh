@@ -20,7 +20,7 @@
  }
 
 
-$bg_gradiant = 'bg-gradient__alt'; // Default class
+$bg_gradiant = ''; // Default class
 
 if (is_post_type_archive() || is_singular()) {
     $post_type = get_post_type();
@@ -29,7 +29,7 @@ if (is_post_type_archive() || is_singular()) {
         : "{$post_type}_archive_hide_footer_gradiant";
 
     if (get_field($field, 'option')) {
-        $bg_gradiant = '';
+        $bg_gradiant = 'bg-gradient__alt';
     }
 }
 ?>

@@ -12,7 +12,7 @@ if (is_array($block_data)) {
         <div class="col-lg-6">
           <div class="image-wrapper <?php echo esc_attr($overlap_section); ?>">
             <?php if (!empty($image)): ?>
-              <?php echo wp_get_attachment_image($image , 'full', false); ?>
+              <?php echo wp_get_attachment_image($image, 'full', false, ['alt' => esc_attr($heading)]); ?>
             <?php endif; ?>
           </div>
         </div>
@@ -23,12 +23,12 @@ if (is_array($block_data)) {
               <?php endif; ?>
 
             <?php if (!empty($heading)): ?>
-              <h6 class="text-dark"><?php echo esc_html($heading); ?></h6>
+              <h6 class="<?php echo $text_color; ?>"><?php echo esc_html($heading); ?></h6>
             <?php endif; ?>
 
 
             <?php if (!empty($description)): ?>
-              <p class="text-dark"><?php echo wp_kses_post($description); ?></p>
+              <p class="<?php echo $text_color; ?>"><?php echo wp_kses_post($description); ?></p>
             <?php endif; ?>
             <?php
                 if (!empty($list)){
@@ -40,9 +40,13 @@ if (is_array($block_data)) {
                     }
                     echo '</ul>';
                 } ?>
-                
+              <?php if (!empty($tagline)): ?>
+                    <div class="tagline mt-3">
+                        <span class="text-dusty-blue"><?php echo $tagline; ?></span>
+                    </div>    
+                  <?php endif; ?>
             <?php if (!empty($button) && !empty($button['url'])): ?>
-              <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-primary mt-4" 
+              <a href="<?php echo esc_url($button['url']); ?>" class="btn <?php the_field('button_type'); ?> mt-4" 
                  <?php echo $button['target'] === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
                 <?php echo esc_html($button['title']); ?>
               </a>

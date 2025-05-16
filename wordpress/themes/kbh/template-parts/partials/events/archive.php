@@ -2,7 +2,6 @@
 
 $hero_title = get_field('events_archive_hero_title', 'option');
 $featured_event = get_field('events_archive_featured_event', 'option');
-$hide_footer_gradiant = get_field('events_archive_hide_footer_gradiant');
 
 if ($hero_title) {
     get_template_part('/template-parts/partials/events/hero', null, ['hero_title' => $hero_title]);
@@ -18,9 +17,9 @@ if ($featured_event) {
             <nav>
                 <div class="nav nav-tabs" id="nav-tab" role="tablist">
                     <button class="nav-link active" id="upcoming-tab" data-bs-toggle="tab" data-bs-target="#upcoming"
-                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">Upcoming Events</button>
+                        type="button" role="tab" aria-controls="nav-home" aria-selected="true"><?php echo __('Upcoming Events'); ?></button>
                     <button class="nav-link" id="past-tab" data-bs-toggle="tab" data-bs-target="#past" type="button"
-                        role="tab" aria-controls="nav-profile" aria-selected="false" tabindex="-1">Past Events</button>
+                        role="tab" aria-controls="nav-profile" aria-selected="false" tabindex="-1"><?php echo __('Past Events'); ?></button>
                 </div>
             </nav>
             <div class="tab-content" id="nav-tabContent">

@@ -21,7 +21,7 @@ $has_multiple = is_array($testimonials) && count($testimonials) > 1;
                   <?php if ($image_id): ?>
                     <div class="testimonials-avatar">
                       <div class="avatar-wrapper image-ratio image-ratio--square">
-                        <?php echo wp_get_attachment_image($image_id, 'full'); ?>
+                        <?php echo wp_get_attachment_image($image_id, 'full', false, ['alt' => $bio]); ?>
                       </div>
                     </div>
                   <?php endif; ?>

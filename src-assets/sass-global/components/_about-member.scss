@@ -15,6 +15,9 @@
     max-width: 1025px;
   }
 
+  .negative-margin {
+        margin-bottom: -107px;
+    }
   .member-image-over-content {
     background-color: $black;
     border-radius: 15px;
@@ -207,15 +210,28 @@
           }
         }
       }
+       .tagline {
+        span {
+          font-family: Manrope;
+          font-size: 13px;
+          font-style: normal;
+          font-weight: 800;
+          line-height: 23.8px; /* 183.077% */
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+        }
+       }
     }
   }
 
   &__alt {
     background-color: transparent !important;
 
+    .negative-margin {
+        margin-bottom: -107px;
+    }
     .member-image-over-content {
-      margin-bottom: -107px;
-
+     
       @include media-breakpoint-down(lg) {
         margin-bottom: 0;
       }

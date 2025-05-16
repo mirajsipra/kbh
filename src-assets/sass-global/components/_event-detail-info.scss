@@ -1,7 +1,14 @@
+.events {
+  .event-featured-image {
+    .image-ratio {
+      padding-top: 700px;
+    }
+  }
+}
 .event-detail-info {
-  padding-top: 90px;
+  padding: 90px 0;
   position: relative;
-  padding-bottom: 370px;
+
 
   @include media-breakpoint-down(md) {
     padding: 50px 0;

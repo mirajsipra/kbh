@@ -1,0 +1,54 @@
+{
+    "key": "group_68239ae4eb8f6",
+    "title": "Block - Nav Menu",
+    "fields": [
+        {
+            "key": "field_68239ae559a63",
+            "label": "Nav Menu",
+            "name": "nav_menu",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "about": "About",
+                "footer-menu": "Footer Menu",
+                "main-menu": "Main Menu",
+                "quick-links": "Quick Links",
+                "students": "Students"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf\/nav-menu"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1747163933
+}

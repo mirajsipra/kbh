@@ -1,0 +1,67 @@
+.content-with-video {
+    padding: 60px 0 0;
+    margin-bottom: -221px;
+    z-index: 2;
+    position: relative;
+
+  @include media-breakpoint-down(md) {
+    padding: 60 0 0;
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: 1082px;
+    margin: 0 auto;
+
+    .video-block {
+      position: relative;
+      z-index: 1;
+      border-radius: 10px;
+      overflow: hidden;
+
+      .image-ratio {
+        padding-top: 48.8%;
+
+        @include media-breakpoint-down(md) {
+          padding-top: 100%;
+        }
+      }
+
+      .video-caption {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        white-space: nowrap;
+      }
+
+      a {
+        display: flex;
+        gap: 13px;
+        width: fit-content;
+        align-items: center;
+
+        @include media-breakpoint-down(md) {
+          font-size: 10px;
+          letter-spacing: .5px;
+          min-width: 124px;
+        }
+
+        .icon-wrapper {
+          @include media-breakpoint-down(md) {
+            width: 14px;
+            height: 14px;
+          }
+
+          svg {
+            @include media-breakpoint-down(md) {
+              width: 100%;
+              height: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+}

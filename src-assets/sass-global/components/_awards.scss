@@ -1,12 +1,11 @@
 .awards {
   padding: 47px 0 120px;
-
   @include media-breakpoint-down(lg) {
     padding: 50px 0 50px;
   }
 
   &-title {
-    margin-bottom: 44px;
+    margin-bottom: 30px;
 
     .heading-label {
       letter-spacing: .5px;
@@ -25,8 +24,11 @@
       @include media-breakpoint-down(md) {
         padding: 15px 5px;
       }
-
+      .member-name{
+        min-height: auto;
+      }
       .designation {
+        margin-bottom: 15px;
         @include media-breakpoint-down(md) {
           font-size: 14px;
         }
@@ -34,3 +36,4 @@
     }
   }
 }
+

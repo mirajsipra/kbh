@@ -33,9 +33,13 @@ add_filter('nav_menu_css_class', 'add_custom_li_class', 10, 4);
 function add_custom_li_class($classes, $item, $args, $depth) {
     if (isset($args->theme_location) && $args->theme_location === 'primary') {
         $classes[] = 'nav-item'; 
-        if (in_array('current-menu-item', $classes)) {
-            $classes[] = 'active'; 
-        }
+
+         if (in_array('current-menu-item', $classes) ||
+            in_array('current-page-ancestor', $classes) ||
+            in_array('current-menu-parent', $classes))
+             {
+                $classes[] = 'active';
+            }
     }
     return $classes;
 }
@@ -73,3 +77,29 @@ function get_formatted_event_date($start_date, $end_date = '') {
 
     return date('F j, Y', $start_timestamp);
 }
+
+add_action('template_redirect', function() {
+    if (is_page('get-involved') && !is_page('all')) {
+        wp_redirect(home_url('/get-involved/all/'), 301);
+        exit;
+    }
+    if (is_page('students') && !is_page('energy-minor')) {
+        wp_redirect(home_url('/students/energy-minor/'), 301);
+        exit;
+    }
+    if (is_page('programs') && !is_page('energy-industry-nights')) {
+        wp_redirect(home_url('students/programs/energy-industry-nights/'), 301);
+        exit;
+    }
+
+    if (is_page('about') && !is_page('purpose')) {
+       wp_redirect(home_url('about/purpose/'), 301);
+       exit;
+    }
+
+    if (is_page('resources') && !is_page('student-groups')) {
+        wp_redirect(home_url('students/resources/student-groups/'), 301);
+        exit;
+    }
+
+});

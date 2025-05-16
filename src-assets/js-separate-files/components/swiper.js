@@ -81,6 +81,23 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+  const studentsSwiper = new Swiper(".image-carousel .swiper", {
+    slidesPerView: "auto",
+    centeredSlides: true,
+    spaceBetween: 10,
+    grabCursor: true,
+    loop: true,
+    speed: 400,
+
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+
+    },
+  });
+});
+
 // document.addEventListener("DOMContentLoaded", function () {
 //   const testimonialsSwiper = new Swiper(".get-connected .swiper", {
 //     // modules: [Navigation, Pagination],

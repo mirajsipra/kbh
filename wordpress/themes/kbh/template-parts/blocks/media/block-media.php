@@ -71,7 +71,7 @@ if ($source_type === 'custom') {
         <?php
         $featudred_video = get_field('featudred_video');
         $poster_image_id = get_field('poster_image');
-        $poster_image_url = $poster_image_id ? wp_get_attachment_image_url($poster_image_id, 'full') : '';
+        $poster_image_url = $poster_image_id ? wp_get_attachment_image_url($poster_image_id, 'full', false, ['alt' => $heading]) : '';
         ?>
         <?php if ($featudred_video): ?>
         <div class="video-block">

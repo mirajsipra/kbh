@@ -1,0 +1,125 @@
+.accordions {
+  padding: 180px 0 120px;
+
+  @include media-breakpoint-down(lg) {
+    padding-top: 100px;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 60px 0;
+  }
+
+  .programs-accordions {
+    width: 100%;
+    max-width: 670px;
+    margin: 0 auto;
+
+    .text-wrapper {
+      width: 100%;
+      max-width: 535px;
+      margin: 0 auto;
+      margin-bottom: 47px;
+
+      h6 {
+        font-size: 13px;
+        line-height: 1.44;
+        color: #005F86;
+        font-weight: 900;
+        margin-bottom: 15px;
+      }
+
+      p {
+        line-height: 1.44;
+        font-size: 24px;
+        font-weight: bold;
+        color: #122A3C;
+      }
+    }
+
+    .accordion {
+      margin-top: 40px;
+      .accordion-item {
+        background-color: #B0C0CC;
+        border-radius: 10px;
+        overflow: hidden;
+        border: none;
+
+        @include not-last {
+          margin-bottom: 21px;
+        }
+
+        .accordion-header {
+          margin-bottom: 0;
+        }
+
+        .accordion-button {
+          padding: 27px 34px;
+          padding-right: 40px;
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 1.22;
+          border-radius: 0px;
+          box-shadow: none;
+          transition: .3s all ease;
+          position: relative;
+          color: $zinc;
+          background-color: transparent;
+
+          @include media-breakpoint-down(md) {
+            padding: 17px;
+            font-size: 15px;
+          }
+
+          &::after {
+            background-image: none;
+            content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cline x1='6.25' y1='13.7393' x2='6.25' y2='0.439258' stroke='%23122A3C' stroke-width='1.5'/%3E%3Cline x1='6.55671e-08' y1='6.68945' x2='14' y2='6.68945' stroke='%23122A3C' stroke-width='1.5'/%3E%3C/svg%3E");
+            position: absolute;
+            right: 27px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-size: auto;
+            width: auto;
+            height: auto;
+            font-size: 0;
+            line-height: 0;
+
+            @include media-breakpoint-down(md) {
+              right: 15px;
+            }
+          }
+
+          &[aria-expanded="true"] {
+            background-color: transparent;
+            color: $white;
+
+            &::after {
+              content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='3' viewBox='0 0 14 3' fill='none'%3E%3Cline x1='6.55671e-08' y1='1.68945' x2='14' y2='1.68945' stroke='%23FEF8E9' stroke-width='1.5'/%3E%3C/svg%3E");
+            }
+          }
+        }
+
+        .accordion-body {
+          padding: 0 34px;
+          padding-bottom: 40px;
+
+          p {
+            line-height: 1.44;
+            font-weight: 500;
+            color: $zinc;
+          }
+        }
+
+        &.active {
+          background-color: $orange;
+
+          .accordion-body {
+            p {
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+  }
+
+}

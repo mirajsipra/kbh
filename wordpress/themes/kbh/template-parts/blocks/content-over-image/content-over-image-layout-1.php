@@ -3,15 +3,18 @@ $block_data = get_query_var('block_data');
 if (is_array($block_data)) {
     extract($block_data);
 }
+
+$overlap = ($overlap_section) ? 'section-bottom-margin' : '';
+$gradient_color = ($blue_gradient) ? 'content-over-image__alt' : '';
 ?>
 
-<section class="content-over-image  <?php echo $background_color . ' ' . $overlap_section; ?> ">
+<section class="content-over-image  <?php echo $background_color . ' ' . $overlap . ' ' . $gradient_color; ?> ">
   <div class="container">
     <div class="content-over-image__inner">
       <div class="image-wrapper">
         <div class="image-ratio image-ratio--square">
           <?php if ($image): ?>
-            <?php echo wp_get_attachment_image($image, 'full', false); ?>
+            <?php echo wp_get_attachment_image($image, 'full', false, ['alt' => esc_attr($heading)]); ?>
           <?php endif; ?>
         </div>
         <div class="text-block">

@@ -20,6 +20,13 @@
     padding: 60px 0;
   }
 
+  .events & {
+    padding: 350px 0 48px;
+  &::before {
+    height: 890px;
+  }
+  }
+
   &::before {
     content: '';
     position: absolute;

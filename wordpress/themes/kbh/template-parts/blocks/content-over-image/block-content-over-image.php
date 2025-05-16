@@ -9,12 +9,13 @@ require get_template_directory() . '/inc/block-start.php';
 $layout = get_field('layout');
 if ($layout) {
   $heading = get_field('heading');
-  $description = get_field('description'); // Assuming you meant to use 'description' here
+  $description = get_field('description');
   $button = get_field('button');
   $image = get_field('background_image');
   $background_color = get_field('background_color');
   $is_gradient = get_field('is_gradient');
-  $overlap_section   = get_field('overlap_section') ? 'section-bottom-margin' : '';
+  $overlap_section   = get_field('overlap_section');
+  $blue_gradient   = get_field('blue_gradient');
 
   // Create an associative array
   $block_data = array(
@@ -25,6 +26,7 @@ if ($layout) {
     'background_color' => $background_color,
     'overlap_section' => $overlap_section,
     'is_gradient' => $is_gradient,
+    'blue_gradient' => $blue_gradient,
   );
   
   // Set the array as a query variable

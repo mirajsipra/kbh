@@ -9,6 +9,6 @@
 
 get_header(); 
 
-	get_template_part( 'template-parts/partials/events/archive', 'events' );
+	get_template_part( 'template-parts/partials/events/archive' );
 	  
 get_footer();

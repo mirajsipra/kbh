@@ -12,7 +12,7 @@ if (is_array($block_data)) {
                 <div class="image-wrapper">
                     <div class="image-ratio image-ratio--square">
                     <?php if (!empty($image)): ?>
-                        <?php echo wp_get_attachment_image($image , 'full', false); ?>
+                        <?php echo wp_get_attachment_image($image, 'full', false, ['alt' => esc_attr($heading)]); ?>
                     <?php endif; ?>
                     </div>
                 </div>
@@ -39,13 +39,17 @@ if (is_array($block_data)) {
                     }
                     echo '</ul>';
                 } ?>
-
-            <?php if (!empty($button) && !empty($button['url'])): ?>
-              <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-primary mt-4" 
-                 <?php echo $button['target'] === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
-                <?php echo esc_html($button['title']); ?>
-              </a>
-            <?php endif; ?>
+                <?php if (!empty($tagline)): ?>
+                    <div class="tagline mt-3">
+                        <span class="text-dusty-blue"><?php echo $tagline; ?></span>
+                    </div>    
+                  <?php endif; ?>
+                <?php if (!empty($button) && !empty($button['url'])): ?>
+                <a href="<?php echo esc_url($button['url']); ?>" class="btn btn-primary mt-4" 
+                    <?php echo $button['target'] === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
+                    <?php echo esc_html($button['title']); ?>
+                </a>
+                <?php endif; ?>
                    
                 </div>
             </div>

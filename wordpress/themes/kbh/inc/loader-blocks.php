@@ -16,6 +16,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'accordions',
+        'title'              => 'Accordions',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'banner',
         'title'              => 'Banner',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -28,6 +33,11 @@ function register_acf_block_types() {
       [
         'name'               => 'content-with-image',
         'title'              => 'Content With Image',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'content-with-image-card',
+        'title'              => 'Content With Image Card',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
@@ -71,6 +81,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'image-carousel',
+        'title'              => 'Image Carousel',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'get-involved',
         'title'              => 'Get Involved',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -83,6 +98,11 @@ function register_acf_block_types() {
       [
         'name'               => 'hero',
         'title'              => 'Hero',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'hero-inner',
+        'title'              => 'Hero Inner',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
@@ -108,6 +128,11 @@ function register_acf_block_types() {
       [
         'name'               => 'notes',
         'title'              => 'Notes',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],
+      [
+        'name'               => 'nav-menu',
+        'title'              => 'Nav Menu',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],
       [
@@ -141,11 +166,6 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
       [
-        'name'               => 'student-engagment',
-        'title'              => 'Student Engagment',
-        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
-      ], 
-      [
         'name'               => 'student-groups',
         'title'              => 'Student Groups',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -158,6 +178,11 @@ function register_acf_block_types() {
       [
         'name'               => 'title-with-description',
         'title'              => 'Title With Description',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'treks-image-with-content',
+        'title'              => 'Treks Image With Content',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
     ];
@@ -221,6 +246,18 @@ function wd_nav_menus_load( $field ) {
 }
 add_filter( 'acf/load_field/name=quick_links', 'wd_quick_links_load' );
 function wd_quick_links_load( $field ) {
+     $menus = wp_get_nav_menus();
+     if ( ! empty( $menus ) ) {
+          foreach ( $menus as $menu ) {
+               $field['choices'][ $menu->slug ] = $menu->name;
+          }
+     }
+     return $field;
+}
+
+
+add_filter( 'acf/load_field/name=select_menu', 'wd_select_menu_hero' );
+function wd_select_menu_hero( $field ) {
 
      $menus = wp_get_nav_menus();
 
@@ -236,3 +273,13 @@ function wd_quick_links_load( $field ) {
 
 }
 
+add_filter( 'acf/load_field/name=nav_menu', 'wd_nav_menu' );
+function wd_nav_menu( $field ) {
+     $menus = wp_get_nav_menus();
+     if ( ! empty( $menus ) ) {
+          foreach ( $menus as $menu ) {
+               $field['choices'][ $menu->slug ] = $menu->name;
+          }
+     }
+     return $field;
+}

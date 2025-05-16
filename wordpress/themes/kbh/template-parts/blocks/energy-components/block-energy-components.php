@@ -42,7 +42,7 @@ $modalIndex = 1;
             $title = $course['title'];
             $desc = $course['description'];
             $image_id = $course['image'];
-            $image = wp_get_attachment_image($image_id, 'full');
+            $image = wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($title)]);
             $parent_id = ($type === 'summer') ? '#requiredCourses' : '#remainingCourses';
             ob_start(); // Start buffering output
             ?>
