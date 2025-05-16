@@ -131,6 +131,7 @@
                 "bg-secondary": "Secondary",
                 "bg-dark": "Dark",
                 "bg-dark-skin": "Dark Skin",
+                "bg-dusty-blue": "Blue",
                 "bg-slate-blue": "Slate Blue",
                 "bg-white": "White"
             },
@@ -217,5 +218,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1746718346
+    "modified": 1747415266
 }

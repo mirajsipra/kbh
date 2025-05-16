@@ -201,6 +201,23 @@
                     "placeholder": "",
                     "new_lines": "",
                     "parent_repeater": "field_67fd1f914c861"
+                },
+                {
+                    "key": "field_6825ed0580de7",
+                    "label": "Button",
+                    "name": "button",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "parent_repeater": "field_67fd1f914c861"
                 }
             ]
         },
@@ -287,5 +304,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1745252586
+    "modified": 1747315984
 }

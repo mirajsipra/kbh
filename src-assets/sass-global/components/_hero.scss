@@ -218,3 +218,17 @@
     }
   }
 }
+
+.hero-inner{
+  padding: 100px 0;
+  .title-block {
+    margin-bottom: 0;
+    h1 {
+      font-size: 77px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 110%; /* 84.7px */
+        letter-spacing: -3px;
+    }
+  }
+}

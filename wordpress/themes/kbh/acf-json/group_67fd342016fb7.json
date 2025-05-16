@@ -23,6 +23,56 @@
             "append": ""
         },
         {
+            "key": "field_682624c3517b1",
+            "label": "Is Honoree",
+            "name": "is_honoree",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
+            "key": "field_68262333d93d3",
+            "label": "Honoree Year",
+            "name": "honoree_year",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_682624c3517b1",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": "",
+            "max": "",
+            "placeholder": "",
+            "step": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_67fd35273e48a",
             "label": "Social Profiles",
             "name": "social_profiles",
@@ -59,11 +109,8 @@
                         "id": ""
                     },
                     "choices": {
-                        "facebook": "Facebook",
                         "linkedin": "Linkedin",
-                        "instagram": "Instagram",
-                        "email": "Email",
-                        "youtube": "Youtube"
+                        "email": "Email"
                     },
                     "default_value": "linkedin",
                     "return_format": "value",
@@ -137,5 +184,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744649212
+    "modified": 1747407404
 }

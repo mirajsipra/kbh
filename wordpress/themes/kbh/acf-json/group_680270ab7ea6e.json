@@ -125,6 +125,26 @@
             ]
         },
         {
+            "key": "field_6825f151ec2a9",
+            "label": "Tagline",
+            "name": "tagline",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6824e50cfdc30",
             "label": "Button Type",
             "name": "button_type",
@@ -395,5 +415,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1747248741
+    "modified": 1747317103
 }

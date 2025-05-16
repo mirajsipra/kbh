@@ -17,7 +17,7 @@ $overlap_section = get_field('overlap_section') ? 'has-negative-margin' : '';
         <?php if (!empty($image)): ?>
             <div class="image-wrapper">
                 <div class="image-ratio image-ratio--square">
-                    <?php echo wp_get_attachment_image($image, 'full', false); ?>
+                    <?php echo wp_get_attachment_image($image, 'full', false, ['alt' => $heading]); ?>
                 </div>
             </div>
         <?php endif; ?>

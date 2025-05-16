@@ -26,6 +26,7 @@ $space = (get_field('reduce_space')) ? 'admission' : '' ;
         <?php if ($description) : ?>
         <p class="text-dark copy-lg mt-4"><?php echo $description; ?></p>
         <?php endif; ?>
+         
       </div>
     <?php endif; ?>
 
@@ -35,6 +36,7 @@ $space = (get_field('reduce_space')) ? 'admission' : '' ;
           $image_id = get_sub_field('image');
           $title = get_sub_field('title');
           $content = get_sub_field('content');
+          $item_button = get_sub_field('button');
         ?>
           <div class="<?php the_field('grid_item'); ?>">
             <div class="events-card">
@@ -57,6 +59,14 @@ $space = (get_field('reduce_space')) ? 'admission' : '' ;
                     <?php endif; ?>
                     <?php if ($content): ?>
                       <p><?php echo $content; ?></p>
+                    <?php endif; ?>
+                     <?php if (!empty($item_button) && !empty($item_button['url'])): ?>
+                      <div class="button-wrapper text-center">
+                        <a href="<?php echo esc_url($item_button['url']); ?>" class="btn btn-outline-primary mt-3" 
+                        <?php echo $item_button['target'] === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
+                        <?php echo esc_html($item_button['title']); ?>
+                      </a>
+                      </div>
                     <?php endif; ?>
                   </div>
                 </div>

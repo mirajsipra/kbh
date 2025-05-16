@@ -10,8 +10,8 @@ require get_template_directory() . '/inc/block-start.php';
 $sub_heading = get_field('sub_heading');
 $heading = get_field('heading');
 $description = get_field('description');
-$notes = get_field('notes'); // repeater
-$bg_class = get_field('background_color'); // e.g. 'bg-dusty-blue'
+$notes = get_field('notes'); 
+$bg_class = get_field('background_color');
 
 ?>
 

@@ -121,10 +121,13 @@ if ($source_type === 'custom') {
     <?php if (!empty($event)): ?>
       <div class="row gy-4">
         <?php foreach ($event as $event_id):
-          $permalink = get_permalink($event_id);
           $title = get_the_title($event_id);
           $start_date = get_field('start_date', $event_id);
           $end_date = get_field('end_date', $event_id);
+          $internal_link = get_permalink($event_id);
+          $external_link = get_field('external_link', $event_id);
+          $permalink = !empty($external_link) ? $external_link : $internal_link;
+
           ?>
           <div class="<?php echo esc_attr($grid_item); ?>">
             <div class="events-card__inner">
@@ -132,7 +135,7 @@ if ($source_type === 'custom') {
               <?php if (has_post_thumbnail($event_id)): ?>
                 <div class="card__image pos-rel">
                   <div class="image-ratio image-ratio--square">
-                    <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['class' => 'full']); ?>
+                    <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['alt' => $title]); ?>
                   </div>
                 </div>
               </a>
@@ -169,9 +172,7 @@ if ($source_type === 'custom') {
                   <div class="btn-wrapper mt-auto">
                     <a href="<?php echo esc_url($permalink); ?>" class="text-uppercase">Learn More
                       <span class="icon-wrap adjust-icon ms-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="9" viewBox="0 0 10 9" fill="none">
-                          <path d="M9.35355 4.79301C9.54882 4.59774 9.54882 4.28116 9.35355 4.0859L6.17157 0.903919C5.97631 0.708657 5.65973 0.708657 5.46447 0.903919C5.2692 1.09918 5.2692 1.41576 5.46447 1.61103L8.29289 4.43945L5.46447 7.26788C5.2692 7.46314 5.2692 7.77972 5.46447 7.97499C5.65973 8.17025 5.97631 8.17025 6.17157 7.97499L9.35355 4.79301ZM0 4.43945L0 4.93945H9V4.43945V3.93945H0L0 4.43945Z" fill="currentColor"/>
-                        </svg>
+                        <?php get_template_part('/template-parts/svgs/svg-icon-arrow', 'right-small'); ?>
                       </span>
                     </a>
                   </div>

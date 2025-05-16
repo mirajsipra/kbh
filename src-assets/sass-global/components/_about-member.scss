@@ -210,6 +210,17 @@
           }
         }
       }
+       .tagline {
+        span {
+          font-family: Manrope;
+          font-size: 13px;
+          font-style: normal;
+          font-weight: 800;
+          line-height: 23.8px; /* 183.077% */
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+        }
+       }
     }
   }
 

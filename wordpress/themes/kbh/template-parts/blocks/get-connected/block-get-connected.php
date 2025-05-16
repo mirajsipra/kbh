@@ -43,7 +43,7 @@ $images = get_field('images');
                 <?php if ($image_id) : ?>
                   <div class="image-wrapper">
                     <div class="image-ratio image-ratio--square">
-                     <?php echo wp_get_attachment_image($image_id, '', false, ['class' => 'img-fluid']); ?>
+                      <?php echo wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($heading)]); ?>
                     </div>
                     <div class="social-caption">
                       <div class="social-icon">

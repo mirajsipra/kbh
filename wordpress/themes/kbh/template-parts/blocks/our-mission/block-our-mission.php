@@ -27,7 +27,7 @@ $video_url = get_field('video');
             <?php endif; ?>
 
             <?php if ($description): ?>
-                <p class="copy-xl"><?php echo esc_html($description); ?></p>
+                <p class="copy-xl"><?php echo $description; ?></p>
             <?php endif; ?>
 
             <?php if ($button_type === 'popup' && $video_url): ?>

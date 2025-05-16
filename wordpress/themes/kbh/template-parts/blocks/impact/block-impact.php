@@ -30,9 +30,9 @@ $heading = get_field('heading');
         <?php while (have_rows('images')): the_row(); 
           $image_id = get_sub_field('image');
           $link = get_sub_field('link');
-
-          $image_html = $image_id ? wp_get_attachment_image($image_id, 'full') : '';
           $link_title = $link['title'] ?? '';
+          
+          $image_html = $image_id ? wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($link_title)]) : '';
           $link_url = $link['url'] ?? '';
           $link_target = !empty($link['target']) ? 'target="_blank"' : '';
         ?>

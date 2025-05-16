@@ -13,7 +13,7 @@ $overlap = ($overlap_section) ? 'negative-margin' : '';
         <div class="image-wrapper text-right">
         <?php if ($image): ?>
             <div class="image-ratio image-ratio--square">
-            <?php echo wp_get_attachment_image($image, 'full', false); ?>
+            <?php echo wp_get_attachment_image($image, 'full', false, ['alt' => esc_attr($heading)]); ?>
             </div>
           <?php endif; ?>
         </div>

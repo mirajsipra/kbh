@@ -29,7 +29,7 @@ $navigation_possition = (get_field('show_navigation_on_top')) ? 'has-navigation'
         $src = $video_type === 'upload' ? $upload_video : $video_url;
         echo '<video playsinline webkit-playsinline loop muted autoplay src="' . esc_url($src) . '"></video>';
     } elseif ($source_type === 'image' && $image) {
-        echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+        echo wp_get_attachment_image($image, 'full', false, ['alt' => $heading]);
     }
   ?>
   </div>

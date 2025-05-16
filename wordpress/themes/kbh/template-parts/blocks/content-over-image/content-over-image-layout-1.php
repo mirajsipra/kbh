@@ -14,7 +14,7 @@ $gradient_color = ($blue_gradient) ? 'content-over-image__alt' : '';
       <div class="image-wrapper">
         <div class="image-ratio image-ratio--square">
           <?php if ($image): ?>
-            <?php echo wp_get_attachment_image($image, 'full', false); ?>
+            <?php echo wp_get_attachment_image($image, 'full', false, ['alt' => esc_attr($heading)]); ?>
           <?php endif; ?>
         </div>
         <div class="text-block">

@@ -18,7 +18,7 @@ $logo_image = get_field('logo_image');
 
       <?php if ($logo_image): ?>
         <div class="student-orgs__logo">
-          <?php echo wp_get_attachment_image($logo_image, 'full'); ?>
+          <?php echo wp_get_attachment_image($logo_image, 'full', false); ?>
         </div>
       <?php endif; ?>
 
@@ -37,9 +37,7 @@ $logo_image = get_field('logo_image');
             <div class="col-lg-6">
               <div class="image-wrapper">
                 <div class="image-ratio image-ratio--square">
-                  
-                    <?php echo wp_get_attachment_image($content_image, 'full', false, ['class' => 'full']); ?>
-               
+                    <?php echo wp_get_attachment_image($content_image, 'full', false, ['class' => 'full', 'alt' => esc_attr($heading)]); ?>
                 </div>
               </div>
             </div>

@@ -35,7 +35,7 @@
                 <div class="swiper-slide__inner">
                   <div class="image-wrapper">
                     <div class="image-ratio image-ratio--square">
-                      <?php echo wp_get_attachment_image($image_id, 'full'); ?>
+                       <?php echo wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($title)]); ?>
                     </div>
                     <div class="image-caption">
                       <div class="caption-title">

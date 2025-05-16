@@ -36,6 +36,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'content-with-image-card',
+        'title'              => 'Content With Image Card',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
         'name'               => 'content-with-background',
         'title'              => 'Content With Background',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -93,6 +98,11 @@ function register_acf_block_types() {
       [
         'name'               => 'hero',
         'title'              => 'Hero',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],  
+      [
+        'name'               => 'hero-inner',
+        'title'              => 'Hero Inner',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
@@ -155,11 +165,6 @@ function register_acf_block_types() {
         'title'              => 'Spacer',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],   
-      [
-        'name'               => 'student-engagment',
-        'title'              => 'Student Engagment',
-        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
-      ], 
       [
         'name'               => 'student-groups',
         'title'              => 'Student Groups',
