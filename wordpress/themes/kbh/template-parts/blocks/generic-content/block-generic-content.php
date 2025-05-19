@@ -10,14 +10,17 @@ $sub_heading = get_field('sub_heading');
 $heading = get_field('heading');
 $description = get_field('description');
 $button = get_field('button'); 
+$section_class = get_field('section_class'); 
 $background_color = get_field('background_color'); 
 $sub_heading_color = get_field('sub_heading_color'); 
 $heading_color = get_field('heading_color'); 
 $description_color = get_field('description_color'); 
 $content_align = get_field('content_align'); 
+
+$classes = '' . esc_attr($background_color) . ' ' . esc_attr($section_class);
 ?>
 
-<section class="who-we-are <?php echo esc_attr($background_color); ?>">
+<section class="who-we-are <?php echo $classes; ?>">
   <div class="container">
     <div class="title-block mb-0 <?php echo esc_attr($content_align); ?>">
       

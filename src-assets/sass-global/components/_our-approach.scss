@@ -1,6 +1,10 @@
 .our-approach {
   padding: 30px 0 144px;
 
+      .page-energy-industry-nights & {
+         padding: 106px 0 99px;
+      }
+
   &.admission  {
     padding: 140px 0 190px;
     @include media-breakpoint-down(xl) {
@@ -57,6 +61,12 @@
 
     h3 {
       font-weight: 700;
+    }
+
+    .page-energy-industry-nights & {
+       h3 {
+     font-size: 24px;
+    }
     }
   }
 

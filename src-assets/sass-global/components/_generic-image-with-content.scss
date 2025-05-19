@@ -34,8 +34,8 @@
 
   .content-block {
     width: 100%;
-    max-width: 445px;
-    margin-left: auto;
+    max-width: 410px;
+    margin-left: 30px;
 
     @include media-breakpoint-down(lg) {
       max-width: 100%;
@@ -56,10 +56,14 @@
       letter-spacing: -0.5px;
       width: 100%;
       max-width: 430px;
+      font-size: 24px;
+
     }
 
     p {
       line-height: 1.44;
+      margin-top: 20px;
+      font-size: 18px;
     }
 
     ul {

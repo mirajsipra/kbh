@@ -7,9 +7,10 @@ require get_template_directory() . '/inc/block-start.php';
 
 $current_date = date('Y-m-d');
 $grid_item = get_field('grid_item');
-$event_per_page = get_field('event_per_page') ?: '-1';
+$events_per_page = get_field('events_per_page') ?: '-1';
 $source_type = get_field('source_type');
 $event = [];
+
 if ($source_type === 'custom') {
   while (have_rows('select_event')) {
     the_row();
@@ -19,7 +20,7 @@ if ($source_type === 'custom') {
   $event_types = get_field('event_types');
   $args = [
     'post_type' => 'events',
-    'posts_per_page' => $event_per_page,
+    'posts_per_page' => $events_per_page,
     'orderby' => 'meta_value',
     'order' => 'DESC',
     'meta_key' => 'start_date',
@@ -40,7 +41,7 @@ if ($source_type === 'custom') {
 } elseif ($source_type === 'upcomming') {
   $args = [
     'post_type' => 'events',
-    'posts_per_page' => $event_per_page,
+    'posts_per_page' => $events_per_page,
     'post_status' => 'publish',
     'meta_key' => 'start_date',
     'orderby' => 'meta_value',

@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  const studentsSwiper = new Swiper(".image-carousel .swiper", {
+  const studentsSwiperN = new Swiper(".image-carousel .swiper", {
     slidesPerView: "auto",
     centeredSlides: true,
     spaceBetween: 10,

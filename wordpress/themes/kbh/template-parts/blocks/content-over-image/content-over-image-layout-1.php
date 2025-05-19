@@ -6,9 +6,10 @@ if (is_array($block_data)) {
 
 $overlap = ($overlap_section) ? 'section-bottom-margin' : '';
 $gradient_color = ($blue_gradient) ? 'content-over-image__alt' : '';
+$section_classes = '' . esc_attr($background_color) . ' ' . esc_attr($overlap) . ' ' . esc_attr($gradient_color) . ' ' . $section_class;
 ?>
 
-<section class="content-over-image  <?php echo $background_color . ' ' . $overlap . ' ' . $gradient_color; ?> ">
+<section class="content-over-image <?php echo $section_classes; ?>">
   <div class="container">
     <div class="content-over-image__inner">
       <div class="image-wrapper">

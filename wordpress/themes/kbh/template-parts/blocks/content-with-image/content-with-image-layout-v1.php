@@ -5,7 +5,7 @@ if (is_array($block_data)) {
 }
 ?>
 
-<section class="about-member <?php echo esc_attr($background_color); ?>">
+<section class="about-member <?php echo esc_attr($background_color) . ' ' . esc_attr($section_class); ?>">
   <div class="container">
     <div class="about-member__image-with-content">
       <div class="row <?php echo esc_attr($reverse_column); ?>">

@@ -12,9 +12,12 @@ $job_types = get_terms([
   'hide_empty' => true,
 ]);
 
+ $section_class = get_field('section_class'); 
+ $link = get_field('want_to_list_your_job'); 
+
 ?>
 
-<section class="job-board">
+<section class="job-board <?php echo esc_attr($section_class); ?>">
   <div class="container">
     <div class="job-board__tabs">
       <div class="job-board__tabs__nav">
@@ -38,7 +41,7 @@ $job_types = get_terms([
         </ul>
   
         <div class="right-text">
-          <p>WANT TO LIST YOUR JOB? <a href="#" class="text-primary"> SUBMIT IT HERE</a></p>
+          <p>WANT TO LIST YOUR JOB? <a href="<?php echo esc_url($link); ?>" class="text-primary"> SUBMIT IT HERE</a></p>
         </div>
       </div>
       <!-- Tabs -->
