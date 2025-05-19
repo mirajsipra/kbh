@@ -118,6 +118,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_682b39fc80af7",
+            "label": "Section Class",
+            "name": "section_class",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_67fea127096f8",
             "label": "Layout",
             "name": "layout",
@@ -275,5 +295,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1747242370
+    "modified": 1747663372
 }

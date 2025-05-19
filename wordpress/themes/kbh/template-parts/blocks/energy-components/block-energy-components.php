@@ -44,6 +44,9 @@ $modalIndex = 1;
             $image_id = $course['image'];
             $image = wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($title)]);
             $parent_id = ($type === 'summer') ? '#requiredCourses' : '#remainingCourses';
+            $total_courses = count($courses_selection);
+            
+
             ob_start(); // Start buffering output
             ?>
             <div class="accordion-item">
@@ -69,11 +72,26 @@ $modalIndex = 1;
             </div>
 
             <!-- Modal -->
-            <div class="modal fade" id="modal<?php echo $modalIndex; ?>" tabindex="-1" aria-hidden="true" role="dialog">
+         <div class="modal fade course-modal" id="modal<?php echo $modalIndex; ?>" data-index="<?php echo $modalIndex; ?>" tabindex="-1" aria-hidden="true" role="dialog">
               <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content bg-cream">
                   <div class="modal-header">
                     <a href="#" class="btn btn-outline-slate-blue text-uppercase" data-bs-dismiss="modal">BACK TO ALL Curriculum</a>
+                    <?php
+                        $is_last = ($modalIndex === $total_courses);
+                        $next_btn_class = 'btn btn-next-course';
+                        if ($is_last) {
+                          $next_btn_class .= ' disabled';
+                        }
+                      ?>
+                    <a href="#" 
+                        class="<?php echo esc_attr($next_btn_class); ?>" 
+                        data-current="<?php echo $modalIndex; ?>">
+                        NEXT
+                        <div class="icon-wrapper adjust-icon">
+                          <?php get_template_part('template-parts/svgs/svg-icon-arrow', 'right'); ?>
+                        </div>
+                      </a>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                   </div>
                   <div class="modal-body">

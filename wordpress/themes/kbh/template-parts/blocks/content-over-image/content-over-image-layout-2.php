@@ -5,8 +5,10 @@ if (is_array($block_data)) {
 }
 $gradient = ($is_gradient) ? 'about-member__alt' : '';
 $overlap = ($overlap_section) ? 'negative-margin' : '';
+
+$section_classes = '' . esc_attr($background_color) . ' '  . esc_attr($gradient) . ' ' . esc_attr($section_class);
 ?>
-<section class="about-member <?php echo $background_color  . ' ' . $gradient; ?>">
+<section class="about-member <?php echo $section_classes; ?>">
   <div class="container">
     <div class="member-image-over-content <?php echo esc_attr($overlap); ?>">
       <div class="image-block">

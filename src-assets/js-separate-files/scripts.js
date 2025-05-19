@@ -183,7 +183,27 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+  const nextButtons = document.querySelectorAll('.btn-next-course');
+   if (!nextButtons.length) return;
+  nextButtons.forEach(button => {
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      const currentIndex = parseInt(this.getAttribute('data-current'), 10);
+      const currentModal = document.querySelector(`#modal${currentIndex}`);
+      const nextModal = document.querySelector(`#modal${currentIndex + 1}`);
 
+      if (nextModal) {
+        const bsCurrentModal = bootstrap.Modal.getInstance(currentModal);
+        bsCurrentModal.hide();
+
+        // Show next modal
+        const nextBsModal = new bootstrap.Modal(nextModal);
+        nextBsModal.show();
+      }
+    });
+  });
+});
 
 document.addEventListener("DOMContentLoaded", function () {
   const navLinks = document.querySelectorAll("aside.side-bar a");

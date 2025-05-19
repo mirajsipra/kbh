@@ -113,6 +113,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_682b4e2e1dac0",
+            "label": "Section Class",
+            "name": "section_class",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_67fd5d521ab10",
             "label": "Background Color",
             "name": "background_color",
@@ -272,5 +292,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1747236053
+    "modified": 1747668536
 }

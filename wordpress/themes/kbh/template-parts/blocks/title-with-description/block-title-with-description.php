@@ -7,13 +7,14 @@ if (!empty($block['align'])) {
 
 require get_template_directory() . '/inc/block-start.php';
 
+$section_class = get_field('section_class');
 $content_alignment = get_field('content_alignment');
 $title            = get_field('title');
 $description      = get_field('description');
 $button           = get_field('button');
 ?>
 
-<section class="title-with-description" aria-label="<?php echo $title; ?>">
+<section class="title-with-description <?php echo esc_attr($section_class); ?>" aria-label="<?php echo $title; ?>">
   <div class="container">
     <div class="title-with-description__block small-container <?php echo esc_attr($content_alignment); ?>">
       
