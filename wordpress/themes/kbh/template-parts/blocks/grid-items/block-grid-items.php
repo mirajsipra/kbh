@@ -38,7 +38,7 @@ $space = (get_field('reduce_space')) ? 'admission' : '' ;
           $content = get_sub_field('content');
           $item_button = get_sub_field('button');
         ?>
-          <div class="<?php the_field('grid_item'); ?>">
+          <div class="<?php the_field('grid_item'); ?> col-md-6">
             <div class="events-card">
               <div class="events-card__inner">
                 <?php if ($image_id) : ?>

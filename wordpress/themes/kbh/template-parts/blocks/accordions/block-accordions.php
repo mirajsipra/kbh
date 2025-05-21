@@ -53,7 +53,7 @@ $description = get_field('description');
                   <div id="<?php echo esc_attr($collapse_id); ?>" class="<?php echo esc_attr($body_class); ?>"
                     aria-labelledby="heading_<?php echo esc_attr($index); ?>" data-bs-parent="#programs_accordion">
                     <div class="accordion-body">
-                      <p><?php echo esc_html($description); ?></p>
+                      <p><?php echo $description; ?></p>
                     </div>
                   </div>
                 </div>

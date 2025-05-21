@@ -7,10 +7,16 @@
 
         .btn {
           padding: 0;
+          border: none;
 
-          &:hover {
+          &:hover,
+          &:focus,
+          &:focus-visible,
+          &:focus-within {
             background-color: transparent;
             color: $zinc;
+            border: none;
+            outline: none;
 
             span {
               transform: scale(1.01) translateX(-4px);
@@ -99,21 +105,32 @@
           font-weight: 300;
           line-height: 1.25;
           letter-spacing: 0px;
-          margin-bottom: 20px;
+          margin-bottom: 0;
+
           @include media-breakpoint-down(md) {
+            margin-bottom: 20px;
             font-size: 17px;
           }
         }
 
         .btn-wrapper {
           margin-top: 0;
+
+          .btn {
+            min-width: 120px;
+          }
         }
       }
     }
-    h1,h2,h3,h4, p {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
       margin-bottom: 20px;
     }
-  
+
     blockquote {
       margin-top: 28px;
       margin-bottom: 48px;
@@ -127,6 +144,7 @@
         margin-top: 25px;
         margin-bottom: 25px;
       }
+
       h5 {
         font-size: 25px;
         line-height: 1.35;

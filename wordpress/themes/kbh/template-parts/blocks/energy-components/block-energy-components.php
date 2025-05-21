@@ -96,9 +96,13 @@ $modalIndex = 1;
                   </div>
                   <div class="modal-body">
                     <div class="content-block">
+                      <?php if ($title) : ?>
                       <h3><?php echo esc_html($title); ?></h3>
+                      <?php endif; ?>
                       <span class="heading-label"><?php echo $type === 'summer' ? 'Required Summer Course' : 'Remaining Course'; ?></span>
-                      <p class="text-dark"><?php echo esc_html($desc); ?></p>
+                      <?php if($desc) : ?>
+                      <div class="text-dark"><?php echo $desc; ?></div>
+                      <?php endif; ?>
                     </div>
                   </div>
                 </div>

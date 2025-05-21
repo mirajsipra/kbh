@@ -1,9 +1,9 @@
 .council-members {
-  padding: 150px 0;
+  padding: 100px 0;
 
-  @include media-breakpoint-down(xl) {
-    padding: 120px 0;
-  }
+  // @include media-breakpoint-down(xl) {
+  //   padding: 120px 0;
+  // }
 
   @include media-breakpoint-down(md) {
     padding: 50px 0;
@@ -96,7 +96,7 @@
             row-gap: 38px;
             margin-top: 90px;
 
-            .page-about-councils & {
+            .page-councils & {
               grid-template-columns: repeat(5, 1fr);
 
               @include media-breakpoint-down(xl) {
@@ -105,6 +105,8 @@
 
               @include media-breakpoint-down(lg) {
                 grid-template-columns: repeat(2, 1fr);
+                column-gap: 15px;
+                row-gap: 24px;
               }
             }
 

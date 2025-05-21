@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     loop: true,
     speed: 500,
     grabCursor: true,
+    slidesOffsetBefore: 0,
     pagination: {
       el: ".content-block .swiper-pagination",
       clickable: true,

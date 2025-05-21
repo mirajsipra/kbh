@@ -218,8 +218,21 @@ p {
   }
 
   &:hover,
-  &:focus {
-    background-color: $zinc;
-    color: $white;
+  &:focus,
+  &:focus-visible {
+    background-color: transparent;
+    color: $orange;
+    border-color: $orange;
+    outline: none;
+  }
+  
+  &-outline-primary {
+    &:hover,
+    &:focus,
+    &:focus-visible {
+      background-color: $orange;
+      color: $white;
+      outline: none;
+    }
   }
 }
