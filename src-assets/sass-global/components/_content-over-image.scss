@@ -5,7 +5,10 @@
     padding: 60px 0;
   }
 
-  .page-resources & {
+  .page-resources &,
+  .page-student-groups &,
+  .page-fellowships-programs &,
+  .page-academic-centers & {
     &.section-bottom-margin {
       margin-bottom: -234px;
 

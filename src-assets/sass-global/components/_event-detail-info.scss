@@ -1,7 +1,7 @@
 .events {
   .event-featured-image {
     .image-ratio {
-      padding-top: 700px;
+      padding-top: 45%;
     }
   }
 }
@@ -17,15 +17,33 @@
 
   .title-block {
     margin-bottom: 33px;
-    max-width: 705px;
+    max-width: 900px;
 
     h2 {
       margin-bottom: 37px;
+      font-size: 65px;
+       line-height: 1.1;
+      @extend .font-demi;
+      letter-spacing: -.046em;
 
       @include media-breakpoint-down(md) {
         margin-bottom: 25px;
         font-size: 32px;
         letter-spacing: -0.2px;
+      }
+    }
+
+    .toggle-content {
+      // height: 50px;
+      overflow: hidden;
+      -webkit-transition: .3s all ease;
+      -moz-transition: .3s all ease;
+      -ms-transition: .3s all ease;
+       transition: .3s all ease;
+
+      &.expanded {
+        height: auto;
+        overflow: visible;
       }
     }
 

@@ -1,12 +1,27 @@
 .programs {
   padding: 180px 0 88px;
 
+
   @include media-breakpoint-down(lg) {
     padding-top: 100px;
   }
 
   @include media-breakpoint-down(md) {
     padding: 60px 0;
+  }
+
+  .page-energy-finance-case-competition & {
+    padding-top: 244px;
+    padding-bottom: 138px;
+
+    @include media-breakpoint-down(lg) {
+      padding-top: 120px;
+      padding-bottom: 88px;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 60px 0;
+    }
   }
 
   .programs-accordions {
@@ -209,13 +224,22 @@
         margin-bottom: 0;
       }
 
-      h6 {
+      >h6 {
         margin-bottom: 40px;
+        text-decoration: underline;
+
+        @include media-breakpoint-down(md) {
+          margin-bottom: 24px;
+        }
       }
 
       .content-field {
         width: 100%;
         max-width: 448px;
+
+        @include media-breakpoint-down(md) {
+          padding: 24px 0;
+        }
 
         h6 {
           font-size: 21px;

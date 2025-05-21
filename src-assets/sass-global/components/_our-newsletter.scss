@@ -96,19 +96,19 @@
     &.increase-padding {
       padding-top: 366px;
 
-      @include media-breakpoint-down(md) {
-        padding-top: 120px;
-      }
+      // @include media-breakpoint-down(md) {
+      //   padding-top: 120px;
+      // }
     }
 
 
-    &.top-padding {
-      padding-top: 100px;
+    // &.top-padding {
+    //   padding-top: 100px;
 
-      @include media-breakpoint-down(md) {
-        padding-top: 90px;
-      }
-    }
+    //   @include media-breakpoint-down(md) {
+    //     padding-top: 90px;
+    //   }
+    // }
 
     .our-newsletter__inner {
       display: flex;

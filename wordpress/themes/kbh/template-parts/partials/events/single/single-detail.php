@@ -10,7 +10,7 @@
 <?php if (has_post_thumbnail()): ?>
     <section class="event-featured-image">
         <div class="image-wrapper">
-                <figure class="image-ratio">
+                <figure class="image-ratio image-ratio--16-9">
                     <?php
                     the_post_thumbnail('full', [
                         'alt' => get_the_title(),
@@ -44,13 +44,18 @@
                  <?php endif; ?>
             </ul>
         </div>
-            <div class="text-dark copy-lg mt-4">
-                <?php the_content(); ?>
+            <div id="toggleContent" class="toggle-content text-dark copy-lg mt-4">
+             <?php
+             $full_bio     = apply_filters('the_content', get_post_field('post_content'));
+             $bio_trimmed  = wp_trim_words(wp_strip_all_tags($full_bio), 20, '...');
+             echo '<div class="full-bio">' . $full_bio . '</div>'; 
+             ?>
+
             </div>
         </div>
 
         <div class="btn-wrapper text-center">
-            <a href="#" class="btn btn-outline-primary text-uppercase">view all details</a>
+            <a href="javascript:void(0)" id="toggleBtn" class="btn btn-outline-primary text-uppercase">view all details</a>
         </div>
     </div>
 </section>

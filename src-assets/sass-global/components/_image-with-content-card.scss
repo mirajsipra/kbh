@@ -2,7 +2,7 @@
   margin: 40px 0;
 
   .container {
-    width: 1024px;
+    max-width: 1025px;
   }
 
   @include media-breakpoint-down(lg) {
@@ -39,8 +39,9 @@
 
     &__inner {
       width: 100%;
-      max-width: 798px;
+      max-width: 840px;
       margin: 0 auto;
+      padding: 0 20px;
 
       h6 {
         font-family: 'Manrope';
