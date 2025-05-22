@@ -182,3 +182,42 @@ img {
     }
   }
 }
+
+.pagination-wrapper {
+  padding-top: 100px;
+
+  ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+
+    li {
+      display: block;
+      margin: 0 8.5px;
+
+      a,
+      span {
+        display: inline-block;
+        padding: 2px 7px;
+        border-bottom: 1px solid transparent;
+        border-radius: 0;
+        color: $slate_blue;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 17.5px;
+        line-height: 1.15;
+        letter-spacing: -1px;
+        @extend .transition;
+
+        &.current,
+        &:hover {
+          background-color: transparent;
+          color: $black;
+          border-color: $black;
+        }
+      }
+    }
+  }
+}

@@ -103,3 +103,22 @@ add_action('template_redirect', function() {
     }
 
 });
+
+function fix_upcoming_events_pagination($query) {
+    if (!is_admin() && $query->is_main_query() && is_post_type_archive('events')) {
+        $paged = get_query_var('paged') ? get_query_var('paged') : 1;
+        $query->set('paged', $paged);
+    }
+}
+add_action('pre_get_posts', 'fix_upcoming_events_pagination');
+
+function get_youtube_id($url) {
+    preg_match('/[\\?\\&]v=([^\\?\\&]+)/', $url, $matches);
+    if (isset($matches[1])) {
+        return $matches[1];
+    }
+
+    // fallback for short links like youtu.be/xyz
+    preg_match('/youtu\.be\/([^\?]+)/', $url, $matches);
+    return $matches[1] ?? '';
+}

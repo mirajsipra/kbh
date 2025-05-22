@@ -301,32 +301,138 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+
+document.addEventListener("DOMContentLoaded", function () {
+  const section = document.querySelector(".stats-main-wrapper");
+
+  if (!section) return;
+
+  const counters = section.querySelectorAll(".stats-block h2");
+  let hasAnimated = false;
+
+  function animateCount(el, target) {
+    let count = 0;
+    const duration = 2000;
+    const steps = 200;
+    const step = Math.ceil(target / steps);
+    const delay = duration / steps;
+
+    function update() {
+      count += step;
+      if (count > target) count = target;
+      el.childNodes[0].nodeValue = count;
+
+      if (count < target) {
+        setTimeout(update, delay);
+      }
+    }
+
+    update();
+  }
+
+  function onScroll() {
+    const rect = section.getBoundingClientRect();
+    const triggerPoint = window.innerHeight * 0.8;
+
+    if (!hasAnimated && rect.top < triggerPoint) {
+      hasAnimated = true;
+      counters.forEach(counter => {
+        const target = +counter.getAttribute("data-target");
+        animateCount(counter, target);
+      });
+      window.removeEventListener("scroll", onScroll);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll);
+});
+
 window.addEventListener('load', function () {
   const toggleContent = document.getElementById('toggleContent');
   const toggleBtn = document.getElementById('toggleBtn');
 
-  // Ensure it starts at 50px
-  toggleContent.style.height = '50px';
+  if (toggleContent && toggleBtn) {
+    toggleContent.style.height = '50px';
 
-  toggleBtn.addEventListener('click', () => {
-    const isExpanded = toggleContent.classList.toggle('expanded');
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleContent.classList.toggle('expanded');
 
-    if (isExpanded) {
-      // Expand to full content height
-      toggleContent.style.height = toggleContent.scrollHeight + 'px';
-      toggleBtn.textContent = 'View Less Details';
-    } else {
-      // Collapse to 50px
-      toggleContent.style.height = '50px';
-      toggleBtn.textContent = 'View All Details';
-    }
-  });
+      if (isExpanded) {
+        toggleContent.style.height = toggleContent.scrollHeight + 'px';
+        toggleBtn.textContent = 'View Less Details';
+      } else {
+        // Collapse to 50px
+        toggleContent.style.height = '50px';
+        toggleBtn.textContent = 'View All Details';
+      }
+    });
 
-  // Optional: for better UX, allow natural height after transition
-  toggleContent.addEventListener('transitionend', () => {
-    if (toggleContent.classList.contains('expanded')) {
-      // toggleContent.style.height = 'auto';
-      toggleContent.style.height = toggleContent.scrollHeight + 'px';
-    }
+    toggleContent.addEventListener('transitionend', () => {
+      if (toggleContent.classList.contains('expanded')) {
+        toggleContent.style.height = toggleContent.scrollHeight + 'px';
+      }
+    });
+  }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const accordionButtons = document.querySelectorAll(".curriculum .accordion-button");
+
+  accordionButtons.forEach(function (btn) {
+    // Prevent default collapse behavior
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      // Get modal ID from data-bs-target
+      const modalId = btn.getAttribute("data-bs-target");
+      if (modalId) {
+        const modal = document.querySelector(modalId.replace('#course', '#modal'));
+        if (modal) {
+          const bootstrapModal = new bootstrap.Modal(modal);
+          bootstrapModal.show();
+        }
+      }
+    });
   });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const triggerTabList = document.querySelectorAll('#nav-tab button');
+  const parentSection = document.querySelector('section.upcoming-events'); // Adjust selector if needed
+
+  function updateParentClass(tabId) {
+    if (!parentSection) return;
+
+    parentSection.classList.remove('upcoming-event', 'past-event');
+
+    if (tabId === 'upcoming-tab') {
+      parentSection.classList.add('upcoming-event');
+    } else if (tabId === 'past-tab') {
+      parentSection.classList.add('past-event');
+    }
+  }
+
+  // Restore tab from localStorage
+  const savedTab = localStorage.getItem('activeEventsTab');
+  if (savedTab) {
+    const triggerEl = document.querySelector(`#${savedTab}`);
+    if (triggerEl) {
+      new bootstrap.Tab(triggerEl).show();
+      updateParentClass(savedTab);
+    }
+  } else {
+    updateParentClass('upcoming-tab'); // Default
+  }
+
+  // Save tab on click and update class
+  triggerTabList.forEach(function (triggerEl) {
+    triggerEl.addEventListener('click', function (e) {
+      const tabId = e.target.id;
+      localStorage.setItem('activeEventsTab', tabId);
+      updateParentClass(tabId);
+    });
+  });
+});
+

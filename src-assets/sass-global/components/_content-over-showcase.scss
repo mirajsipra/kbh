@@ -6,7 +6,12 @@
   .container {
     max-width: 1025px;
   }
+  .post-type-archive-events & {
+  .container  {
+    max-width: 1095px;
+  }
 
+  }
   &__inner {
     position: relative;
     border-radius: 10px;

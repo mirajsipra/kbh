@@ -101,7 +101,7 @@
 
     .about-students__carousel-block {
       .swiper {
-        padding-bottom: 30px;
+        // padding-bottom: 20px;
         border-radius: 10px;
 
         .swiper-slide {
@@ -114,12 +114,14 @@
 
         .swiper-pagination {
           bottom: 0;
+          position: relative;
 
           .swiper-pagination-bullet {
-            width: 27px;
+            width: 28px;
             height: 2px;
             background-color: $light_blue;
             opacity: 1;
+            border-radius: 0;
 
             &-active {
               background-color: $orange;

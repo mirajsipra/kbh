@@ -45,7 +45,7 @@ $description = get_field('description');
           ?>
             <div class="col">
               <div class="stats-block">
-                <h2><?php echo esc_html($number); ?><span><?php echo esc_html($suffix); ?></span></h2>
+                <h2 data-target="<?php echo esc_html($number); ?>"><?php echo esc_html($number); ?><span><?php echo esc_html($suffix); ?></span></h2>
                 <div class="ctg-text">
                   <p class="text-uppercase"><?php echo esc_html($title); ?></p>
                 </div>

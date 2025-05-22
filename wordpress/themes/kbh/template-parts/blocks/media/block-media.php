@@ -81,7 +81,7 @@ if ($source_type === 'custom') {
             </video>
           </div>
           <div class="video-caption">
-            <a href="#" class="btn btn-primary text-uppercase">
+            <a href="#" class="btn btn-outline-white text-uppercase">
               <div class="icon-wrapper adjust-icon">
                 <?php get_template_part('template-parts/svgs/svg-icon', 'video-play'); ?>
               </div>

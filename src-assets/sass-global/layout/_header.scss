@@ -38,8 +38,8 @@
   }
 
   .is-scrolling & {
-    background-color: rgba(123, 139, 150, .7);
-    backdrop-filter: blur(10px);
+    background-color: $white;
+    // backdrop-filter: blur(10px);
   }
 
   .site-logo {
@@ -49,12 +49,15 @@
     position: relative;
     z-index: 100;
     @extend .transition;
-    transition-delay: 0.2s;
+    // transition-delay: 0.2s;
 
     .page-home & {
       color: $white;
     }
 
+    .is-scrolling & {
+      color: $zinc;
+    }
 
     .menu-opened & {
       @include media-breakpoint-down(lg) {
@@ -93,10 +96,14 @@
       border-radius: 8px;
       background: $black;
       transition: 0.3s all ease;
-      transition-delay: 0.2s;
+      // transition-delay: 0.2s;
 
       @include not-first {
         margin-top: 4px;
+      }
+
+      .is-scrolling & {
+        background-color: $black;
       }
     }
 
@@ -178,13 +185,6 @@
         position: relative;
         padding: 0 20px;
 
-        &.active
-        .nav-link
-           {
-            font-weight: 500;
-            color: $orange;
-          }
-
         &::after {
           content: '';
           position: absolute;
@@ -201,7 +201,12 @@
           .page-home & {
             background: rgba(255, 255, 255, 0.25);
           }
+
+          .is-scrolling & {
+            background: rgba(0, 0, 0, 0.25) !important;
+          }
         }
+
 
         .nav-link {
           font-size: 14px;
@@ -237,7 +242,10 @@
             &:hover {
               color: $orange;
             }
+          }
 
+          .is-scrolling & {
+            color: $charcoal_blue;
           }
 
           @include media-breakpoint-down(lg) {
@@ -252,6 +260,17 @@
           //   // font-weight: 700;
           //   color: $orange;
           // }
+        }
+
+        &.active {
+          .nav-link {
+            font-weight: 500;
+            color: $orange;
+
+            &::before {
+              width: 100%;
+            }
+          }
         }
 
         &:last-child {
@@ -273,6 +292,7 @@
 
     .btn {
       padding: 9px 17px;
+      @extend .text-uppercase;
 
       @include media-breakpoint-down(md) {
         width: 100%;

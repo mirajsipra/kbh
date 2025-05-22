@@ -13,7 +13,7 @@ $courses_selection = get_field('courses_selection');
 // Initialize buffers for summer and remaining courses
 $summer_courses_html = '';
 $remaining_courses_html = '';
-$modalIndex = 1;
+$modalIndex = 0;
 ?>
 
 <section class="curriculum bg-dark-skin">
