@@ -6,7 +6,7 @@
  */
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?> role="article" itemscope itemtype="https://schema.org/Article">
+<article id="post-<?php the_ID(); ?>" <?php post_class('pt-0'); ?> role="article" itemscope itemtype="https://schema.org/Article">
   <section class="generic-content">
     <div class="container-fluid">
       <nav class="btn-wrapper breadcrumb" aria-label="Breadcrumb">
@@ -15,18 +15,42 @@
           <?php esc_html_e('Back to all reads', 'kbh'); ?>
         </a>
       </nav>
-      <?php if (has_post_thumbnail()) : ?>
-        <figure class="generic-image">
+      <?php 
+$video_type = get_field('video_type'); // 'upload' or 'youtube'
+$upload_video = get_field('upload_video'); // URL for uploaded video
+$youtube_video_url = get_field('youtube_video_url'); // URL for YouTube video
+?>
+  <div class="media-wrapper">
+  <div class="image-ratio image-ratio--16-9">
+<?php if ($video_type === 'upload' && $upload_video) : ?>
+    <!-- Uploaded Video -->
+        <video autoplay playsinline muted controls class="w-100" preload="metadata">
+            <source src="<?php echo esc_url($upload_video); ?>" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+<?php elseif ($video_type === 'youtube' && $youtube_video_url) : ?>
+    <!-- YouTube Video Embed -->
+        <iframe 
+            src="https://www.youtube.com/embed/<?php echo esc_attr(get_youtube_id($youtube_video_url)); ?>" 
+            title="YouTube video"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    <?php elseif (has_post_thumbnail()) : ?>
+        <!-- Fallback Featured Image -->
             <?php 
             the_post_thumbnail('full', [
-                'alt'   => get_the_title(),
-                'class' => 'img-fluid', // optional, e.g., from Bootstrap
+                'alt' => get_the_title(),
+                'class' => 'img-fluid',
                 'loading' => 'lazy',
                 'decoding' => 'async'
             ]); 
             ?>
-        </figure>
-        <?php endif; ?>
+    <?php endif; ?>
+  </div>
+          </div>
     </div>
 
     <div class="generic-content__inner">

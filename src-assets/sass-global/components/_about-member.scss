@@ -20,6 +20,10 @@
     }
   }
 
+  .page-donate & {
+    padding-top: 26px !important;
+  }
+
   .container {
     max-width: 1025px;
   }
@@ -28,7 +32,8 @@
 
     .page-student-groups &,
     .page-academic-centers &,
-    .page-join &, {
+    .page-join &,
+      {
       align-items: center;
     }
   }
@@ -157,6 +162,14 @@
     .page-student-groups &,
     .page-academic-centers & {
       margin-top: 0;
+    }
+
+    .page-support & {
+      margin-top: 38px;
+    }
+
+    .page-join & {
+      margin-top: 26px;
     }
 
     .image-wrapper {
