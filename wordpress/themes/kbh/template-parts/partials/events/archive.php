@@ -28,11 +28,15 @@ if ($featured_event) {
                     tabindex="0">
                     <div class="row gy-4">
                         <?php
+                        $paged = get_query_var('paged') ? get_query_var('paged') : 1;
                         $upcoming_events = new WP_Query([
                             'post_type' => 'events',
                             'post_status' => 'publish',
                             'meta_key' => 'start_date',
                             'orderby' => 'meta_value',
+                            'posts_per_page' => 9,
+                            'paged' => $paged,
+
                             'order' => 'DESC', // Change to 'ASC' for upcoming events to appear first
                             'meta_query' => [
                                 'relation' => 'OR',
@@ -62,6 +66,19 @@ if ($featured_event) {
                         endif;
                         wp_reset_postdata();
                         ?>
+                        <div class="pagination-wrapper d-flex justify-content-center mt-4">
+                        <?php
+                        echo paginate_links([
+                            'total' => $upcoming_events->max_num_pages,
+                            'current' => $paged,
+                            'prev_text' => '&laquo;',
+                            'next_text' => '&raquo;',
+                            'mid_size' => 2,
+                            'type' => 'list', // Outputs a <ul>
+                        ]);
+                        ?>
+                    </div>
+
                     </div>
                 </div>
 
@@ -70,9 +87,14 @@ if ($featured_event) {
                     <div class="row gy-4">
                         <?php
                         // Query for Past Events
+                        $past_paged = get_query_var('past_paged') ? get_query_var('past_paged') : 1;
+                        $past_paged = isset($_GET['past_paged']) ? max(1, intval($_GET['past_paged'])) : 1;
+
                         $past_events = new WP_Query([
                             'post_type' => 'events',
                             'orderby' => 'meta_value',
+                            'posts_per_page' => 9,
+                            'paged' => $past_paged,
                             'order' => 'DESC',
                             'meta_key' => 'start_date',
                             'meta_query' => [
@@ -104,6 +126,20 @@ if ($featured_event) {
                         endif;
                         wp_reset_postdata();
                         ?>
+                        <div class="pagination-wrapper d-flex justify-content-center mt-4">
+                        <?php
+                        $big = 999999999; // need an unlikely integer
+                        echo paginate_links([
+                            'base' => get_post_type_archive_link('events') . '%_%',
+                            'format' => '?past_paged=%#%',
+                            'current' => $past_paged,
+                            'total' => $past_events->max_num_pages,
+                            'prev_text' => __('«'),
+                            'next_text' => __('»'),
+                            'type' => 'list', // Outputs a <ul>
+                        ]);
+                        ?>
+                    </div>
                     </div>
                 </div>
             </div>

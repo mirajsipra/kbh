@@ -62,8 +62,12 @@ document.addEventListener('DOMContentLoaded', function () {
     options: {
       cutout: '70%',
       plugins: {
-        legend: { display: false },
-        tooltip: { enabled: false }
+        legend: {
+          display: false
+        },
+        tooltip: {
+          enabled: false
+        }
       },
       onHover: (event, chartElements) => {
         const dataset = myChart.data.datasets[0];
@@ -80,10 +84,15 @@ document.addEventListener('DOMContentLoaded', function () {
           dataset.backgroundColor = chartData.map((_, i) => i === activeIndex ? chartColors[i] : defaultMutedColor);
           centerLabel.textContent = defaultLabel;
           document.querySelectorAll('.legend-item').forEach(el => el.classList.remove('active'));
-          document.querySelectorAll('.legend-item')[activeIndex]?.classList.add('active');
+          // document.querySelectorAll('.legend-item')[activeIndex] ? .classList.add('active');
+          const defaultLegendItem = document.querySelectorAll('.legend-item')[activeIndex];
+          if (defaultLegendItem) {
+            defaultLegendItem.classList.add('active');
+          }
           myChart.update();
         }
       }
+      
     }
   });
 
@@ -96,7 +105,11 @@ document.addEventListener('DOMContentLoaded', function () {
     dataset.backgroundColor = chartData.map((_, i) => i === activeIndex ? chartColors[i] : defaultMutedColor);
     centerLabel.textContent = defaultLabel;
     document.querySelectorAll('.legend-item').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.legend-item')[activeIndex]?.classList.add('active');
+    const defaultLegendItem = document.querySelectorAll('.legend-item')[activeIndex];
+    if(defaultLegendItem) {
+      defaultLegendItem.classList.add('active');
+    }
+    // document.querySelectorAll('.legend-item')[activeIndex] ? .classList.add('active');
     myChart.update();
   });
 });
@@ -109,24 +122,24 @@ document.addEventListener('DOMContentLoaded', function () {
   const closeBtn = document.querySelector('.video-popup-close');
 
   if (popupTrigger && popupOverlay && closeBtn) {
-      popupTrigger.addEventListener('click', function (e) {
-          e.preventDefault();
-          popupOverlay.style.display = 'flex';
-      });
+    popupTrigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      popupOverlay.style.display = 'flex';
+    });
 
-      closeBtn.addEventListener('click', function () {
-          popupOverlay.style.display = 'none';
-          const iframe = popupOverlay.querySelector('iframe');
-          iframe.src = iframe.src; // Reset video
-      });
+    closeBtn.addEventListener('click', function () {
+      popupOverlay.style.display = 'none';
+      const iframe = popupOverlay.querySelector('iframe');
+      iframe.src = iframe.src; // Reset video
+    });
 
-      popupOverlay.addEventListener('click', function (e) {
-          if (e.target === popupOverlay) {
-              popupOverlay.style.display = 'none';
-              const iframe = popupOverlay.querySelector('iframe');
-              iframe.src = iframe.src;
-          }
-      });
+    popupOverlay.addEventListener('click', function (e) {
+      if (e.target === popupOverlay) {
+        popupOverlay.style.display = 'none';
+        const iframe = popupOverlay.querySelector('iframe');
+        iframe.src = iframe.src;
+      }
+    });
   }
 });
 
@@ -170,14 +183,14 @@ document.addEventListener('DOMContentLoaded', function () {
       // Disable the anchor tag if it's the last person
       if (isLastPerson) {
         this.setAttribute('aria-disabled', 'true');
-        this.style.pointerEvents = 'none';  
-        this.classList.add('disabled');  
+        this.style.pointerEvents = 'none';
+        this.classList.add('disabled');
         this.setAttribute('tabindex', '-1');
       } else {
         this.removeAttribute('aria-disabled');
-        this.style.pointerEvents = '';  
-        this.classList.remove('disabled'); 
-        this.removeAttribute('tabindex');  
+        this.style.pointerEvents = '';
+        this.classList.remove('disabled');
+        this.removeAttribute('tabindex');
       }
     });
   });
@@ -185,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 document.addEventListener('DOMContentLoaded', function () {
   const nextButtons = document.querySelectorAll('.btn-next-course');
-   if (!nextButtons.length) return;
+  if (!nextButtons.length) return;
   nextButtons.forEach(button => {
     button.addEventListener('click', function (e) {
       e.preventDefault();
@@ -267,21 +280,159 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-
 document.addEventListener('DOMContentLoaded', function () {
   const accordionItems = document.querySelectorAll('.accordion-item');
 
   accordionItems.forEach((item) => {
+    const button = item.querySelector('.accordion-button');
     const collapseElement = item.querySelector('.accordion-collapse');
 
-    // Add 'active' when shown
-    collapseElement.addEventListener('shown.bs.collapse', function () {
+    button.addEventListener('click', () => {
+      // Remove 'active' from all items to keep only one active
+      accordionItems.forEach(i => i.classList.remove('active'));
+      // Add 'active' to the clicked one
       item.classList.add('active');
     });
 
-    // Remove 'active' when hidden
+    // Clean up when collapsing (optional if you want to remove active only when closed)
     collapseElement.addEventListener('hidden.bs.collapse', function () {
       item.classList.remove('active');
     });
   });
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const section = document.querySelector(".stats-main-wrapper");
+
+  if (!section) return;
+
+  const counters = section.querySelectorAll(".stats-block h2");
+  let hasAnimated = false;
+
+  function animateCount(el, target) {
+    let count = 0;
+    const duration = 2000;
+    const steps = 200;
+    const step = Math.ceil(target / steps);
+    const delay = duration / steps;
+
+    function update() {
+      count += step;
+      if (count > target) count = target;
+      el.childNodes[0].nodeValue = count;
+
+      if (count < target) {
+        setTimeout(update, delay);
+      }
+    }
+
+    update();
+  }
+
+  function onScroll() {
+    const rect = section.getBoundingClientRect();
+    const triggerPoint = window.innerHeight * 0.8;
+
+    if (!hasAnimated && rect.top < triggerPoint) {
+      hasAnimated = true;
+      counters.forEach(counter => {
+        const target = +counter.getAttribute("data-target");
+        animateCount(counter, target);
+      });
+      window.removeEventListener("scroll", onScroll);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll);
+});
+
+window.addEventListener('load', function () {
+  const toggleContent = document.getElementById('toggleContent');
+  const toggleBtn = document.getElementById('toggleBtn');
+
+  if (toggleContent && toggleBtn) {
+    toggleContent.style.height = '50px';
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleContent.classList.toggle('expanded');
+
+      if (isExpanded) {
+        toggleContent.style.height = toggleContent.scrollHeight + 'px';
+        toggleBtn.textContent = 'View Less Details';
+      } else {
+        // Collapse to 50px
+        toggleContent.style.height = '50px';
+        toggleBtn.textContent = 'View All Details';
+      }
+    });
+
+    toggleContent.addEventListener('transitionend', () => {
+      if (toggleContent.classList.contains('expanded')) {
+        toggleContent.style.height = toggleContent.scrollHeight + 'px';
+      }
+    });
+  }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const accordionButtons = document.querySelectorAll(".curriculum .accordion-button");
+
+  accordionButtons.forEach(function (btn) {
+    // Prevent default collapse behavior
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      // Get modal ID from data-bs-target
+      const modalId = btn.getAttribute("data-bs-target");
+      if (modalId) {
+        const modal = document.querySelector(modalId.replace('#course', '#modal'));
+        if (modal) {
+          const bootstrapModal = new bootstrap.Modal(modal);
+          bootstrapModal.show();
+        }
+      }
+    });
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const triggerTabList = document.querySelectorAll('#nav-tab button');
+  const parentSection = document.querySelector('section.upcoming-events'); // Adjust selector if needed
+
+  function updateParentClass(tabId) {
+    if (!parentSection) return;
+
+    parentSection.classList.remove('upcoming-event', 'past-event');
+
+    if (tabId === 'upcoming-tab') {
+      parentSection.classList.add('upcoming-event');
+    } else if (tabId === 'past-tab') {
+      parentSection.classList.add('past-event');
+    }
+  }
+
+  // Restore tab from localStorage
+  const savedTab = localStorage.getItem('activeEventsTab');
+  if (savedTab) {
+    const triggerEl = document.querySelector(`#${savedTab}`);
+    if (triggerEl) {
+      new bootstrap.Tab(triggerEl).show();
+      updateParentClass(savedTab);
+    }
+  } else {
+    updateParentClass('upcoming-tab'); // Default
+  }
+
+  // Save tab on click and update class
+  triggerTabList.forEach(function (triggerEl) {
+    triggerEl.addEventListener('click', function (e) {
+      const tabId = e.target.id;
+      localStorage.setItem('activeEventsTab', tabId);
+      updateParentClass(tabId);
+    });
+  });
+});
+

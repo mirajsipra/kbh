@@ -11,13 +11,37 @@
     padding: 45px 0 45px;
   }
 
+  .page-student-groups &,
+  .page-academic-centers & {
+    padding: 60px 0 55px;
+
+    @include media-breakpoint-down(lg) {
+      padding: 30px 0;
+    }
+  }
+
+  .page-donate & {
+    padding-top: 26px !important;
+  }
+
   .container {
     max-width: 1025px;
   }
 
-  .negative-margin {
-        margin-bottom: -107px;
+  .row {
+
+    .page-student-groups &,
+    .page-academic-centers &,
+    .page-join &,
+      {
+      align-items: center;
     }
+  }
+
+  .negative-margin {
+    margin-bottom: -107px;
+  }
+
   .member-image-over-content {
     background-color: $black;
     border-radius: 15px;
@@ -57,7 +81,6 @@
     }
 
     .image-wrapper {
-
       .image-ratio {
         padding-top: 78.5%;
 
@@ -136,6 +159,19 @@
       margin-top: 60px;
     }
 
+    .page-student-groups &,
+    .page-academic-centers & {
+      margin-top: 0;
+    }
+
+    .page-support & {
+      margin-top: 38px;
+    }
+
+    .page-join & {
+      margin-top: 26px;
+    }
+
     .image-wrapper {
       border-radius: 15px;
       overflow: hidden;
@@ -148,6 +184,7 @@
 
       img {
         width: 100%;
+        height: auto;
       }
     }
 
@@ -160,6 +197,13 @@
       @include media-breakpoint-down(lg) {
         padding: 40px 0px;
         max-width: 100%;
+      }
+
+      .page-student-groups &,
+      .page-academic-centers & {
+        @include media-breakpoint-down(lg) {
+          padding: 30px 0 0;
+        }
       }
 
       h6 {
@@ -210,17 +254,19 @@
           }
         }
       }
-       .tagline {
+
+      .tagline {
         span {
           font-family: Manrope;
           font-size: 13px;
           font-style: normal;
           font-weight: 800;
-          line-height: 23.8px; /* 183.077% */
+          line-height: 23.8px;
+          /* 183.077% */
           letter-spacing: 0.5px;
           text-transform: uppercase;
         }
-       }
+      }
     }
   }
 
@@ -228,10 +274,11 @@
     background-color: transparent !important;
 
     .negative-margin {
-        margin-bottom: -107px;
+      margin-bottom: -107px;
     }
+
     .member-image-over-content {
-     
+
       @include media-breakpoint-down(lg) {
         margin-bottom: 0;
       }
@@ -240,6 +287,15 @@
         &::before {
           left: 170px;
           z-index: 2;
+          max-width: 332px;
+
+          .page-engage & {
+            left: 20px;
+          }
+
+          .page-donate & {
+            left: 68px;
+          }
         }
 
         &::after {
@@ -256,6 +312,45 @@
           @include media-breakpoint-down(lg) {
             display: none;
           }
+
+          .page-engage & {
+            left: auto;
+            right: calc(100% - 20px);
+          }
+
+          .page-donate & {
+            left: auto;
+            right: calc(100% - 68px);
+          }
+        }
+
+        .image-wrapper {
+          position: relative;
+
+          &::before {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            height: 100%;
+            width: 100%;
+            max-width: 332px;
+            top: 0;
+            left: 170px;
+            background: linear-gradient(270deg, rgba(0, 0, 0, 0.00) 56.12%, rgba(0, 0, 0, 0.88) 98.84%);
+            pointer-events: none;
+
+            @include media-breakpoint-down(lg) {
+              display: none;
+            }
+
+            .page-engage & {
+              left: 20px;
+            }
+
+            .page-donate & {
+              left: 68px;
+            }
+          }
         }
       }
 
@@ -265,6 +360,14 @@
 
         .text-wrapper {
           max-width: 385px;
+
+          .page-engage & {
+            max-width: 290px;
+          }
+
+          .page-donate & {
+            max-width: 312px;
+          }
 
           p {
             font-size: 21px;

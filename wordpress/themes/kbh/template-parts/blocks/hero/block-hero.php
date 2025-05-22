@@ -75,7 +75,7 @@ $has_video = ($source_type == 'video') ? 'has-video' : '' ;
 
       <?php if ($show_button) : ?>
         <div class="cta-wrapper">
-          <a href="#" class="text-yellow"><?php echo __('Explore', 'kbh'); ?>
+          <a smooth href="#exploreKBH" class="text-yellow"><?php echo __('Explore', 'kbh'); ?>
             <span class="icon-wrap">
              <?php get_template_part('template-parts/svgs/svg-icon','arrow-down'); ?>
             </span>

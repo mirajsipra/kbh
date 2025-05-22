@@ -57,7 +57,7 @@
       background-color: $gray_standard;
       border-radius: 10px;
       overflow: hidden;
-      transition: .3s all ease;
+      @extend .transition;
 
       @include not-last {
         margin-bottom: 6px;
@@ -100,16 +100,7 @@
         }
       }
 
-      .accordion-collapse {
-        // transition: .2s all ease;
-
-        &.show {
-          .accordion-body {
-            // background-color: $zinc;
-            color: $white;
-          }
-        }
-      }
+      
 
       .accordion-body {
         padding: 1px 26px 26px;
@@ -127,10 +118,25 @@
 
       &.active {
         background-color: $dusty_blue;
+        @extend .transition;
 
         .accordion-button {
           // background-color: $zinc;
           color: $white;
+        }
+      }
+
+      .accordion-collapse {
+        // transition: .2s all ease;
+
+        &.show {
+          .accordion-body {
+            // background-color: $zinc;
+
+            p {
+              color: $white;
+            }
+          }
         }
       }
     }

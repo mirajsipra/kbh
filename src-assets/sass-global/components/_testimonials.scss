@@ -1,7 +1,8 @@
 .testimonials {
   padding-bottom: 115px;
 
-  @include media-breakpoint-down(md) {
+  @include media-breakpoint-down(lg) {
+    padding-top: 60px;
     padding-bottom: 60px;
   }
 
@@ -33,6 +34,10 @@
 
     .page-purpose & {
       margin-top: -472px;
+
+      @include media-breakpoint-down(lg) {
+        margin-top: 0;
+      }
     }
 
     &::before {
@@ -112,7 +117,7 @@
         &__inner {
           text-align: center;
 
-          .page-about-senator-hutchison & {
+          .page-senator-hutchison & {
             width: 100%;
             max-width: 845px;
             margin: 0 auto;
@@ -146,7 +151,8 @@
             letter-spacing: -0.5px;
             line-height: 1.4;
 
-            .page-energy-minor & {
+            .page-energy-minor &,
+            .page-senator-hutchison & {
               font-size: 30px;
               color: $dark_skin !important;
 

@@ -98,6 +98,8 @@
         border-radius: 10px;
         border: none;
         height: fit-content;
+        position: relative;
+        @extend .transition;
 
         @include media-breakpoint-down(xl) {
           width: 100%;
@@ -155,11 +157,30 @@
         }
 
         .btn--modal {
+          color: $zinc;
+          @extend .transition;
 
           &:hover,
           &:focus {
             background-color: transparent;
           }
+        }
+
+        .accordion-collapse {
+          display: block !important;
+          opacity: 0;
+          visibility: hidden;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: $orange;
+          z-index: 10;
+          padding: 1rem;
+          border-bottom-left-radius: 10px;
+          border-bottom-right-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          transition: opacity 0.2s ease;
         }
 
         .accordion-body {
@@ -184,6 +205,37 @@
 
         &.active {
           background-color: $orange;
+
+          .accordion-header {
+            .accordion-button {
+              color: $white !important;
+            }
+          }
+
+          .btn--modal {
+            color: $white;
+          }
+        }
+
+        &:hover {
+          background-color: $orange;
+          border-bottom-left-radius: 0;
+          border-bottom-right-radius: 0;
+
+          .accordion-header {
+            .accordion-button {
+              color: $white !important;
+            }
+
+            .btn {
+              color: $white;
+            }
+          }
+
+          .accordion-collapse {
+            opacity: 1;
+            visibility: visible;
+          }
         }
       }
 
@@ -263,6 +315,17 @@
 
               @include media-breakpoint-down(md) {
                 font-size: 18px;
+              }
+            }
+
+            ul {
+              @extend .list-default;
+
+              li {
+                font-size: 20px;
+                font-weight: 400;
+                line-height: 1.3;
+                color: $zinc;
               }
             }
           }

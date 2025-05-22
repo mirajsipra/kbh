@@ -1,4 +1,4 @@
-<section class="explore-kbh bg-dusty-blue">
+<section class="explore-kbh bg-dusty-blue" id="exploreKBH">
   <div class="container">
     <div class="row g-0">
       <div class="content-block">

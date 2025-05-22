@@ -5,11 +5,20 @@
   .page-senator-hutchison & {
     padding: 129px 0 40px;
   }
+
   .page-people & {
     padding-bottom: 348px;
   }
+
   .page-events-symposium & {
     background-color: $white;
+  }
+
+  .page-all &,
+  .page-join &,
+  .page-engage & {
+    padding-bottom: 34px;
+    padding-top: 14px !important;
   }
 
   @include media-breakpoint-down(lg) {
@@ -44,13 +53,14 @@
         font-size: 22px;
       }
     }
+
     .content {
       margin-top: 30px;
     }
+
     .button-wrapper {
       margin-top: 30px;
     }
   }
 
 }
-

@@ -1,8 +1,9 @@
 import Swiper, {
+  Autoplay,
   Pagination
 } from "swiper";
 
-Swiper.use([Pagination]);
+Swiper.use([Pagination, Autoplay]);
 
 document.addEventListener("DOMContentLoaded", function () {
   var swiper = new Swiper(".explore-kbh .swiper", {
@@ -10,6 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     loop: true,
     speed: 500,
     grabCursor: true,
+    slidesOffsetBefore: 0,
     pagination: {
       el: ".content-block .swiper-pagination",
       clickable: true,
@@ -25,11 +27,14 @@ document.addEventListener("DOMContentLoaded", function () {
     grabCursor: true,
     loop: true,
     speed: 900,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false, // Optional: keeps autoplay running even after user interaction
+    },
 
     pagination: {
       el: '.swiper-pagination',
       clickable: true,
-
     },
   });
 });
@@ -72,7 +77,10 @@ document.addEventListener("DOMContentLoaded", function () {
     grabCursor: true,
     loop: true,
     speed: 400,
-
+    autoplay: {
+      delay: 2000,
+      disableOnInteraction: false, // Optional: keeps autoplay running even after user interaction
+    },
     pagination: {
       el: '.swiper-pagination',
       clickable: true,
