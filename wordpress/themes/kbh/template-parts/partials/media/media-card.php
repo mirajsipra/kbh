@@ -39,7 +39,11 @@
                             $button_text = $button_labels[$first_term->slug] ?? 'READ MORE';
                         }
                         ?>
-                        <a href="<?php the_permalink(); ?>" class="text-uppercase"><?php echo esc_html($button_text); ?></a>
+                        <a href="<?php the_permalink(); ?>" class="text-uppercase"><?php echo esc_html($button_text); ?>
+                            <span class="icon-wrap adjust-icon ms-2">
+                                <?php get_template_part('/template-parts/svgs/svg-icon-arrow', 'right-small'); ?>
+                            </span>
+                        </a>
                     </div>
 
                 </div>

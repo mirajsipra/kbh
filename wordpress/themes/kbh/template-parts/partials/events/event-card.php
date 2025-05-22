@@ -6,8 +6,9 @@
   $end_date = get_field('end_date', $event_id);
   ?>
 <div class="col-lg-4">
-    <a href="<?php echo esc_url($permalink); ?>" class="events-card__inner">
+    <div class="events-card__inner">
         <?php if (has_post_thumbnail($event_id)): ?>
+            <a href="<?php echo esc_url($permalink); ?>">
             <div class="card__image pos-rel">
                 <div class="image-ratio image-ratio--square">
                     <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['class' => 'full']); ?>
@@ -20,6 +21,7 @@
                     ?>
                 </div>
             </div>
+            </a>
         <?php endif; ?>
 
         <div class="card-content">
@@ -38,9 +40,20 @@
                 <?php endif; ?>
 
                 <div class="event-content">
-                    <?php echo apply_filters('the_content', get_post_field('post_content', $event_id)); ?>
+                    <?php
+                    $full_bio     = apply_filters('the_content', get_post_field('post_content', $event_id));
+                    $bio_trimmed  = wp_trim_words(wp_strip_all_tags($full_bio), 25, '...');
+                     echo $bio_trimmed; 
+                     ?>
                 </div>
+                <div class="btn-wrapper mt-auto">
+                    <a href="<?php echo esc_url($permalink); ?>" class="text-uppercase">Learn More
+                      <span class="icon-wrap adjust-icon ms-2">
+                        <?php get_template_part('/template-parts/svgs/svg-icon-arrow', 'right-small'); ?>
+                      </span>
+                    </a>
+                  </div>
             </div>
         </div>
-    </a>
+                </div>
 </div>

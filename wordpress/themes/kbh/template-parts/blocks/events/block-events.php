@@ -168,7 +168,12 @@ if ($source_type === 'custom') {
                     ?>
 
                   <div class="event-content">
-                    <?php echo apply_filters('the_content', get_post_field('post_content', $event_id)); ?>
+                    <?php
+                    $full_bio     = apply_filters('the_content', get_post_field('post_content', $event_id));
+                    $bio_trimmed  = wp_trim_words(wp_strip_all_tags($full_bio), 25, '...');
+                     echo $bio_trimmed; 
+                     ?>
+                
                   </div>
                   <div class="btn-wrapper mt-auto">
                     <a href="<?php echo esc_url($permalink); ?>" class="text-uppercase">Learn More

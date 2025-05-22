@@ -19,11 +19,12 @@ $upload_video = get_field('upload_video');
 $content_color = get_field('content_color');
 $content_aligment = get_field('content_aligment');
 $navigation_possition = (get_field('show_navigation_on_top')) ? 'has-navigation' : '' ;
+$has_video = ($source_type == 'video') ? 'has-video' : '' ;
 
 ?>
 
 <section class="hero">
-  <div class="hero-media">
+  <div class="hero-media <?php echo esc_attr($has_video); ?>">
   <?php
     if ($source_type === 'video' && $video_type && ($video_type === 'upload' ? $upload_video : $video_url)) {
         $src = $video_type === 'upload' ? $upload_video : $video_url;
