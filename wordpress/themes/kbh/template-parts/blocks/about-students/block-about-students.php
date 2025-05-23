@@ -35,7 +35,7 @@ $images = get_field('images'); // ACF gallery field returning IDs
                 <?php if ($image_id) : ?>
                 <div class="swiper-slide">
                   <div class="image-ratio image-ratio--square">
-                    <?php echo wp_get_attachment_image($image_id, 'medium_large'); ?>
+                   <?php echo wp_get_attachment_image($image_id, 'medium_large', false, ['alt' => esc_attr($heading)]); ?>
                   </div>
                 </div>
               <?php endif; ?>

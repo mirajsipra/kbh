@@ -34,28 +34,25 @@
             <ul class="list-reset">
                 <?php if ($start_date):
                     $date = get_formatted_event_date($start_date, $end_date);
-                    ?>
-                <li><p class="font-bold"><?php echo esc_html($date); ?></p></li>
+                ?>
+                  <li><p class="font-bold"><?php echo esc_html($date); ?></p></li>
                 <?php endif; ?>
                 <?php if ($location): ?>
-                <li>
-                    <p class="font-medium"><?php echo $location; ?></p>
-                </li>
+                 <li><p class="font-medium"><?php echo $location; ?></p></l>
                  <?php endif; ?>
             </ul>
         </div>
-            <div id="toggleContent" class="toggle-content text-dark copy-lg mt-4">
-             <?php
-             $full_bio     = apply_filters('the_content', get_post_field('post_content'));
-             $bio_trimmed  = wp_trim_words(wp_strip_all_tags($full_bio), 20, '...');
-             echo '<div class="full-bio">' . $full_bio . '</div>'; 
-             ?>
-
-            </div>
+        <div id="toggleContent" class="toggle-content text-dark copy-lg mt-4">
+            <?php
+              $full_bio     = apply_filters('the_content', get_post_field('post_content'));
+              $bio_trimmed  = wp_trim_words(wp_strip_all_tags($full_bio), 20, '...');
+              echo '<div class="full-bio">' . $full_bio . '</div>'; 
+            ?>
+        </div>
         </div>
 
         <div class="btn-wrapper text-center">
-            <a href="javascript:void(0)" id="toggleBtn" class="btn btn-outline-primary text-uppercase">view all details</a>
+            <a href="javascript:void(0)" id="toggleBtn" class="btn btn-outline-primary text-uppercase"><?php echo __('view all details', 'kbh'); ?></a>
         </div>
     </div>
 </section>

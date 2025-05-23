@@ -9,12 +9,12 @@ if (is_array($popup_data)) {
           <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content bg-cream">
               <div class="modal-header">
-                <a href="#" class="btn btn-outline-slate-blue text-uppercase" data-bs-dismiss="modal">BACK TO ALL PEOPLE</a>
+                <a href="<?php echo esc_url(get_site_url() . '/about/people/'); ?>" class="btn btn-outline-slate-blue text-uppercase" data-bs-dismiss="modal"><?php _e('BACK TO ALL PEOPLE', 'kbh'); ?></a>
                 <a href="#" 
                 class="btn btn-next <?php echo $is_last_post ? 'disabled' : ''; ?>" 
                 data-person-id="<?php echo esc_attr($person_id); ?>" 
                 data-block-id="<?php echo esc_attr($unique_id); ?>">
-                NEXT
+                <?php _e('NEXT', 'kbh'); ?>
                 <div class="icon-wrapper adjust-icon">
                     <?php get_template_part('template-parts/svgs/svg-icon-arrow', 'right'); ?>
                 </div>

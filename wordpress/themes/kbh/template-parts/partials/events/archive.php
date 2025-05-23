@@ -37,7 +37,7 @@ if ($featured_event) {
                             'posts_per_page' => 9,
                             'paged' => $paged,
 
-                            'order' => 'DESC', // Change to 'ASC' for upcoming events to appear first
+                            'order' => 'DESC', 
                             'meta_query' => [
                                 'relation' => 'OR',
                                 [
@@ -65,17 +65,18 @@ if ($featured_event) {
                             echo '<p>No upcoming events found.</p>';
                         endif;
                         wp_reset_postdata();
-                        ?>
-                        <div class="pagination-wrapper d-flex justify-content-center mt-4">
-                        <?php
-                        echo paginate_links([
-                            'total' => $upcoming_events->max_num_pages,
-                            'current' => $paged,
-                            'prev_text' => '&laquo;',
-                            'next_text' => '&raquo;',
-                            'mid_size' => 2,
-                            'type' => 'list', // Outputs a <ul>
-                        ]);
+                        echo '<div class="pagination-wrapper d-flex justify-content-center mt-4">';
+
+                        if ($upcoming_events->found_posts > 9) {
+                            echo paginate_links([
+                                'total' => $upcoming_events->max_num_pages,
+                                'current' => $paged,
+                                'prev_text' => '&laquo;',
+                                'next_text' => '&raquo;',
+                                'mid_size' => 2,
+                                'type' => 'list', // Outputs a <ul>
+                            ]);
+                        }
                         ?>
                     </div>
 
@@ -125,19 +126,21 @@ if ($featured_event) {
                             echo '<p>No past events found.</p>';
                         endif;
                         wp_reset_postdata();
-                        ?>
-                        <div class="pagination-wrapper d-flex justify-content-center mt-4">
-                        <?php
-                        $big = 999999999; // need an unlikely integer
-                        echo paginate_links([
-                            'base' => get_post_type_archive_link('events') . '%_%',
-                            'format' => '?past_paged=%#%',
-                            'current' => $past_paged,
-                            'total' => $past_events->max_num_pages,
-                            'prev_text' => __('«'),
-                            'next_text' => __('»'),
-                            'type' => 'list', // Outputs a <ul>
-                        ]);
+
+                        // Pagination
+                        if ($past_events->found_posts > 9) {
+                        echo '<div class="pagination-wrapper d-flex justify-content-center mt-4">';
+                        $big = 999999999; 
+                            echo paginate_links([
+                                'base' => get_post_type_archive_link('events') . '%_%',
+                                'format' => '?past_paged=%#%',
+                                'current' => $past_paged,
+                                'total' => $past_events->max_num_pages,
+                                'prev_text' => __('«'),
+                                'next_text' => __('»'),
+                                'type' => 'list', 
+                            ]);
+                        }
                         ?>
                     </div>
                     </div>

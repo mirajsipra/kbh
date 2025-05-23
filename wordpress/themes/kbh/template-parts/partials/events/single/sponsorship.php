@@ -28,7 +28,7 @@ $register_url = get_field('register_url');
           <?php endif; ?>
 
           <?php if ($description_p): ?>
-            <p class="text-dark"><?php echo esc_html($description_p); ?></p>
+            <p class="text-dark"><?php echo $description_p; ?></p>
           <?php endif; ?>
         </div>
 

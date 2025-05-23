@@ -3,13 +3,13 @@
         <div class="media-card__inner">
             <div class="card__image pos-rel">
                 <a href="<?php the_permalink(); ?>">
-                    <div class="image-ratio image-ratio--square">
-                        <?php if (has_post_thumbnail()): ?>
-                            <?php the_post_thumbnail('full'); ?>
-                        <?php else: ?>
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/placeholder.png" alt="">
-                        <?php endif; ?>
-                    </div>
+                  <div class="image-ratio image-ratio--square">
+                    <?php if (has_post_thumbnail()): ?>
+                        <?php the_post_thumbnail('full', ['alt' => get_the_title()]); ?>
+                    <?php else: ?>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/placeholder.png" alt="Placeholder image">
+                    <?php endif; ?>
+                </div>
                 </a>
                 <?php
                 $terms = get_the_terms(get_the_ID(), 'media_types');

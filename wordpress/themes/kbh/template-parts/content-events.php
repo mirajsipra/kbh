@@ -24,7 +24,6 @@ $hide_partner_with_us = get_field('hide_partner_with_us');
         get_template_part('template-parts/partials/events/single/our-sponsor');
     }
     if (!$hide_awards) {
-
         get_template_part('template-parts/partials/events/single/awards');
     }
     if (!$hide_partner_with_us) {

@@ -24,16 +24,18 @@ $has_video = ($source_type == 'video') ? 'has-video' : '' ;
 ?>
 
 <section class="hero">
-  <div class="hero-media <?php echo esc_attr($has_video); ?>">
+<div class="hero-media <?php echo esc_attr($has_video); ?>">
   <?php
     if ($source_type === 'video' && $video_type && ($video_type === 'upload' ? $upload_video : $video_url)) {
         $src = $video_type === 'upload' ? $upload_video : $video_url;
         echo '<video playsinline webkit-playsinline loop muted autoplay src="' . esc_url($src) . '"></video>';
     } elseif ($source_type === 'image' && $image) {
-        echo wp_get_attachment_image($image, 'full', false, ['alt' => $heading]);
+        $alt_text = $heading ? $heading : get_the_title();
+        echo wp_get_attachment_image($image, 'full', false, ['alt' => esc_attr($alt_text)]);
     }
   ?>
   </div>
+
   <div class="hero-caption <?php echo $navigation_possition; ?>">
     <div class="container">
       <div class="content-block <?php echo $content_color . ' ' . $content_aligment; ?>">

@@ -1,26 +1,26 @@
 <?php
-  $event_id = get_the_ID();
-  $permalink = get_permalink($event_id);
-  $title = get_the_title($event_id);
-  $start_date = get_field('start_date', $event_id);
-  $end_date = get_field('end_date', $event_id);
-  ?>
+$event_id = get_the_ID();
+$permalink = get_permalink($event_id);
+$title = get_the_title($event_id);
+$start_date = get_field('start_date', $event_id);
+$end_date = get_field('end_date', $event_id);
+?>
 <div class="col-lg-4">
     <div class="events-card__inner">
         <?php if (has_post_thumbnail($event_id)): ?>
             <a href="<?php echo esc_url($permalink); ?>">
-            <div class="card__image pos-rel">
-                <div class="image-ratio image-ratio--square">
-                    <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['class' => 'full']); ?>
-                    <?php
-                    $terms = get_the_terms($event_id, 'event_types');
-                    if (!empty($terms) && !is_wp_error($terms)) {
-                        $term_names = wp_list_pluck($terms, 'name'); // Extract names only
-                        echo '<div class="card-label"><p>' . esc_html(implode(', ', $term_names)) . '</p></div>';
-                    }
-                    ?>
+                <div class="card__image pos-rel">
+                    <div class="image-ratio image-ratio--square">
+                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($event_id), 'full', false, ['class' => 'full', 'alt' => $title]); ?>
+                        <?php
+                        $terms = get_the_terms($event_id, 'event_types');
+                        if (!empty($terms) && !is_wp_error($terms)) {
+                            $term_names = wp_list_pluck($terms, 'name'); // Extract names only
+                            echo '<div class="card-label"><p>' . esc_html(implode(', ', $term_names)) . '</p></div>';
+                        }
+                        ?>
+                    </div>
                 </div>
-            </div>
             </a>
         <?php endif; ?>
 
@@ -41,19 +41,20 @@
 
                 <div class="event-content">
                     <?php
-                    $full_bio     = apply_filters('the_content', get_post_field('post_content', $event_id));
-                    $bio_trimmed  = wp_trim_words(wp_strip_all_tags($full_bio), 25, '...');
-                     echo $bio_trimmed; 
-                     ?>
+                    $full_bio = apply_filters('the_content', get_post_field('post_content', $event_id));
+                    $bio_trimmed = wp_trim_words(wp_strip_all_tags($full_bio), 25, '...');
+                    echo $bio_trimmed;
+                    ?>
                 </div>
                 <div class="btn-wrapper mt-auto">
-                    <a href="<?php echo esc_url($permalink); ?>" class="text-uppercase">Learn More
-                      <span class="icon-wrap adjust-icon ms-2">
-                        <?php get_template_part('/template-parts/svgs/svg-icon-arrow', 'right-small'); ?>
-                      </span>
+                    <a href="<?php echo esc_url($permalink); ?>"
+                        class="text-uppercase"><?php echo __('Learn More', 'kbh'); ?>
+                        <span class="icon-wrap adjust-icon ms-2">
+                            <?php get_template_part('/template-parts/svgs/svg-icon-arrow', 'right-small'); ?>
+                        </span>
                     </a>
-                  </div>
+                </div>
             </div>
         </div>
-                </div>
+    </div>
 </div>

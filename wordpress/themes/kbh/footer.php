@@ -34,7 +34,7 @@ if (is_post_type_archive() || is_singular() || $hide_footer_gradient) {
     <div class="row align-items-center">
       <div class="col-lg-6">
         <div class="footer-logo">
-          <a href="index.html" class="d-block">
+          <a href="<?php echo get_site_url(); ?>" class="d-block">
             <?php get_template_part('template-parts/svgs/svg-icon', 'footer-logo'); ?>
           </a>
         </div>
