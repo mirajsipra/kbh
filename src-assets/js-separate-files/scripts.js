@@ -436,3 +436,41 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+  const shareBtn = document.getElementById('shareMediaBtn');
+  const shareOptions = document.getElementById('shareOptions');
+  
+
+  if (shareBtn && shareOptions) {
+    const eventUrl = window.location.href; 
+    const eventTitle = document.title; 
+
+    shareBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      shareOptions.style.display = shareOptions.style.display === 'none' ? 'block' : 'none';
+    });
+  }
+
+  const shareFacebook = document.getElementById('shareFacebook');
+  const shareLinkedIn = document.getElementById('shareLinkedIn');
+  const shareWhatsApp = document.getElementById('shareWhatsApp');
+  const shareEmail = document.getElementById('shareEmail');
+  const shareInstagram = document.getElementById('shareInstagram');
+
+  if (shareFacebook) {
+    shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+  }
+
+  if (shareLinkedIn) {
+    shareLinkedIn.href = `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(document.title)}`;
+  }
+
+  if (shareWhatsApp) {
+    shareWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(document.title + ' ' + window.location.href)}`;
+  }
+
+  if (shareEmail) {
+    shareEmail.href = `mailto:?subject=${encodeURIComponent(document.title)}&body=${encodeURIComponent('Check out this event: ' + window.location.href)}`;
+  }
+
+});

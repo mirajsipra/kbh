@@ -163,16 +163,16 @@
 
         @include media-breakpoint-down(xxl) {
           padding: 20px;
-          padding-right: 100px;
+          // padding-right: 100px;
         }
 
-        @include media-breakpoint-down(md) {
-          flex-direction: column;
-          align-items: flex-start;
-        }
+        // @include media-breakpoint-down(md) {
+        //   flex-direction: column;
+        //   align-items: flex-start;
+        // }
 
         @media screen and (max-width: 400px) {
-          padding-right: 50px;
+          // padding-right: 50px;
         }
 
         .btn-next,
@@ -344,6 +344,7 @@
   top: -30px;
   right: -30px;
   margin: 0;
+  background-color: $white;
 
   &:focus {
     outline: none;
@@ -351,10 +352,10 @@
   }
 
   @include media-breakpoint-down(xxl) {
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
+    right: -0;
+    top: -35px;
     margin: 0 !important;
+    opacity: 1;
   }
 }
 

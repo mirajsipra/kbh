@@ -37,7 +37,7 @@ $terms = get_the_terms($featured_media, 'media_types');
             <div class="col-md-6">
                 <div class="image-block">
                     <div class="image-wrapper">
-                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($featured_media), 'full', false, ['class' => 'full']); ?>
+                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($featured_media), 'full', false, ['class' => 'full', 'alt' => get_the_title($featured_media)]); ?>
                     </div>
                 </div>
             </div>

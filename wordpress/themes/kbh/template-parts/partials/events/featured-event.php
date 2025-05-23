@@ -12,7 +12,7 @@ $terms          = get_the_terms($featured_event, 'event_types');
             <?php if (has_post_thumbnail($featured_event)) : ?>
                 <div class="image-block">
                     <div class="image-ratio image-ratio--16-9">
-                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($featured_event), 'full', false, ['class' => 'full']); ?>
+                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($featured_event), 'full', false, ['class' => 'full', 'alt' => get_the_title($featured_event)]); ?>
                     </div>
                 </div>
             <?php endif; ?>

@@ -44,18 +44,29 @@ document.addEventListener("DOMContentLoaded", function () {
   let swiperInstance;
 
   function initSwiper() {
+    const swiperContainer = document.querySelector(".get-connected .swiper");
+
+    if (!swiperContainer) {
+      // If no swiper container found, destroy instance if exists and exit
+      if (swiperInstance) {
+        swiperInstance.destroy(true, true);
+        swiperInstance = null;
+      }
+      return;
+    }
+
     if (window.innerWidth < 992 && !swiperInstance) {
-      swiperInstance = new Swiper(".get-connected .swiper", {
+      swiperInstance = new Swiper(swiperContainer, {
         slidesPerView: 1.3,
         spaceBetween: 21,
         loop: true,
         pagination: {
-          el: ".swiper-pagination",
+          el: ".get-connected .swiper-pagination",
           clickable: true,
         },
         navigation: {
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
+          nextEl: ".get-connected .swiper-button-next",
+          prevEl: ".get-connected .swiper-button-prev",
         },
       });
     } else if (window.innerWidth >= 992 && swiperInstance) {
@@ -66,8 +77,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   initSwiper();
 
-  window.addEventListener("resize", initSwiper);
+  window.addEventListener("resize", () => {
+    clearTimeout(window.swiperResizeTimeout);
+    window.swiperResizeTimeout = setTimeout(initSwiper, 200);
+  });
 });
+
 
 document.addEventListener("DOMContentLoaded", function () {
   const studentsSwiper = new Swiper(".about-students .swiper", {
@@ -79,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
     speed: 400,
     autoplay: {
       delay: 2000,
-      disableOnInteraction: false, // Optional: keeps autoplay running even after user interaction
+      disableOnInteraction: false, 
     },
     pagination: {
       el: '.swiper-pagination',
@@ -105,91 +120,3 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   });
 });
-
-// document.addEventListener("DOMContentLoaded", function () {
-//   const testimonialsSwiper = new Swiper(".get-connected .swiper", {
-//     // modules: [Navigation, Pagination],
-//     slidesPerView: "auto",
-//     centeredSlides: true,
-//     spaceBetween: 21,
-//     grabCursor: true,
-//     loop: true,
-//     speed: 900,
-
-//     pagination: {
-//       el: '.swiper-pagination',
-//       clickable: true,
-
-//     },
-//   });
-// });
-
-// document.addEventListener("DOMContentLoaded", function () {
-//   const galleryFullSwiper = new Swiper(".content-with-gallery__swiper .swiper", {
-//     modules: [Navigation, Autoplay, EffectFade], // Include EffectFade module
-//     slidesPerView: 1,
-//     spaceBetween: 0,
-//     loop: true,
-//     effect: "fade",
-//     fadeEffect: {
-//       crossFade: true
-//     },
-//     autoplay: {
-//       delay: 3000,
-//       disableOnInteraction: false,
-//     },
-//     allowTouchMove: false,
-//     simulateTouch: false,
-//     touchStartPreventDefault: false,
-//     mousewheel: {
-//       invert: false,
-//       forceToAxis: true,
-//     },
-//     breakpoints: {
-//       992: {
-//         slidesPerView: 1,
-//         spaceBetween: 0,
-//       },
-//     },
-//     navigation: {
-//       nextEl: ".swiper-button-next",
-//       prevEl: ".swiper-button-prev",
-//     },
-//   });
-// });
-
-
-// document.addEventListener("DOMContentLoaded", function () {
-//   const testimonialsSwiperCarousel = new Swiper(".testimonials-carousel", {
-//     modules: [Navigation],
-//     slidesPerView: "auto",
-//     centeredSlides: true,
-//     loop: true,
-//     speed: 600,
-//     navigation: {
-//       nextEl: ".swiper-button-next",
-//       prevEl: ".swiper-button-prev",
-//     },
-//   });
-// });
-
-// // var gallerySwiper = new Swiper(".residence-gallery__swiper", {
-// //   modules: [Thumbs],
-// //   slidesPerView: 1,
-// //   spaceBetween: 0,
-// //   thumbs: {
-// //     swiper: gallerySwiperThumbs,
-// //   },
-// // });
-
-// // var infusingGallerySwiper = new Swiper(".infusing-life__swiper", {
-// //   modules: [Navigation],
-// //   slidesPerView: auto,
-// //   spaceBetween: 17,
-// //   grabCursor: true,
-// //   navigation: {
-// //     nextEl: ".swiper-btn__next",
-// //     prevEl: ".swiper-btn__previous",
-// //   },
-// // });
-// // 

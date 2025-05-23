@@ -81,9 +81,13 @@ if ($honoree_query->have_posts()) {
           <div class="col-lg-8">
             <div class="text-block">
               <h6 class="text-dark mb-3"><?php echo esc_html($name); ?>
+              <?php if($designation) : ?>
                 <span class="designation d-block font-normal"><?php echo esc_html($designation); ?></span>
+              <?php endif; ?>
               </h6>
+              <?php if($bio_trimmed) : ?>
               <p><?php echo $bio_trimmed; ?></p>
+              <?php endif; ?>
             </div>
           </div>
         </div>
