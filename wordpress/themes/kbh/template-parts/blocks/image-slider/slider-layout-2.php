@@ -1,4 +1,4 @@
-<section class="explore-kbh explore-kbh__alt">
+<section class="explore-kbh explore-kbh__alt <?php the_field('section_padding'); ?>">
   <div class="container P-0">
     <div class="row">
       <div class="content-block">

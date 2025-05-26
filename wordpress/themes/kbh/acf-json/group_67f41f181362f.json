@@ -108,6 +108,27 @@
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_67f41f18ffc3e"
+                },
+                {
+                    "key": "field_683467bf4938c",
+                    "label": "Name",
+                    "name": "name",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_67f41f18ffc3e"
                 }
             ]
         },
@@ -127,6 +148,26 @@
             },
             "placement": "top",
             "endpoint": 0
+        },
+        {
+            "key": "field_68348a82f733b",
+            "label": "Section Class",
+            "name": "section_class",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_67f546837f3ec",
@@ -242,5 +283,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1746641051
+    "modified": 1748274537
 }

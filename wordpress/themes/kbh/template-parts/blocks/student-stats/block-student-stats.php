@@ -40,7 +40,7 @@ if (have_rows('chart_data')) {
     </div>
 
     <?php if($chart_title) : ?>
-      <div class="chart-title"><?php echo esc_html($chart_title); ?></div>
+      <div class="chart-title text-dusty-blue"><?php echo esc_html($chart_title); ?></div>
     <?php endif; ?> 
 
     <div class="chart-container">

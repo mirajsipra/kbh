@@ -1,4 +1,4 @@
-<section class="explore-kbh bg-dusty-blue" id="exploreKBH">
+<section class="explore-kbh bg-dusty-blue <?php the_field('section_padding'); ?>" id="exploreKBH">
   <div class="container">
     <div class="row g-0">
       <div class="content-block">
