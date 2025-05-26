@@ -47,11 +47,13 @@ $paged = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
         <?php if ($current_tab === 'featured'): ?>
           <div class="tab-pane fade show active" id="featured-tab-pane" role="tabpanel">
             <div class="media__cards-block">
-              <div class="row gy-4">
-                <?php
+              <?php
                 if ($featured_media) {
                   get_template_part('/template-parts/partials/media/featured-media', null, ['featured_media' => $featured_media]);
                 }
+                ?>
+              <div class="row gy-4">
+                <?php
 
                 $args = [
                   'post_type' => 'media',

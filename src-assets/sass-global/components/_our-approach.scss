@@ -48,7 +48,9 @@
   .container {
 
     .page-all &,
-    .page-engage & {
+    .page-engage &,
+    .page-energy-industry-nights &,
+    .page-energy-finance-case-competition & {
       max-width: 1025px;
     }
   }

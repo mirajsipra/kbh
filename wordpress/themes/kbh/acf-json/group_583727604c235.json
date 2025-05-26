@@ -327,7 +327,8 @@
                         "youtube": "Youtube",
                         "flickr": "Flickr",
                         "x": "X",
-                        "linkedin": "Linkedin"
+                        "linkedin": "Linkedin",
+                        "spotify": "Spotify"
                     },
                     "default_value": "instagram",
                     "return_format": "value",
@@ -1532,5 +1533,5 @@
     "active": true,
     "description": "<strong>Global settings for the website. Very useful for the data that should be available on all or multiple pages. For example: social media profiles, phone number etc.<\/strong><br>Do not remove this group.",
     "show_in_rest": 0,
-    "modified": 1747335394
+    "modified": 1748286680
 }

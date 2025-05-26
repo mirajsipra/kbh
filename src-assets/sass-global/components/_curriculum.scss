@@ -204,13 +204,13 @@
         }
 
         &.active {
-          background-color: $orange;
+          // background-color: $orange;
 
-          .accordion-header {
-            .accordion-button {
-              color: $white !important;
-            }
-          }
+          // .accordion-header {
+          //   .accordion-button {
+          //     color: $white !important;
+          //   }
+          // }
 
           .btn--modal {
             color: $white;
@@ -219,8 +219,8 @@
 
         &:hover {
           background-color: $orange;
-          border-bottom-left-radius: 0;
-          border-bottom-right-radius: 0;
+          // border-bottom-left-radius: 0;
+          // border-bottom-right-radius: 0;
 
           .accordion-header {
             .accordion-button {
