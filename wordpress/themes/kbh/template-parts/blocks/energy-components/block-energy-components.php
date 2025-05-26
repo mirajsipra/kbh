@@ -41,42 +41,30 @@ $modalIndex = 0;
             $type = $course['course_type'];
             $title = $course['title'];
             $desc = $course['description'];
-            $image_id = $course['image'];
-            $image = wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($title)]);
-            $parent_id = ($type === 'summer') ? '#requiredCourses' : '#remainingCourses';
             $total_courses = count($courses_selection);
-            
 
             ob_start(); // Start buffering output
             ?>
+            <?php if($title) : ?>
             <div class="accordion-item">
               <div class="accordion-header d-flex align-items-center justify-content-between">
-                <button class="accordion-button bg-transparent text-dark collapsed" type="button"
-                  data-bs-toggle="collapse" data-bs-target="#course<?php echo $index; ?>" aria-expanded="false"
-                  aria-controls="course<?php echo $index; ?>" data-bs-parent="<?php echo $parent_id; ?>">
+                <button class="accordion-button bg-transparent text-dark" type="button"
+                data-bs-target="#course<?php echo $index; ?>">
                   <?php echo esc_html($title); ?>
                 </button>
                 <a class="btn btn-reset btn--modal" data-bs-toggle="modal" data-bs-target="#modal<?php echo $modalIndex; ?>">
                  <?php get_template_part('template-parts/svgs/svg-icon', 'plus'); ?>
                 </a>
               </div>
-              <div id="course<?php echo $index; ?>" data-bs-parent="<?php echo $parent_id; ?>" class="accordion-collapse collapse">
-                <?php if ($image) : ?>
-                <div class="accordion-body">
-                  <div class="image-ratio image-ratio--square">
-                    <?php echo $image; ?>
-                  </div>
-                </div>
-                <?php endif; ?>
-              </div>
             </div>
+            <?php endif; ?>
 
             <!-- Modal -->
          <div class="modal fade course-modal" id="modal<?php echo $modalIndex; ?>" data-index="<?php echo $modalIndex; ?>" tabindex="-1" aria-hidden="true" role="dialog">
               <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content bg-cream">
                   <div class="modal-header">
-                    <a href="#" class="btn btn-outline-slate-blue text-uppercase" data-bs-dismiss="modal">BACK TO ALL Curriculum</a>
+                    <a href="#" class="btn btn-outline-slate-blue text-uppercase" data-bs-dismiss="modal"><?php _e('BACK TO ALL Curriculum', 'kbh'); ?></a>
                     <?php
                         $is_last = ($modalIndex === $total_courses);
                         $next_btn_class = 'btn btn-next-course';
@@ -87,7 +75,7 @@ $modalIndex = 0;
                     <a href="#" 
                         class="<?php echo esc_attr($next_btn_class); ?>" 
                         data-current="<?php echo $modalIndex; ?>">
-                        NEXT
+                        <?php _e('NEXT', 'kbh'); ?>
                         <div class="icon-wrapper adjust-icon">
                           <?php get_template_part('template-parts/svgs/svg-icon-arrow', 'right'); ?>
                         </div>

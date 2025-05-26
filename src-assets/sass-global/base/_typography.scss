@@ -206,6 +206,7 @@ p {
   border-radius: 100px;
   @extend .font-extra-bold;
   @extend .transition;
+  @extend .text-uppercase;
 
   @include media-breakpoint-down(md) {}
 

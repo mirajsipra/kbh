@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
           myChart.update();
         }
       }
-      
+
     }
   });
 
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     centerLabel.textContent = defaultLabel;
     document.querySelectorAll('.legend-item').forEach(el => el.classList.remove('active'));
     const defaultLegendItem = document.querySelectorAll('.legend-item')[activeIndex];
-    if(defaultLegendItem) {
+    if (defaultLegendItem) {
       defaultLegendItem.classList.add('active');
     }
     // document.querySelectorAll('.legend-item')[activeIndex] ? .classList.add('active');
@@ -439,11 +439,11 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   const shareBtn = document.getElementById('shareMediaBtn');
   const shareOptions = document.getElementById('shareOptions');
-  
+
 
   if (shareBtn && shareOptions) {
-    const eventUrl = window.location.href; 
-    const eventTitle = document.title; 
+    const eventUrl = window.location.href;
+    const eventTitle = document.title;
 
     shareBtn.addEventListener('click', function (e) {
       e.preventDefault();
@@ -473,4 +473,24 @@ document.addEventListener('DOMContentLoaded', function () {
     shareEmail.href = `mailto:?subject=${encodeURIComponent(document.title)}&body=${encodeURIComponent('Check out this event: ' + window.location.href)}`;
   }
 
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const targets = document.querySelectorAll(".about-content__inner, .our-newsletter__inner");
+
+  if (targets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute("data-visible", "true");
+            observer.unobserve(entry.target); // Only trigger once per element
+          }
+        });
+      }, {
+        threshold: 0.3
+      }
+    );
+    targets.forEach((target) => observer.observe(target));
+  }
 });

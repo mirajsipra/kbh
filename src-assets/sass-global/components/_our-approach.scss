@@ -46,6 +46,7 @@
   }
 
   .container {
+
     .page-all &,
     .page-engage & {
       max-width: 1025px;
@@ -123,6 +124,10 @@
         font-weight: 400;
         line-height: 1.44;
         letter-spacing: -0.5px;
+
+        .page-energy-minor & {
+          color: #122A3C;
+        }
       }
     }
   }

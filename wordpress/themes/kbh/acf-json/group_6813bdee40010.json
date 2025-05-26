@@ -146,32 +146,6 @@
                     "parent_repeater": "field_6813be5e7a311"
                 },
                 {
-                    "key": "field_6813be8e7a312",
-                    "label": "Image",
-                    "name": "image",
-                    "aria-label": "",
-                    "type": "image",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "id",
-                    "library": "all",
-                    "min_width": "",
-                    "min_height": "",
-                    "min_size": "",
-                    "max_width": "",
-                    "max_height": "",
-                    "max_size": "",
-                    "mime_types": "",
-                    "preview_size": "medium",
-                    "parent_repeater": "field_6813be5e7a311"
-                },
-                {
                     "key": "field_6813bea17a313",
                     "label": "Title",
                     "name": "title",
@@ -234,5 +208,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1747755453
+    "modified": 1748285515
 }

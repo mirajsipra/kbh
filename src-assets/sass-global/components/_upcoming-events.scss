@@ -96,6 +96,10 @@
       // .btn {
       //   padding: 10px 24px;
       // }
+
+      .btn {
+        @extend .text-uppercase;
+      }
     }
   }
 
@@ -204,6 +208,7 @@
               color: $light_gray;
               display: flex;
               align-items: center;
+              @extend .text-uppercase;
 
               .icon-wrap {
                 opacity: 0;
