@@ -1,7 +1,13 @@
 .join-the-council {
+
+  .container {
+    max-width: 1025px;
+  }
+
   &__inner {
     border-radius: 15px;
     padding: 56px 50px 52px;
+
     @include media-breakpoint-down(md) {
       padding: 50px 20px;
     }
@@ -19,6 +25,7 @@
 
     h3 {
       letter-spacing: -1px;
+
       @include media-breakpoint-down(md) {
         letter-spacing: 0;
       }
@@ -33,8 +40,8 @@
 
     .page-energy-industry-nights & {
       p {
-      max-width: 689px;
-    }
+        max-width: 689px;
+      }
 
     }
 
@@ -57,9 +64,11 @@
 
 .spacer {
   margin-bottom: 222px;
+
   @include media-breakpoint-down(lg) {
     margin-bottom: 100px;
   }
+
   @include media-breakpoint-down(md) {
     margin-bottom: 70px;
   }

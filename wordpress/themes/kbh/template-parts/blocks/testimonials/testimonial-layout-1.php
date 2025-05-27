@@ -3,8 +3,9 @@ $testimonials = get_field('testimonials');
 $overlap_section   = get_field('overlap_section') ? 'negative-top-margin' : '';
 $container = (get_field('small_container') ? 'container' : 'container-fluid');
 $has_multiple = is_array($testimonials) && count($testimonials) > 1;
+$section_class = get_field('section_class');
 ?>
-<section class="testimonials <?php the_field('background_color') ?> <?php echo $overlap_section; ?>">
+<section class="testimonials <?php the_field('background_color') ?> <?php echo $overlap_section; ?> <?php echo $section_class; ?>">
   <div class="<?php echo $container; ?>">
     <div class="testimonials__swiper-block bg-success">
       <div class="swiper">
@@ -15,6 +16,7 @@ $has_multiple = is_array($testimonials) && count($testimonials) > 1;
               $image_id = get_sub_field('image');
               $description = get_sub_field('description');
               $bio = get_sub_field('bio');
+			  $name = get_sub_field('name');
               ?>
               <div class="swiper-slide">
                 <div class="swiper-slide__inner">
@@ -35,6 +37,12 @@ $has_multiple = is_array($testimonials) && count($testimonials) > 1;
                   <?php if ($bio): ?>
                     <p class="text-dusty-blue">
                       <?php echo esc_html($bio); ?>
+                    </p>
+                  <?php endif; ?>
+					
+				  <?php if ($name): ?>
+                   <p class="text-dusty-blue name text-uppercase font-bold mt-2 copy-sm name">
+                      <?php echo esc_html($name); ?>
                     </p>
                   <?php endif; ?>
                 </div>

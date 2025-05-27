@@ -46,8 +46,11 @@
   }
 
   .container {
+
     .page-all &,
-    .page-engage & {
+    .page-engage &,
+    .page-energy-industry-nights &,
+    .page-energy-finance-case-competition & {
       max-width: 1025px;
     }
   }
@@ -123,6 +126,10 @@
         font-weight: 400;
         line-height: 1.44;
         letter-spacing: -0.5px;
+
+        .page-energy-minor & {
+          color: #122A3C;
+        }
       }
     }
   }

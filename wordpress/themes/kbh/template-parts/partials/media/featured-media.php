@@ -4,7 +4,7 @@ $terms = get_the_terms($featured_media, 'media_types');
 ?>
 
 <div class="image-with-content bg-dark">
-    <div class="row">
+    <div class="row g-0">
         <div class="col-md-6">
             <div class="content-block">
                 <?php if (!empty($terms) && !is_wp_error($terms)): ?>

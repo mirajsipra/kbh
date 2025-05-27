@@ -297,6 +297,20 @@
       @include media-breakpoint-down(md) {
         width: 100%;
       }
+
+      &:hover,
+      &:focus,
+      &:focus-visible {
+        .page-home & {
+          color: $white;
+          border-color: $white;
+        }
+
+        .is-scrolling & {
+          color: $orange;
+          border-color: $orange;
+        }
+      }
     }
   }
 }

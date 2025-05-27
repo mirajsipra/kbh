@@ -106,7 +106,7 @@ $unique_id = uniqid('person_block_');
                           <div class="card-content__inner">
                             <h6 class="member-name"><?php echo $name; ?></h6>
                             <?php if ($designation) : ?>
-                              <span class="designation"><?php echo $designation; ?></span>
+                              <span class="designation text-dusty-blue"><?php echo $designation; ?></span>
                             <?php endif; ?>
 
                             <?php if ($social_profiles): ?>
