@@ -1,8 +1,8 @@
 .content-with-video {
-    padding: 60px 0 0;
-    margin-bottom: -221px;
-    z-index: 2;
-    position: relative;
+  padding: 60px 0 0;
+  margin-bottom: -221px;
+  z-index: 2;
+  position: relative;
 
   @include media-breakpoint-down(md) {
     padding: 60 0 0;
@@ -10,8 +10,9 @@
 
   &__inner {
     width: 100%;
-    max-width: 1082px;
+    max-width: 1122px;
     margin: 0 auto;
+    padding: 0 20px;
 
     .video-block {
       position: relative;
@@ -36,7 +37,7 @@
         white-space: nowrap;
       }
 
-      a {
+      .btn {
         display: flex;
         gap: 13px;
         width: fit-content;
