@@ -2,6 +2,10 @@
   .event-featured-image {
     .image-ratio {
       padding-top: 45%;
+
+      @include media-breakpoint-down(md) {
+        padding-top: 120%;
+      }
     }
   }
 }
