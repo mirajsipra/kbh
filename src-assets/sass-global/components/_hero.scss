@@ -3,12 +3,12 @@
   height: auto;
   
   .page-home & {
-    height: 100vh;
+    height: 100dvh;
   }
 
   .page-purpose &,
   .page-energy-minor & {
-    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
   }
 
   &::after {
@@ -56,6 +56,10 @@
       left: 0;
       display: block;
     }
+
+    img {
+      aspect-ratio: 2/3;
+    }
   }
 
   .hero-caption {
@@ -75,6 +79,10 @@
     &.has-navigation {
       padding-top: 30px;
       padding-bottom: 68px;
+
+      @include media-breakpoint-down(md) {
+        padding-bottom: 30px; 
+      }
 
       .container {
         height: 100%;

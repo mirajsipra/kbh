@@ -197,9 +197,8 @@
       }
 
       &:hover {
-        transform: scale(1);
-
         @include media-breakpoint-up(lg) {
+        transform: scale(1);
           // width: 48%;
           // z-index: 2;
           // margin-left: auto;

@@ -128,7 +128,7 @@
 
   .navbar-collapse {
     @include media-breakpoint-down(lg) {
-      height: 100vh !important;
+      height: 100dvh !important;
       width: 100% !important;
       max-width: 100%;
       padding: 40px;
