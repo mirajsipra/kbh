@@ -8,20 +8,22 @@ Swiper.use([Pagination, Autoplay]);
 document.addEventListener("DOMContentLoaded", function () {
   var swiper = new Swiper(".explore-kbh .swiper", {
     slidesPerView: 'auto',
-    spaceBetween: 10,
+    spaceBetween: 0,
     loop: true,
     speed: 500,
     grabCursor: true,
     slidesOffsetBefore: 0,
-    pagination: {
-      el: ".content-block .swiper-pagination",
-      clickable: true,
-    },
+    centeredSlides: true,
     breakpoints: {
       992: {
         spaceBetween: 0,
+        centeredSlides: false,
       }
-    }
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
   });
 });
 

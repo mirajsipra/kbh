@@ -494,3 +494,32 @@ document.addEventListener("DOMContentLoaded", function () {
     targets.forEach((target) => observer.observe(target));
   }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const links = document.querySelectorAll(".hero-navigation .nav-link");
+
+  links.forEach(link => {
+    link.addEventListener("click", function () {
+      sessionStorage.setItem("scrollToLink", this.href);
+    });
+  });
+});
+ 
+window.addEventListener("DOMContentLoaded", function () {
+  const savedHref = sessionStorage.getItem("scrollToLink");
+  if (!savedHref || window.innerWidth > 768) return;
+
+  const nav = document.querySelector(".hero-navigation ul");
+  const links = document.querySelectorAll(".hero-navigation .nav-link");
+
+  links.forEach(link => {
+    if (link.href === savedHref) {
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const offset = linkRect.left - navRect.left - (nav.clientWidth / 2) + (link.offsetWidth / 2);
+      nav.scrollLeft += offset;
+
+      sessionStorage.removeItem("scrollToLink");
+    }
+  });
+});

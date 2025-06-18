@@ -4,7 +4,8 @@
   position: relative;
 
   @include media-breakpoint-down(md) {
-    min-height: 50vh;
+    min-height: 44vh;
+    padding: 45px 0;
   }
 
   .title-block {
