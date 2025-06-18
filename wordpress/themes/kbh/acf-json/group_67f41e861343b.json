@@ -143,27 +143,6 @@
                     "mime_types": "",
                     "preview_size": "medium",
                     "parent_repeater": "field_67f539eab8bfd"
-                },
-                {
-                    "key": "field_67f53a24eccdb",
-                    "label": "Url",
-                    "name": "url",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": "",
-                    "parent_repeater": "field_67f539eab8bfd"
                 }
             ]
         }
@@ -186,5 +165,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744124468
+    "modified": 1749666399
 }

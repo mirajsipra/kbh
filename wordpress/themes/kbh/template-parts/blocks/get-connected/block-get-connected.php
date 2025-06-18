@@ -35,7 +35,6 @@ $images = get_field('images');
           <?php foreach ($images as $image): ?>
           <?php 
             $image_id = $image['image'];
-            $url = $image['url'];
             ?>
             <div class="swiper-slide">
               <div class="social-card">
@@ -44,13 +43,6 @@ $images = get_field('images');
                   <div class="image-wrapper">
                     <div class="image-ratio image-ratio--square">
                       <?php echo wp_get_attachment_image($image_id, 'full', false, ['alt' => esc_attr($heading)]); ?>
-                    </div>
-                    <div class="social-caption">
-                      <div class="social-icon">
-                        <a href="<?php echo $url; ?>" target="_blank">
-                        <?php get_template_part('template-parts/svgs/svg-icon', 'instagram-2'); ?>
-                        </a>
-                      </div>
                     </div>
                   </div>
                   <?php endif; ?>

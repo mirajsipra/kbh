@@ -3,6 +3,9 @@ $featured_event = $args['featured_event'] ?? '';
 $start_date     = get_field('start_date', $featured_event);
 $end_date       = get_field('end_date', $featured_event);
 $terms          = get_the_terms($featured_event, 'event_types');
+$internal_link = get_permalink($featured_event);
+$external_link = get_field('external_link', $featured_event);
+$permalink = !empty($external_link) ? $external_link : $internal_link;
 ?>
 
 <section class="content-over-showcase negative-top-margin">
@@ -43,7 +46,7 @@ $terms          = get_the_terms($featured_event, 'event_types');
                         <p class="text-white"><?php echo esc_html(wp_strip_all_tags(get_post_field('post_content', $featured_event))); ?></p>
 
                         <div class="btn-wrapper">
-                            <a href="<?php echo esc_url(get_permalink($featured_event)); ?>" class="btn btn-primary">
+                            <a href="<?php echo esc_url($permalink); ?>" class="btn btn-primary">
                                 <?php _e('LEARN MORE', 'kbh'); ?>
                                 <span class="icon-wrap">
                                     <?php get_template_part('template-parts/svgs/svg-icon', 'arrow-right-small'); ?>

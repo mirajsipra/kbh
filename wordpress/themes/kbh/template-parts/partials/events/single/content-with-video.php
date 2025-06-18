@@ -1,4 +1,5 @@
 <?php
+$poster_image = get_field('poster_image');
 $featured_video = get_field('video');
 $title = get_field('title');
 $description = get_field('description');
@@ -9,10 +10,10 @@ $description = get_field('description');
   <div class="content-with-video__inner">
     <div class="video-block">
       <div class="media-wrapper image-ratio image-ratio--square">
-        <video src="<?php echo esc_url($featured_video); ?>" controls playsinline></video>
+        <video src="<?php echo esc_url($featured_video); ?>" poster="<?php echo esc_url($poster_image); ?>"  controls playsinline muted loop></video>
       </div>
       <div class="video-caption">
-        <a href="#" class="btn btn-primary text-uppercase">
+        <a href="#" class="btn btn-outline-white text-uppercase">
           <div class="icon-wrapper adjust-icon">
             <?php get_template_part('template-parts/svgs/svg-icon', 'video-play'); ?>
           </div>

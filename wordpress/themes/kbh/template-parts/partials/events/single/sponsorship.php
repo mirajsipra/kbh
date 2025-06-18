@@ -15,7 +15,7 @@ $register_url = get_field('register_url');
 
 <section class="sponsorship bg-dark-skin">
   <div class="container">
-    <div class="row gx-5 gy-4">
+    <div class="row gx-lg-5 gy-4">
       
       <div class="col-lg-5">
         <div class="sponsorship__text-block mb-5 pb-5">
