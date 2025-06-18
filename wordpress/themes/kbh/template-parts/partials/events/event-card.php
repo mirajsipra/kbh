@@ -1,9 +1,11 @@
 <?php
 $event_id = get_the_ID();
-$permalink = get_permalink($event_id);
 $title = get_the_title($event_id);
 $start_date = get_field('start_date', $event_id);
 $end_date = get_field('end_date', $event_id);
+$internal_link = get_permalink($event_id);
+$external_link = get_field('external_link', $event_id);
+$permalink = !empty($external_link) ? $external_link : $internal_link;
 ?>
 <div class="col-lg-4">
     <div class="events-card__inner">

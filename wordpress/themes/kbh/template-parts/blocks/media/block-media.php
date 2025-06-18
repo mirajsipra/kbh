@@ -70,14 +70,13 @@ if ($source_type === 'custom') {
       <div class="legacy__main-block">
         <?php
         $featudred_video = get_field('featudred_video');
-        $poster_image_id = get_field('poster_image');
-        $poster_image_url = $poster_image_id ? wp_get_attachment_image_url($poster_image_id, 'full', false, ['alt' => $heading]) : '';
+        $poster_image_url = get_field('poster_image');
         ?>
         <?php if ($featudred_video): ?>
         <div class="video-block">
           <div class="media-wrapper image-ratio image-ratio--square">
             <video poster="<?php echo esc_url($poster_image_url); ?>" src="<?php echo esc_url($featudred_video); ?>"
-              controls playsinline>
+              controls playsinline muted loop>
             </video>
           </div>
           <div class="video-caption">
