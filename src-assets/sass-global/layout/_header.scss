@@ -185,6 +185,14 @@
         position: relative;
         padding: 0 20px;
 
+        @include media-breakpoint-down(lg) {
+          display: flex;
+          align-items: center;
+          padding: 0;
+          flex-wrap: wrap;
+          width: 100%;
+        }
+
         &::after {
           content: '';
           position: absolute;
@@ -216,6 +224,7 @@
           @extend .font-secondary;
           color: $charcoal_blue;
           transition: text-shadow 0.2s ease-in-out;
+          text-transform: capitalize;
 
           &::before {
             content: '';
@@ -278,6 +287,38 @@
             &::after {
               display: none;
             }
+          }
+        }
+
+        .dropdown-toggle {
+          width: 12px;
+          height: 12px;
+          margin-left: 10px;
+
+          svg {
+            width: 100%;
+            height: 100%;
+          }
+        }
+
+        .dropdown-menu {
+          position: relative;
+          width: 100%;
+          top: 0;
+          min-width: auto;
+          background: $orange;
+          padding: 0;
+          border: none;
+          box-shadow: none;
+          border-radius: 10px;
+          
+          .dropdown-item {
+            width: 100%;
+            padding: .7rem 1rem;
+            clear: both;
+            font-weight: 400;
+            color: $white;
+            border-bottom: 1px solid $white;
           }
         }
       }

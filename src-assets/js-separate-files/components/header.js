@@ -42,6 +42,3 @@ function handleScroll() {
     body.classList.remove("is-scrolling");
   }
 }
-
-window.addEventListener('scroll', handleScroll);
-handleScroll();
