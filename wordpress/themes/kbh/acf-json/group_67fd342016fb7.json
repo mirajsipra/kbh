@@ -23,6 +23,26 @@
             "append": ""
         },
         {
+            "key": "field_6852d05ed4e8a",
+            "label": "Organization",
+            "name": "organization",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_682624c3517b1",
             "label": "Is Honoree",
             "name": "is_honoree",
@@ -184,5 +204,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1747407404
+    "modified": 1750257765
 }
