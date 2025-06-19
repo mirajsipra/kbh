@@ -49,16 +49,46 @@
               </button>
               <div class="collapse navbar-collapse justify-content-end w-100 text-charcoal-blue" id="siteNavigation">
                 <div class="navbar-nav-wrapper d-lg-flex align-items-lg-center h-100">
+                  <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                      <a href="#" class="nav-link">About</a>
+                      <a class="dropdown-toggle adjust-icon" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="18" viewBox="0 0 17 18" fill="none">
+                          <line x1="8.5" y1="0.439453" x2="8.5" y2="17.4395" stroke="#BF5700"/>
+                          <line x1="17" y1="8.93945" y2="8.93945" stroke="#BF5700"/>
+                        </svg>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                      </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                      <a href="#" class="nav-link">students</a>
+                      <a class="dropdown-toggle adjust-icon" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="18" viewBox="0 0 17 18" fill="none">
+                          <line x1="8.5" y1="0.439453" x2="8.5" y2="17.4395" stroke="#BF5700"/>
+                          <line x1="17" y1="8.93945" y2="8.93945" stroke="#BF5700"/>
+                        </svg>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                      </ul>
+                    </li>
+                  </ul>
                 <?php
-                    if (has_nav_menu('primary')) {
-                      echo wp_nav_menu(
-                        [
-                          'theme_location' => 'primary',
-                          'menu_class' => 'navbar-nav',
-                          'container' => 'ul',
-                        ]
-                      );
-                    }
+                    // if (has_nav_menu('primary')) {
+                    //   echo wp_nav_menu(
+                    //     [
+                    //       'theme_location' => 'primary',
+                    //       'menu_class' => 'navbar-nav',
+                    //       'container' => 'ul',
+                    //     ]
+                    //   );
+                    // }
 
                     if ($button = get_field('header_button', 'option')) {
                       $target = ($button['target']) ? 'target="_blank"' : '' ;
