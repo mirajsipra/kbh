@@ -69,7 +69,7 @@ $current_index = 0;
         $current_index++;
         $is_last_post = ($current_index === $total_persons);
         $all_person_ids[] = $person_id;
-        $image_ratio_alt = ($grid_item === 'col-md-6 col-lg-4') ? 'team-card__alt' : '' ;
+        $image_ratio_alt = ($grid_item === 'col-md-4 col-lg-3') ? 'team-card__alt' : '' ;
         ?>
 
         <div class="<?php echo esc_attr($grid_item); ?> py-4">
