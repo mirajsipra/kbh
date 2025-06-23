@@ -23,8 +23,9 @@ if ($source_type === 'custom') {
     'post_type'      => 'person',
     'posts_per_page' => $person_per_page,
     'post_status'    => 'publish',
-    'orderby'        => 'date',
-    'order'          => 'ASC',
+    'orderby' => 'meta_value',
+    'meta_key' => '_last_name',
+    'order' => 'ASC'
   ];
 
   if ($source_type === 'by-group') {
@@ -58,6 +59,7 @@ $current_index = 0;
       <?php foreach ($person_ids as $person_id):
         $name             = get_the_title($person_id);
         $designation      = get_field('designation', $person_id);
+        $organization      = get_field('organization', $person_id);
         $full_bio         = apply_filters('the_content', get_post_field('post_content', $person_id));
         $bio_trimmed      = wp_trim_words(wp_strip_all_tags($full_bio), 20, '...');
         $image_url        = get_the_post_thumbnail_url($person_id, 'full') ?: get_template_directory_uri() . '/assets/img/person-placeholder.png';
@@ -87,7 +89,17 @@ $current_index = 0;
             <div class="card-content">
               <div class="card-content__inner">
                 <h6 class="member-name text-dark font-demi"><?php echo esc_html($name); ?></h6>
-                <span class="designation text-dark font-normal"><?php echo esc_html($designation); ?></span>
+               <?php if ($designation || $organization): ?>
+                  <span class="designation text-dark font-normal">
+                    <?php
+                    echo esc_html($designation);
+                    if ($designation && $organization) {
+                      echo ', ';
+                    }
+                    echo esc_html($organization);
+                    ?>
+                  </span>
+                <?php endif; ?>
 
                 <?php if (get_field('show_excerpt')): ?>
                   <div class="excerpt mt-2 mb-3"><?php echo esc_html($bio_trimmed); ?></div>
@@ -131,6 +143,7 @@ $current_index = 0;
           'modal_id'        => $modal_id,
           'social_profiles' => $social_profiles,
           'designation'     => $designation,
+          'organization'     => $organization,
           'name'            => $name,
           'full_bio'        => $full_bio,
           'unique_id'        => $unique_id,

@@ -55,3 +55,6 @@ require get_template_directory() . '/inc/rich-snippets.php';
 
 // Custom Post Type
 require get_template_directory() . '/inc/custom-posts-type-init.php';
+
+// Nav Menu Walker
+require get_template_directory() . '/inc/nav-menu-walker.php';

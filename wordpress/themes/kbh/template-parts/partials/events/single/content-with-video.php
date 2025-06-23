@@ -3,6 +3,9 @@ $poster_image = get_field('poster_image');
 $featured_video = get_field('video');
 $title = get_field('title');
 $description = get_field('description');
+
+// Set default poster if not provided
+$poster_image = $poster_image ? $poster_image : get_template_directory_uri() . '/assets/img/default-poster.png';
 ?>
 
 <?php if ($featured_video): ?>
@@ -10,7 +13,7 @@ $description = get_field('description');
   <div class="content-with-video__inner">
     <div class="video-block">
       <div class="media-wrapper image-ratio image-ratio--square">
-        <video src="<?php echo esc_url($featured_video); ?>" poster="<?php echo esc_url($poster_image); ?>"  controls playsinline muted loop></video>
+        <video src="<?php echo esc_url($featured_video); ?>" poster="<?php echo esc_url($poster_image); ?>" controls playsinline muted loop></video>
       </div>
       <div class="video-caption">
         <a href="#" class="btn btn-outline-white text-uppercase">

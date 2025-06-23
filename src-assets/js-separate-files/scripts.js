@@ -504,13 +504,47 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+document.addEventListener("click", function (e) {
+  const target = e.target.closest("a");
+  if (!target) return;
+
+  if (
+    target.classList.contains("nav-link") ||
+    target.classList.contains("dropdown-item") ||
+    target.classList.contains("navigation-link")
+  ) {
+    sessionStorage.setItem("scrollToLink", target.href);
+  }
+});
+
  
+
 window.addEventListener("DOMContentLoaded", function () {
   const savedHref = sessionStorage.getItem("scrollToLink");
   if (!savedHref || window.innerWidth > 768) return;
 
   const nav = document.querySelector(".hero-navigation ul");
   const links = document.querySelectorAll(".hero-navigation .nav-link");
+
+  links.forEach(link => {
+    if (link.href === savedHref) {
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const offset = linkRect.left - navRect.left - (nav.clientWidth / 2) + (link.offsetWidth / 2);
+      nav.scrollLeft += offset;
+
+      sessionStorage.removeItem("scrollToLink");
+    }
+  });
+});
+
+window.addEventListener("DOMContentLoaded", function () {
+  const savedHref = sessionStorage.getItem("scrollToLink");
+  if (!savedHref || window.innerWidth > 768) return;
+
+  const nav = document.querySelector(".navigation-menu ul");
+  const links = document.querySelectorAll(".navigation-menu .navigation-link");
 
   links.forEach(link => {
     if (link.href === savedHref) {

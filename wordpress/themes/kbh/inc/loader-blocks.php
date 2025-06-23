@@ -272,6 +272,22 @@ function wd_select_menu_hero( $field ) {
      return $field;
 
 }
+add_filter( 'acf/load_field/name=mobile_menu', 'wd_mobile_menu_hero' );
+function wd_mobile_menu_hero( $field ) {
+
+     $menus = wp_get_nav_menus();
+
+     if ( ! empty( $menus ) ) {
+
+          foreach ( $menus as $menu ) {
+               $field['choices'][ $menu->slug ] = $menu->name;
+          }
+
+     }
+
+     return $field;
+
+}
 
 add_filter( 'acf/load_field/name=nav_menu', 'wd_nav_menu' );
 function wd_nav_menu( $field ) {

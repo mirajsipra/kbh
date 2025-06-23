@@ -122,3 +122,76 @@ function get_youtube_id($url) {
     preg_match('/youtu\.be\/([^\?]+)/', $url, $matches);
     return $matches[1] ?? '';
 }
+
+
+/**
+ * Extract last name from post title and save as post meta
+ */
+add_action('save_post_person', 'extract_last_name_meta', 10, 3);
+function extract_last_name_meta($post_id, $post, $update) {
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    if (wp_is_post_revision($post_id)) return;
+    
+    $title = get_the_title($post_id);
+    $last_name = get_last_name_from_title($title);
+    
+    update_post_meta($post_id, '_last_name', $last_name);
+}
+
+/**
+ * Helper function to extract last name from title
+ */
+function get_last_name_from_title($title) {
+    $name_parts = explode(' ', trim($title));
+    $last_name = end($name_parts);
+    
+    // Handle cases where the last name might have prefixes (like "de la Cruz")
+    if (in_array(strtolower($last_name), ['de', 'van', 'von', 'la', 'le'])) {
+        $last_name = prev($name_parts) . ' ' . $last_name;
+    }
+    
+    return $last_name;
+}
+
+/**
+ * Modify the query to sort by last name
+ */
+add_action('pre_get_posts', 'sort_persons_by_last_name');
+function sort_persons_by_last_name($query) {
+    if (!is_admin() && 
+        $query->is_main_query() && 
+        $query->get('post_type') === 'person' && 
+        $query->get('orderby') === 'meta_value') {
+        
+        $query->set('meta_key', '_last_name');
+        $query->set('orderby', 'meta_value');
+        $query->set('order', 'ASC');
+    }
+}
+
+
+$select_menu = get_field('select_menu');       // Desktop menu
+$mobile_menu = get_field('mobile_menu');       // Mobile menu
+$current_url = home_url(add_query_arg([], $_SERVER['REQUEST_URI']));
+
+function render_custom_menu($menu_id, $current_url, $wrapper_class) {
+  $menu_items = wp_get_nav_menu_items($menu_id);
+  if ($menu_items) {
+    echo '<div class="' . esc_attr($wrapper_class) . '"><ul class="list-reset">';
+    foreach ($menu_items as $item) {
+      $target = ($item->target) ? 'target="' . $item->target . '"' : '';
+      $menu_class = 'nav-link ' . $item->class;
+
+      $item_url = trailingslashit($item->url);
+      $is_current = trailingslashit($current_url) === $item_url;
+      $is_ancestor = strpos(trailingslashit($current_url), $item_url) === 0;
+
+      if ($is_current || $is_ancestor) {
+        $menu_class .= ' active';
+      }
+
+      echo '<li><a href="' . esc_url($item->url) . '" class="' . esc_attr($menu_class) . '" ' . $target . '>' . esc_html($item->title) . '</a></li>';
+    }
+    echo '</ul></div>';
+  }
+}

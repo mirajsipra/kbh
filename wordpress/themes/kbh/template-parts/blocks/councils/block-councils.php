@@ -59,6 +59,7 @@ $unique_id = uniqid('person_block_');
               <div class="council-members__grid">
                 <?php
                 // Query members from this taxonomy term
+                
                 $args = [
                   'post_type' => 'person', // adjust post type if needed
                   'posts_per_page' => -1,
@@ -69,6 +70,9 @@ $unique_id = uniqid('person_block_');
                       'terms' => $term->term_id,
                     ],
                   ],
+                  'orderby' => 'meta_value',
+                  'meta_key' => '_last_name',
+                  'order' => 'ASC'
                 ];
                 $members = new WP_Query($args);
                 $total_posts = $members->post_count;
@@ -79,6 +83,7 @@ $unique_id = uniqid('person_block_');
                     $person_id = get_the_ID();
                     $name = get_the_title($person_id);
                     $designation = get_field('designation', $person_id);
+                    $organization = get_field('organization', $person_id);
                     $full_bio = apply_filters('the_content', get_post_field('post_content', $person_id));
                     $bio_trimmed = wp_trim_words(wp_strip_all_tags($full_bio), 20, '...');
                     $image_url = get_the_post_thumbnail_url($person_id, 'full') ?: get_template_directory_uri() . '/assets/img/person-placeholder.png';
@@ -105,9 +110,17 @@ $unique_id = uniqid('person_block_');
                         <div class="card-content">
                           <div class="card-content__inner">
                             <h6 class="member-name"><?php echo $name; ?></h6>
-                            <?php if ($designation) : ?>
-                              <span class="designation text-dusty-blue"><?php echo $designation; ?></span>
-                            <?php endif; ?>
+                            <?php if ($designation || $organization): ?>
+                                <span class="designation text-dusty-blue">
+                                  <?php
+                                  echo esc_html($designation);
+                                  if ($designation && $organization) {
+                                    echo ', ';
+                                  }
+                                  echo esc_html($organization);
+                                  ?>
+                                </span>
+                              <?php endif; ?>
 
                             <?php if ($social_profiles): ?>
                             <div class="social-block">
@@ -139,6 +152,7 @@ $unique_id = uniqid('person_block_');
                         'modal_id' => $modal_id,
                         'social_profiles' => $social_profiles,
                         'designation' => $designation,
+                        'organization' => $organization,
                         'name' => $name,
                         'full_bio' => $full_bio,
                         'unique_id' => $unique_id,

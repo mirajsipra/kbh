@@ -160,8 +160,54 @@
             "choices": {
                 "about": "About",
                 "footer-menu": "Footer Menu",
+                "get-involved": "Get Involved",
                 "main-menu": "Main Menu",
-                "quick-links": "Quick Links"
+                "mobile-menu": "Mobile Menu",
+                "quick-links": "Quick Links",
+                "resources": "Resources",
+                "studen-programs": "Studen Programs",
+                "students": "Students"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_68594e61a77d1",
+            "label": "Mobile Menu",
+            "name": "mobile_menu",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67fd088aced4c",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "about": "About",
+                "footer-menu": "Footer Menu",
+                "get-involved": "Get Involved",
+                "main-menu": "Main Menu",
+                "mobile-menu": "Mobile Menu",
+                "quick-links": "Quick Links",
+                "resources": "Resources",
+                "studen-programs": "Studen Programs",
+                "students": "Students"
             },
             "default_value": false,
             "return_format": "value",
@@ -447,5 +493,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1747144146
+    "modified": 1750683258
 }

@@ -35,6 +35,19 @@
         transform: translate(-50%, -50%);
         z-index: 2;
         white-space: nowrap;
+
+        a {
+          &:hover {
+            background-color: $orange;
+            color: $white;
+          }
+        }
+        .btn {
+          &:focus {
+            background-color: $orange;
+            color: $white;
+          }
+        }
       }
 
       .btn {
