@@ -1,0 +1,59 @@
+.honors {
+  padding: 78px 0 142px;
+
+  @include media-breakpoint-down(md) {
+    padding: 45px 0 75px;
+  }
+
+  .container {
+    max-width: 1025px;
+  }
+
+  .title-block {
+    margin-bottom: 35px;
+
+    @include media-breakpoint-down(md) {
+      margin-bottom: 24px;
+    }
+
+    .heading-label {
+      font-size: 13px;
+      opacity: 0.55;
+      line-height: 1.83;
+      @extend .text-uppercase;
+      @extend .font-extra-bold;
+      margin-bottom: 0 !important;
+    }
+  }
+
+  .honors-block {
+    background-color: #B0C0CC;
+    padding: 32px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    border-radius: 10px;
+    height: 100%;
+
+    @include media-breakpoint-down(lg) {
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      min-height: 91px;
+    }
+
+    p {
+      color: $zinc;
+      line-height: 1.22;
+      @extend .font-bold;
+
+      @include media-breakpoint-down(lg) {
+        font-size: 16px;
+      }
+    }
+
+    @include not-last {
+      margin-bottom: 20px;
+    }
+  }
+}
