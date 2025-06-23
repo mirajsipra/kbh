@@ -106,6 +106,11 @@ function register_acf_block_types() {
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
       [
+        'name'               => 'honors',
+        'title'              => 'Honors',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ],
+      [
         'name'               => 'image-slider',
         'title'              => 'Image Slider',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
@@ -185,6 +190,7 @@ function register_acf_block_types() {
         'title'              => 'Treks Image With Content',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
       ],  
+    
     ];
 
     foreach ($blocks as $block ) {
@@ -288,6 +294,7 @@ function wd_mobile_menu_hero( $field ) {
      return $field;
 
 }
+
 
 add_filter( 'acf/load_field/name=nav_menu', 'wd_nav_menu' );
 function wd_nav_menu( $field ) {

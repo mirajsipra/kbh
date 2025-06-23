@@ -177,6 +177,26 @@
             "placeholder": ""
         },
         {
+            "key": "field_68599db4cfe1f",
+            "label": "Show Mobile Menu",
+            "name": "show_mobile_menu",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_68594e61a77d1",
             "label": "Mobile Menu",
             "name": "mobile_menu",
@@ -187,7 +207,7 @@
             "conditional_logic": [
                 [
                     {
-                        "field": "field_67fd088aced4c",
+                        "field": "field_68599db4cfe1f",
                         "operator": "==",
                         "value": "1"
                     }
@@ -493,5 +513,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1750683258
+    "modified": 1750703640
 }

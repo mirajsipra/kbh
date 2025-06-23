@@ -3,6 +3,26 @@
     "title": "Person Detail",
     "fields": [
         {
+            "key": "field_6859a5472bdd8",
+            "label": "Short Bio",
+            "name": "short_bio",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": "",
+            "placeholder": "",
+            "new_lines": "br"
+        },
+        {
             "key": "field_67fd3420eb1bf",
             "label": "Designation",
             "name": "designation",
@@ -204,5 +224,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1750257765
+    "modified": 1750705500
 }

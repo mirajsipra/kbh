@@ -59,7 +59,8 @@ $current_index = 0;
       <?php foreach ($person_ids as $person_id):
         $name             = get_the_title($person_id);
         $designation      = get_field('designation', $person_id);
-        $organization      = get_field('organization', $person_id);
+        $short_bio        = get_field('short_bio', $person_id);
+        $organization     = get_field('organization', $person_id);
         $full_bio         = apply_filters('the_content', get_post_field('post_content', $person_id));
         $bio_trimmed      = wp_trim_words(wp_strip_all_tags($full_bio), 20, '...');
         $image_url        = get_the_post_thumbnail_url($person_id, 'full') ?: get_template_directory_uri() . '/assets/img/person-placeholder.png';
@@ -101,8 +102,8 @@ $current_index = 0;
                   </span>
                 <?php endif; ?>
 
-                <?php if (get_field('show_excerpt')): ?>
-                  <div class="excerpt mt-2 mb-3"><?php echo esc_html($bio_trimmed); ?></div>
+                <?php if ($short_bio): ?>
+                  <div class="excerpt mt-2 mb-3"><?php echo $short_bio; ?></div>
                 <?php endif; ?>
 
                 <?php if ($social_profiles): ?>

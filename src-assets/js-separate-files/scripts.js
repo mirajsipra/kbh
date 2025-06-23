@@ -287,6 +287,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const button = item.querySelector('.accordion-button');
     const collapseElement = item.querySelector('.accordion-collapse');
 
+    if (!button) return; // Skip if button doesn't exist
+
     button.addEventListener('click', () => {
       // Remove 'active' from all items to keep only one active
       accordionItems.forEach(i => i.classList.remove('active'));
@@ -294,12 +296,15 @@ document.addEventListener('DOMContentLoaded', function () {
       item.classList.add('active');
     });
 
-    // Clean up when collapsing (optional if you want to remove active only when closed)
-    collapseElement.addEventListener('hidden.bs.collapse', function () {
-      item.classList.remove('active');
-    });
+    // Add only if collapseElement exists
+    if (collapseElement) {
+      collapseElement.addEventListener('hidden.bs.collapse', function () {
+        item.classList.remove('active');
+      });
+    }
   });
 });
+
 
 
 document.addEventListener("DOMContentLoaded", function () {

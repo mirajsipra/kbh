@@ -169,11 +169,7 @@ function sort_persons_by_last_name($query) {
     }
 }
 
-
-$select_menu = get_field('select_menu');       // Desktop menu
-$mobile_menu = get_field('mobile_menu');       // Mobile menu
-$current_url = home_url(add_query_arg([], $_SERVER['REQUEST_URI']));
-
+// Reusable menu rendering
 function render_custom_menu($menu_id, $current_url, $wrapper_class) {
   $menu_items = wp_get_nav_menu_items($menu_id);
   if ($menu_items) {
