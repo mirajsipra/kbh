@@ -81,6 +81,7 @@
 
       .excerpt {
         color: $dusty_blue;
+        @extend .copy-lg;
       }
 
       p {
