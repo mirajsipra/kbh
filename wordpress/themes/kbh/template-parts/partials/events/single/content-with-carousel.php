@@ -17,7 +17,7 @@ $description = get_field('description');
                 <?php if ($image_id) : ?>
                 <div class="swiper-slide">
                   <div class="image-ratio image-ratio--square">
-                   <?php echo wp_get_attachment_image($image_id, 'medium_large', false, ['alt' => esc_attr($heading)]); ?>
+                   <?php echo wp_get_attachment_image($image_id, 'medium_large', false, ['alt' => esc_attr($title)]); ?>
                   </div>
                 </div>
               <?php endif; ?>
