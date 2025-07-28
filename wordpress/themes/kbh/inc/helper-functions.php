@@ -79,3 +79,8 @@ function format_phone( $string ) {
   $phone = preg_replace("/[^+0-9]/", "", $string);
   return $phone;
 }
+
+function youtube_id_from_url($url) {
+    preg_match('/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\&\?\/]+)/', $url, $matches);
+    return $matches[1] ?? '';
+}

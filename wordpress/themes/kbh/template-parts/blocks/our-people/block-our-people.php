@@ -4,7 +4,7 @@ if (!empty($block['align'])) {
   $blockRootClasses .= ' align' . $block['align'];
 }
 require get_template_directory() . '/inc/block-start.php';
-
+$disable_bio_popup = get_field('disable_bio_popup');
 $overlap_section   = get_field('overlap_section') ? 'negative-top-margin' : '';
 $grid_item         = get_field('grid_item');
 $person_per_page   = get_field('person_per_page') ?: -1;
@@ -75,7 +75,10 @@ $current_index = 0;
 
         <div class="<?php echo esc_attr($grid_item); ?> py-4">
           <div class="team-card <?php echo $image_ratio_alt; ?>">
-            <a href="#" class="team-card__inner" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>">
+            <a href="javascript:void(0)"  class="team-card__inner"
+   <?php if (!$disable_bio_popup): ?>
+     data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>"
+   <?php endif; ?>>
               <div class="card__image pos-rel">
                 <div class="image-ratio image-ratio--square">
                   <?php if (has_post_thumbnail($person_id)): ?>

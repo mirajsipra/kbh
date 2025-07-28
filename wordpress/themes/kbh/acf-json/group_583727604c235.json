@@ -419,10 +419,12 @@
                 "footer-menu": "Footer Menu",
                 "get-involved": "Get Involved",
                 "main-menu": "Main Menu",
+                "mobile-menu": "Mobile Menu",
                 "quick-links": "Quick Links",
                 "resources": "Resources",
                 "studen-programs": "Studen Programs",
-                "students": "Students"
+                "students": "Students",
+                "students-mobile": "Students Mobile"
             },
             "default_value": false,
             "return_format": "value",
@@ -451,10 +453,12 @@
                 "footer-menu": "Footer Menu",
                 "get-involved": "Get Involved",
                 "main-menu": "Main Menu",
+                "mobile-menu": "Mobile Menu",
                 "quick-links": "Quick Links",
                 "resources": "Resources",
                 "studen-programs": "Studen Programs",
-                "students": "Students"
+                "students": "Students",
+                "students-mobile": "Students Mobile"
             },
             "default_value": false,
             "return_format": "value",
@@ -958,51 +962,6 @@
                     },
                     "layout": "block",
                     "sub_fields": [
-                        {
-                            "key": "field_68262f6203049",
-                            "label": "Our Sponsors",
-                            "name": "",
-                            "aria-label": "",
-                            "type": "tab",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "placement": "top",
-                            "endpoint": 0
-                        },
-                        {
-                            "key": "field_6826373656e99",
-                            "label": "Sponsors",
-                            "name": "sponsors",
-                            "aria-label": "",
-                            "type": "gallery",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "return_format": "id",
-                            "library": "all",
-                            "min": "",
-                            "max": "",
-                            "min_width": "",
-                            "min_height": "",
-                            "min_size": "",
-                            "max_width": "",
-                            "max_height": "",
-                            "max_size": "",
-                            "mime_types": "",
-                            "insert": "append",
-                            "preview_size": "medium"
-                        },
                         {
                             "key": "field_6826375d56e9a",
                             "label": "Awards",
@@ -1533,5 +1492,5 @@
     "active": true,
     "description": "<strong>Global settings for the website. Very useful for the data that should be available on all or multiple pages. For example: social media profiles, phone number etc.<\/strong><br>Do not remove this group.",
     "show_in_rest": 0,
-    "modified": 1748286680
+    "modified": 1753292983
 }

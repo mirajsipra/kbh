@@ -6,6 +6,7 @@ if (!empty($block['align'])) {
 }
 
 require get_template_directory() . '/inc/block-start.php';
+$disable_bio_popup = get_field('disable_bio_popup');
 $unique_id = uniqid('person_block_');
 ?>
 
@@ -17,20 +18,23 @@ $unique_id = uniqid('person_block_');
             <?php
             $first = true;
             while (have_rows('councils')): the_row();
-                $term_id = get_sub_field('select_council');
-                if (!$term_id) continue;
+              $term_id = get_sub_field('select_council');
+              if (!$term_id) continue;
 
-                $term = get_term($term_id);
-                if (is_wp_error($term)) continue;
-
-                $tab_id = 'council-' . $term->slug;
+              $term = get_term($term_id);
+              if (is_wp_error($term)) continue;
+              $tab_slug = $term->slug;
+              $tab_id = 'council-' . $tab_slug;
             ?>
-                <button class="nav-link<?php if ($first) echo ' active'; ?>" id="<?php echo esc_attr($tab_id); ?>-tab"
-                data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab_id); ?>" type="button"
-                role="tab" aria-controls="<?php echo esc_attr($tab_id); ?>"
-                aria-selected="<?php echo $first ? 'true' : 'false'; ?>">
-                <?php echo esc_html($term->name); ?>
-                </button>
+            <a class="nav-link<?php if ($first) echo ' active'; ?>"
+              id="<?php echo esc_attr($tab_id); ?>-tab"
+              data-bs-toggle="tab"
+              href="#<?php echo esc_attr($tab_id); ?>"
+              role="tab"
+              aria-controls="<?php echo esc_attr($tab_id); ?>"
+              aria-selected="<?php echo $first ? 'true' : 'false'; ?>">
+            <?php echo esc_html($term->name); ?>
+          </a>
             <?php $first = false; endwhile; ?>
             </div>
         </nav>
@@ -96,7 +100,9 @@ $unique_id = uniqid('person_block_');
 
                     <div class="council-member__each">
                       <div class="team-card">
-                        <a href="<?php the_permalink(); ?>" class="team-card__inner" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>">
+                        <a href="#" <?php if (!$disable_bio_popup): ?>
+                        data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>"
+                        <?php endif; ?>>
                           <div class="card__image pos-rel">
                             <div class="image-ratio image-ratio--square">
                             <?php if (has_post_thumbnail($person_id)): ?>

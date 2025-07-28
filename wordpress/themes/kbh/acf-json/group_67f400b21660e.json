@@ -166,7 +166,8 @@
                 "quick-links": "Quick Links",
                 "resources": "Resources",
                 "studen-programs": "Studen Programs",
-                "students": "Students"
+                "students": "Students",
+                "students-mobile": "Students Mobile"
             },
             "default_value": false,
             "return_format": "value",
@@ -513,5 +514,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1750703640
+    "modified": 1750706524
 }

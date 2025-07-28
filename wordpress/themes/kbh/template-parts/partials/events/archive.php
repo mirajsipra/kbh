@@ -37,7 +37,7 @@ if ($featured_event) {
                             'posts_per_page' => 9,
                             'paged' => $paged,
 
-                            'order' => 'DESC', 
+                            'order' => 'ASC', 
                             'meta_query' => [
                                 'relation' => 'OR',
                                 [

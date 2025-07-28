@@ -562,3 +562,33 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const query = new URLSearchParams(window.location.search);
+  const tabSlug = Array.from(query.keys())[0]; // e.g., "associate-advisory-council"
+
+  if (tabSlug) {
+    const targetId = `#council-${tabSlug}`;
+    const tabTrigger = document.querySelector(`[data-bs-target="${targetId}"], a[href="${targetId}"]`);
+
+    if (tabTrigger) {
+      const tab = new bootstrap.Tab(tabTrigger);
+      tab.show();
+    }
+  }
+
+  // On tab click, update URL query (remove # hash)
+  document.querySelectorAll('.nav-tabs .nav-link').forEach(link => {
+    link.addEventListener('shown.bs.tab', function (e) {
+      const target = e.target.getAttribute('data-bs-target') || e.target.getAttribute('href');
+
+      if (target) {
+        const cleanSlug = target.replace('#council-', '');
+        const newUrl = `${window.location.pathname}?${cleanSlug}`;
+        history.replaceState(null, '', newUrl);
+      } else {
+        console.warn('Missing tab target:', e.target);
+      }
+    });
+  });
+});

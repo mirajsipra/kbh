@@ -169,7 +169,12 @@ function register_acf_block_types() {
         'name'               => 'spacer',
         'title'              => 'Spacer',
         'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
-      ],   
+      ],  
+      [
+        'name'               => 'symposium',
+        'title'              => 'Symposium',
+        'category'           => ['custom-theme', 'kbh', 'acf-theme' ],
+      ], 
       [
         'name'               => 'student-groups',
         'title'              => 'Student Groups',

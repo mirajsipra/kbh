@@ -1,5 +1,5 @@
 <?php 
-$sponsors = get_field('events_single_sponsors', 'option'); 
+$sponsors = get_field('sponsors',); 
 ?>
 
 <?php if (!empty($sponsors)) : ?>
@@ -11,12 +11,10 @@ $sponsors = get_field('events_single_sponsors', 'option');
     <div class="row">
       <?php foreach ($sponsors as $sponsor) : ?>
         <?php if ($sponsor) : ?>
-          <div class="col-lg-3 py-3">
+          <div class="col-lg-3 col-md-6 py-3">
             <div class="our-sponsors__block">
               <div class="image-wrapper">
-                <div class="image-ratio image-ratio--square">
                   <?php echo wp_get_attachment_image($sponsor, 'full'); ?>
-                </div>
               </div>
             </div>
           </div>

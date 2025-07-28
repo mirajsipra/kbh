@@ -12,7 +12,7 @@
       <nav class="btn-wrapper breadcrumb" aria-label="Breadcrumb">
         <a href="/media" class="btn text-uppercase text-dark">
           <?php get_template_part('template-parts/svgs/svg-icon-arrow', 'left'); ?>
-          <?php esc_html_e('Back to all reads', 'kbh'); ?>
+          <?php esc_html_e('Back to All Media', 'kbh'); ?>
         </a>
       </nav>
 

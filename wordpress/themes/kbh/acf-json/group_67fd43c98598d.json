@@ -222,6 +222,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_6863e49efff55",
+            "label": "Disable Bio Popup",
+            "name": "disable_bio_popup",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_67fd451979797",
             "label": "Overlap Section",
             "name": "overlap_section",
@@ -327,5 +347,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744737149
+    "modified": 1751377071
 }

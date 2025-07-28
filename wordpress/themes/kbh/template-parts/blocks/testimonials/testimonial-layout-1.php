@@ -8,7 +8,7 @@ $section_class = get_field('section_class');
 <section class="testimonials <?php the_field('background_color') ?> <?php echo $overlap_section; ?> <?php echo $section_class; ?>">
   <div class="<?php echo $container; ?>">
     <div class="testimonials__swiper-block bg-success">
-      <div class="swiper">
+      <div class="swiper <?php if (!$has_multiple) : ?>swiper-disabled <?php endif; ?>">
         <div class="swiper-wrapper">
           <?php if (have_rows('testimonials')): ?>
             <?php while (have_rows('testimonials')): the_row(); ?>

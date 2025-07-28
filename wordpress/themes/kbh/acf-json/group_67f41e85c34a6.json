@@ -113,6 +113,29 @@
             "endpoint": 0
         },
         {
+            "key": "field_687fd258af9fa",
+            "label": "Featured Event",
+            "name": "featured_event",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "events"
+            ],
+            "taxonomy": "",
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 1
+        },
+        {
             "key": "field_67f51f37587d5",
             "label": "Source Type",
             "name": "source_type",
@@ -295,5 +318,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1744390671
+    "modified": 1753207410
 }

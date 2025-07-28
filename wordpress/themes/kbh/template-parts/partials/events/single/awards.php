@@ -14,6 +14,9 @@ $current_index  = 0;
 $honoree_query = new WP_Query([
     'post_type'      => 'person',
     'posts_per_page' => -1,
+    'meta_key'       => 'honoree_year',
+    'orderby'        => 'meta_value_num', 
+    'order'          => 'DESC',
     'meta_query'     => [
         [
             'key'     => 'is_honoree',
@@ -109,6 +112,7 @@ if ($honoree_query->have_posts()) {
         setup_postdata($honoree);
 
         $person_id       = $honoree->ID;
+		$disable_popup = get_field('disable_popup', $person_id);
         $name            = get_the_title($person_id);
         $designation     = get_field('designation', $person_id);
         $years           = get_field('honoree_year', $person_id);
@@ -120,7 +124,11 @@ if ($honoree_query->have_posts()) {
       ?>
         <div class="col-lg-3 col-6">
           <div class="team-card">
-            <a href="#" class="team-card__inner" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>">
+            <a href="javascript:void(0)" class="team-card__inner" 
+			   <?php if (!$disable_popup): ?>
+					data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>"
+				<?php endif; ?>
+			  >
               <div class="card__image pos-rel">
                 <div class="image-ratio image-ratio--square">
                   <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_html($name); ?>">
